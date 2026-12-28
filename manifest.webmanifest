@@ -1,0 +1,20 @@
+{
+  "name": "Osaka Trip 2027 — แผนเที่ยวโอซาก้า",
+  "short_name": "Osaka 2027",
+  "description": "แผนการเดินทาง 5 วัน 4 คืน ร้านอาหาร ห้าง และสรุปงบประมาณ โอซาก้า 2027",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f4f1ea",
+  "theme_color": "#f4f1ea",
+  "lang": "th",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

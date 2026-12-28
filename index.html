@@ -1,0 +1,3272 @@
+<!doctype html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#f4f1ea">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Osaka 2027">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="icon" type="image/svg+xml" href="./icon.svg">
+    <link rel="apple-touch-icon" href="./icon.svg">
+    <meta name="artifact-type" content="tool">
+    <meta name="design-style" content="kiln">
+    <title>Osaka Trip 2027 — แผนการเดินทาง ร้านอาหาร ห้าง และสรุปงบประมาณ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&amp;display=swap"
+        rel="stylesheet">
+    <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+    <style>
+        :root {
+            color-scheme: light;
+
+            /* 1. Kiln Style Tokens */
+            --background: #f4f1ea;
+            --surface-container-low: #ebe6db;
+            --surface-container: #e3ddd0;
+            --surface-container-high: #d9d1c2;
+
+            --on-surface: #1c1b18;
+            --on-surface-variant: #5e5a51;
+
+            --outline: #1c1b18;
+            --outline-variant: #d2cbbd;
+
+            --primary: #1c1b18;
+            --on-primary: #f4f1ea;
+            --primary-container: #ebe6db;
+            --on-primary-container: #1c1b18;
+            --secondary: #4a5d46;
+            --tertiary: #9e3b2b;
+            --error: #9e2a22;
+            --on-error: #f4f1ea;
+
+            --data-1: #4a5d46;
+            --data-2: #9e3b2b;
+            --data-3: #1c1b18;
+            --data-4: #8a6f48;
+            --data-context: #c7bfb0;
+
+            /* Unified Google Sans typography with Thai + tabular numeric support */
+            --font-headline: 'Google Sans', sans-serif;
+            --font-body: 'Google Sans', sans-serif;
+            --font-label: 'Google Sans', sans-serif;
+
+            --rounded-sm: 0.75rem;
+            --rounded: 1rem;
+            --rounded-lg: 1.25rem;
+            --rounded-full: 9999px;
+
+            --shadow-soft: 0 2px 10px rgba(28, 27, 24, 0.045);
+            --shadow-hover: 0 6px 18px rgba(28, 27, 24, 0.08);
+            --shadow-modal: 0 20px 48px rgba(28, 27, 24, 0.18);
+
+            --rule-sumi-left: 2px solid var(--outline);
+            --rule-sumi: 1px solid var(--outline);
+            --rule-linen: 1px solid var(--outline-variant);
+            --label-tracking: 0.07em;
+
+            /* 2. Shared Tokens & Tints */
+            --positive: #3e5c3a;
+            --warning: #8a6f48;
+            --focus: #1c1b18;
+            --secondary-tint: rgba(74, 93, 70, 0.12);
+            --tertiary-tint: rgba(158, 59, 43, 0.09);
+            --warning-tint: rgba(138, 111, 72, 0.13);
+            --scrim: rgba(28, 27, 24, 0.48);
+
+            /* Focused Tool Type Scale */
+            --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+            --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+            --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+            --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+            --label-size: 0.75rem;
+
+            /* Spacing Scale */
+            --space-xs: 0.25rem;
+            --space-sm: 0.5rem;
+            --space-md: 1rem;
+            --space-lg: 1.5rem;
+            --space-xl: 2.5rem;
+            --space-2xl: 4rem;
+            --space-3xl: 6rem;
+
+            /* Motion */
+            --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+            --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+            --dur-micro: 120ms;
+            --dur-short: 220ms;
+            --dur-long: 420ms;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            overflow-x: clip;
+            margin: 0;
+            padding: 0;
+            background-color: var(--background);
+            color: var(--on-surface);
+            font-family: var(--font-body);
+            font-size: var(--body-size);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        header {
+            position: static !important;
+        }
+
+        button,
+        input,
+        select,
+        textarea {
+            font-family: inherit;
+            font-size: inherit;
+            color: inherit;
+        }
+
+        button:focus-visible,
+        input:focus-visible,
+        select:focus-visible,
+        textarea:focus-visible,
+        [tabindex]:focus-visible {
+            outline: 2px solid var(--focus);
+            outline-offset: 2px;
+        }
+
+        .page-grid {
+            display: grid;
+            gap: var(--space-lg);
+            padding: var(--space-lg);
+            max-width: 1240px;
+            margin: 0 auto;
+            overflow: hidden;
+        }
+
+        .page-grid * {
+            min-width: 0;
+        }
+
+        /* Typography Helpers */
+        .kicker {
+            font-family: var(--font-label);
+            font-weight: 500;
+            font-size: var(--label-size);
+            color: var(--secondary);
+            text-transform: uppercase;
+            letter-spacing: var(--label-tracking);
+            margin: 0 0 var(--space-xs) 0;
+        }
+
+        .thai-label {
+            font-family: var(--font-body);
+            font-size: var(--label-size);
+            font-weight: 500;
+            color: var(--on-surface-variant);
+            letter-spacing: 0;
+            text-transform: none;
+        }
+
+        .display {
+            font-family: var(--font-headline);
+            font-weight: 600;
+            font-size: var(--display-size);
+            line-height: 1.15;
+            letter-spacing: 0;
+            color: var(--on-surface);
+            margin: 0;
+        }
+
+        .subhead-moss {
+            font-family: var(--font-headline);
+            font-weight: 500;
+            font-size: var(--subhead-size);
+            line-height: 1.4;
+            color: var(--secondary);
+            margin: var(--space-xs) 0 0 0;
+        }
+
+        .section-title {
+            font-family: var(--font-headline);
+            font-weight: 600;
+            font-size: var(--headline-size);
+            line-height: 1.25;
+            color: var(--on-surface);
+            margin: 0;
+        }
+
+        .mono-num {
+            font-family: var(--font-label);
+            font-variant-numeric: lining-nums tabular-nums;
+            letter-spacing: 0;
+        }
+
+        /* Title Block & Hanko Seal */
+        .masthead {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: var(--space-lg);
+            padding-bottom: var(--space-lg);
+            border-bottom: var(--rule-sumi);
+        }
+
+        .seal-stamp {
+            border: 1px solid var(--tertiary);
+            color: var(--tertiary);
+            font-family: var(--font-label);
+            font-size: 0.6875rem;
+            font-weight: 500;
+            letter-spacing: 0.12em;
+            padding: 0.55rem 0.45rem;
+            writing-mode: vertical-rl;
+            text-transform: uppercase;
+            user-select: none;
+            flex-shrink: 0;
+            border-radius: var(--rounded-sm);
+        }
+
+        /* Collapsible Trip Reference Bar */
+        .trip-meta-box {
+            background: var(--surface-container-low);
+            border: 1px solid var(--outline-variant);
+            border-radius: var(--rounded-lg);
+            box-shadow: var(--shadow-soft);
+            overflow: hidden;
+        }
+
+        .trip-meta-toggle {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: var(--space-md);
+            padding: 0.8rem var(--space-lg);
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            text-align: left;
+            min-height: 48px;
+            color: var(--on-surface);
+            transition: background-color var(--dur-micro) var(--ease-out);
+        }
+
+        .trip-meta-toggle:hover {
+            background: var(--surface-container);
+        }
+
+        .trip-meta-toggle-text {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            gap: 0.25rem 0.75rem;
+        }
+
+        .trip-meta-summary {
+            font-size: 0.8125rem;
+            color: var(--on-surface-variant);
+            font-weight: 400;
+        }
+
+        .chevron-icon {
+            transition: transform var(--dur-short) var(--ease-out);
+            flex-shrink: 0;
+        }
+
+        [aria-expanded="true"] .chevron-icon {
+            transform: rotate(180deg);
+        }
+
+        .trip-meta-strip {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+            gap: var(--space-md);
+            padding: var(--space-md) var(--space-lg);
+            border-top: var(--rule-linen);
+            border-bottom: none;
+        }
+
+        .trip-meta-strip[hidden] {
+            display: none;
+        }
+
+        .meta-item {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-xs);
+        }
+
+        .meta-item strong {
+            font-weight: 600;
+            color: var(--on-surface);
+        }
+
+        .meta-item span {
+            font-size: 0.875rem;
+            color: var(--on-surface-variant);
+        }
+
+        /* KPI Strip (Washi Cards) */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+            gap: var(--space-md);
+        }
+
+        .washi-card {
+            background: var(--surface-container-low);
+            border: 1px solid var(--outline-variant);
+            border-radius: var(--rounded-lg);
+            box-shadow: var(--shadow-soft);
+            padding: var(--space-md) var(--space-lg);
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-xs);
+        }
+
+        .washi-card .value {
+            font-family: var(--font-headline);
+            font-weight: 600;
+            font-size: clamp(1.375rem, 1.15rem + 0.8vw, 1.875rem);
+            line-height: 1.2;
+            color: var(--on-surface);
+            font-variant-numeric: lining-nums tabular-nums;
+        }
+
+        .washi-card .note {
+            color: var(--secondary);
+            font-size: 0.8125rem;
+            font-weight: 500;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 6px;
+            background: var(--outline-variant);
+            border-radius: var(--rounded-full);
+            overflow: hidden;
+            margin-top: var(--space-xs);
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--secondary);
+            border-radius: var(--rounded-full);
+            transition: width var(--dur-short) var(--ease-out);
+        }
+
+        /* Workspace Navigation & Action Bar */
+        .workspace-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: var(--space-md);
+            padding: var(--space-sm) 0;
+            border-bottom: var(--rule-linen);
+        }
+
+        .tab-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-sm);
+        }
+
+        .action-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-sm);
+            align-items: center;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-xs);
+            min-height: 44px;
+            padding: 0 1.15rem;
+            border-radius: var(--rounded-full);
+            border: 1px solid var(--outline-variant);
+            background: var(--surface-container-low);
+            color: var(--on-surface);
+            font-weight: 500;
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+            white-space: nowrap;
+        }
+
+        .btn:hover {
+            background: var(--surface-container-high);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: var(--on-primary);
+            border: 1px solid var(--primary);
+        }
+
+        .btn-primary:hover {
+            background: var(--secondary);
+            border-color: var(--secondary);
+        }
+
+        .btn-tab {
+            border: 1px solid var(--outline-variant);
+            background: transparent;
+            color: var(--on-surface-variant);
+        }
+
+        .btn-tab:hover {
+            background: var(--surface-container-low);
+            color: var(--on-surface);
+        }
+
+        .btn-tab.active {
+            background: var(--primary);
+            color: var(--on-primary);
+            border-color: var(--primary);
+        }
+
+        .btn-sm {
+            min-height: 36px;
+            padding: 0 0.85rem;
+            border-radius: var(--rounded-full);
+            font-size: 0.8125rem;
+        }
+
+        .btn-danger-armed {
+            background: var(--error);
+            color: var(--on-error);
+            border-color: var(--error);
+        }
+
+        .btn-danger-armed:hover {
+            background: var(--tertiary);
+        }
+
+        .icon-sm {
+            width: 16px;
+            height: 16px;
+            flex-shrink: 0;
+        }
+
+        /* Controls & Filters */
+        .filter-toolbar {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-md);
+            background: var(--surface-container-low);
+            padding: var(--space-md);
+            border: 1px solid var(--outline-variant);
+            border-radius: var(--rounded-lg);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .filter-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-md);
+            align-items: flex-end;
+        }
+
+        .field-group {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-xs);
+            flex: 1 1 180px;
+        }
+
+        .field-label {
+            font-size: 0.8125rem;
+            font-weight: 600;
+            color: var(--on-surface);
+        }
+
+        .input,
+        .select,
+        .textarea {
+            width: 100%;
+            min-height: 44px;
+            padding: var(--space-sm) var(--space-md);
+            background: var(--background);
+            border: 1px solid var(--outline-variant);
+            border-radius: var(--rounded-sm);
+            color: var(--on-surface);
+            transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+        }
+
+        .select {
+            padding-right: var(--space-xl);
+        }
+
+        .textarea {
+            min-height: 84px;
+            resize: vertical;
+        }
+
+        .input:focus,
+        .select:focus,
+        .textarea:focus {
+            box-shadow: inset 0 0 0 1px var(--outline);
+        }
+
+        /* Day Filter & Drop Target Bar */
+        .day-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-sm);
+        }
+
+        .day-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-xs);
+            min-height: 44px;
+            padding: 0 1.1rem;
+            background: var(--background);
+            border: 1px solid var(--outline-variant);
+            border-radius: var(--rounded-full);
+            cursor: pointer;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+        }
+
+        .day-pill:hover {
+            background: var(--surface-container);
+        }
+
+        .day-pill.active {
+            background: var(--secondary);
+            color: var(--on-primary);
+            border-color: var(--secondary);
+        }
+
+        .day-pill.drag-over {
+            background: var(--tertiary-tint);
+            box-shadow: inset 0 0 0 2px var(--tertiary);
+            color: var(--tertiary);
+        }
+
+        /* Collapsible Advisory Drawer */
+        .advisory-box {
+            border: var(--rule-linen);
+            background: var(--surface-container-low);
+            border-radius: var(--rounded);
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .advisory-toggle {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--space-md);
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            text-align: left;
+            font-weight: 600;
+            min-height: 44px;
+        }
+
+        .advisory-content {
+            padding: 0 var(--space-md) var(--space-md) var(--space-md);
+            border-top: var(--rule-linen);
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+            gap: var(--space-md);
+        }
+
+        .advisory-content[hidden] {
+            display: none;
+        }
+
+        .advisory-note {
+            padding-top: var(--space-sm);
+            font-size: 0.875rem;
+            color: var(--on-surface-variant);
+        }
+
+        .advisory-note strong {
+            color: var(--on-surface);
+            display: block;
+            margin-bottom: var(--space-xs);
+        }
+
+        /* Itinerary 5-Day Board */
+        .board-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(460px, 100%), 1fr));
+            gap: var(--space-lg);
+            align-items: start;
+        }
+
+        .day-lane {
+            background: var(--surface-container-low);
+            border: 1px solid var(--outline-variant);
+            border-radius: var(--rounded-lg);
+            box-shadow: var(--shadow-soft);
+            padding: var(--space-lg);
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-md);
+            transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+        }
+
+        .day-lane.drag-over {
+            background: var(--secondary-tint);
+            box-shadow: inset 0 0 0 2px var(--secondary);
+        }
+
+        .day-lane-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: var(--space-sm);
+            padding-bottom: var(--space-sm);
+            border-bottom: var(--rule-linen);
+        }
+
+        .day-title {
+            font-family: var(--font-headline);
+            font-size: 1.1875rem;
+            font-weight: 600;
+            margin: 0;
+            color: var(--on-surface);
+        }
+
+        .day-subtitle {
+            font-size: 0.8125rem;
+            color: var(--secondary);
+            margin-top: var(--space-xs);
+        }
+
+        .day-summary-meta {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: var(--space-xs);
+        }
+
+        .drop-zone-list {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-sm);
+            min-height: 110px;
+        }
+
+        /* Activity Card */
+        .activity-card {
+            position: relative;
+            overflow: hidden;
+            background: var(--background);
+            border: 1px solid var(--outline-variant);
+            border-radius: var(--rounded);
+            padding: var(--space-md) var(--space-md) var(--space-md) calc(var(--space-md) + 6px);
+            box-shadow: 0 1px 4px rgba(28, 27, 24, 0.04);
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-sm);
+            cursor: grab;
+            transition: opacity var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+        }
+
+        .activity-card::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: var(--secondary);
+        }
+
+        .activity-card:hover {
+            background: var(--surface-container-low);
+            box-shadow: var(--shadow-hover);
+            transform: translateY(-1px);
+        }
+
+        .activity-card.is-confirmed::before {
+            background: var(--secondary);
+        }
+
+        .activity-card.is-planned::before {
+            background: var(--warning);
+        }
+
+        .activity-card.dragging {
+            opacity: 0.45;
+            cursor: grabbing;
+        }
+
+        .activity-card.drop-target-above {
+            box-shadow: 0 -3px 0 0 var(--tertiary);
+        }
+
+        .activity-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: var(--space-sm);
+        }
+
+        .activity-badges {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: var(--space-xs);
+        }
+
+        .drag-grip {
+            color: var(--on-surface-variant);
+            display: inline-flex;
+            align-items: center;
+            cursor: grab;
+            padding: 2px;
+        }
+
+        .tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 3px 10px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            border: 1px solid var(--outline-variant);
+            background: var(--surface-container-low);
+            color: var(--on-surface-variant);
+            border-radius: var(--rounded-full);
+        }
+
+        .tag-time {
+            font-family: var(--font-label);
+            font-variant-numeric: lining-nums tabular-nums;
+            color: var(--on-surface);
+            background: var(--surface-container);
+        }
+
+        .tag-cat {
+            color: var(--secondary);
+        }
+
+        .status-btn {
+            min-height: 28px;
+            padding: 3px 10px;
+            border-radius: var(--rounded-full);
+            border: 1px solid var(--outline-variant);
+            font-size: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .status-btn.confirmed {
+            background: var(--secondary-tint);
+            color: var(--secondary);
+            border-color: var(--secondary);
+        }
+
+        .status-btn.planned {
+            background: var(--warning-tint);
+            color: var(--warning);
+            border-color: var(--warning);
+        }
+
+        .activity-title {
+            font-weight: 600;
+            font-size: 1rem;
+            color: var(--on-surface);
+            margin: 0;
+        }
+
+        .activity-meta {
+            font-size: 0.875rem;
+            color: var(--on-surface-variant);
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-sm);
+            align-items: center;
+        }
+
+        .activity-note {
+            font-size: 0.875rem;
+            color: var(--on-surface-variant);
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        .activity-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: var(--space-sm);
+            padding-top: var(--space-xs);
+            border-top: var(--rule-linen);
+        }
+
+        .activity-budget {
+            font-family: var(--font-label);
+            font-variant-numeric: lining-nums tabular-nums;
+            font-weight: 500;
+            font-size: 0.9375rem;
+            color: var(--on-surface);
+        }
+
+        .activity-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-xs);
+        }
+
+        .empty-lane {
+            padding: var(--space-lg);
+            text-align: center;
+            border: 1px dashed var(--outline-variant);
+            border-radius: var(--rounded);
+            color: var(--on-surface-variant);
+            font-size: 0.875rem;
+        }
+
+        /* Directory Grid (Restaurants & Malls) */
+        /* Directory Toolbar Top & View Switcher */
+        .dir-toolbar-top {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: var(--space-md);
+        }
+
+        .dir-view-controls {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-sm);
+            flex-wrap: wrap;
+        }
+
+        .dir-count-badge {
+            font-size: 0.8125rem;
+            color: var(--on-surface-variant);
+            font-weight: 500;
+        }
+
+        .view-switch {
+            display: inline-flex;
+            align-items: center;
+            padding: 3px;
+            background: var(--background);
+            border: 1px solid var(--outline-variant);
+            border-radius: var(--rounded-full);
+            gap: 2px;
+        }
+
+        .view-switch-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            min-height: 36px;
+            padding: 0 0.9rem;
+            border: none;
+            border-radius: var(--rounded-full);
+            background: transparent;
+            color: var(--on-surface-variant);
+            font-size: 0.8125rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+        }
+
+        .view-switch-btn:hover {
+            color: var(--on-surface);
+        }
+
+        .view-switch-btn.active {
+            background: var(--primary);
+            color: var(--on-primary);
+        }
+
+        .directory-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+            gap: var(--space-md);
+        }
+
+        .dir-card {
+            background: var(--surface-container-low);
+            border: 1px solid var(--outline-variant);
+            border-radius: var(--rounded-lg);
+            box-shadow: var(--shadow-soft);
+            padding: var(--space-md);
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-sm);
+            transition: box-shadow var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+        }
+
+        .dir-card:hover {
+            box-shadow: var(--shadow-hover);
+            transform: translateY(-1px);
+        }
+
+        .dir-card-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: var(--space-sm);
+        }
+
+        .dir-name {
+            font-family: var(--font-headline);
+            font-size: 1.0625rem;
+            font-weight: 600;
+            margin: 0;
+            color: var(--on-surface);
+        }
+
+        .dir-sub {
+            font-size: 0.8125rem;
+            color: var(--secondary);
+            font-weight: 500;
+            margin-top: 2px;
+        }
+
+        .dir-body {
+            font-size: 0.875rem;
+            color: var(--on-surface-variant);
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-xs);
+        }
+
+        .dir-quick-add {
+            display: flex;
+            gap: var(--space-xs);
+            align-items: stretch;
+            margin-top: auto;
+            padding-top: var(--space-sm);
+            border-top: var(--rule-linen);
+        }
+
+        .dir-quick-add .select {
+            min-height: 40px;
+            padding: 4px 28px 4px 8px;
+            border-radius: var(--rounded-sm);
+            font-size: 0.8125rem;
+            flex: 1;
+        }
+
+        .dir-quick-add .btn {
+            min-height: 40px;
+            font-size: 0.8125rem;
+            padding: 0 0.9rem;
+            border-radius: var(--rounded-full);
+        }
+
+        .directory-cards.is-list {
+            grid-template-columns: 1fr;
+            gap: var(--space-sm);
+        }
+
+        .directory-cards.is-list .dir-card {
+            display: grid;
+            grid-template-columns: minmax(210px, 1.15fr) minmax(240px, 1.85fr) auto;
+            align-items: center;
+            gap: var(--space-md);
+            padding: 0.9rem var(--space-md);
+        }
+
+        .directory-cards.is-list .dir-card-head {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 6px;
+        }
+
+        .directory-cards.is-list .dir-body {
+            margin-top: 0;
+            gap: 4px;
+        }
+
+        .directory-cards.is-list .dir-quick-add {
+            margin-top: 0;
+            padding-top: 0;
+            border-top: none;
+            flex-shrink: 0;
+            min-width: 230px;
+        }
+
+        @media (max-width: 820px) {
+            .directory-cards.is-list .dir-card {
+                grid-template-columns: 1fr;
+                align-items: stretch;
+                gap: var(--space-sm);
+            }
+
+            .directory-cards.is-list .dir-card-head {
+                flex-direction: row;
+                align-items: flex-start;
+                justify-content: space-between;
+            }
+
+            .directory-cards.is-list .dir-quick-add {
+                padding-top: var(--space-sm);
+                border-top: var(--rule-linen);
+                min-width: 0;
+            }
+        }
+
+        .policy-callout {
+            position: relative;
+            overflow: hidden;
+            background: var(--surface-container);
+            border: 1px solid var(--outline-variant);
+            padding: 0;
+            border-radius: var(--rounded-lg);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .policy-callout[hidden] {
+            display: none;
+        }
+
+        .policy-callout::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: var(--tertiary);
+        }
+
+        .callout-toggle {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: var(--space-md);
+            padding: 0.85rem var(--space-md) 0.85rem calc(var(--space-md) + 8px);
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            text-align: left;
+            min-height: 46px;
+            font-weight: 600;
+            color: var(--on-surface);
+            transition: background-color var(--dur-micro) var(--ease-out);
+        }
+
+        .callout-toggle:hover {
+            background: var(--surface-container-high);
+        }
+
+        .callout-body {
+            padding: 0 var(--space-md) var(--space-md) calc(var(--space-md) + 8px);
+            font-size: 0.9rem;
+            color: var(--on-surface-variant);
+            line-height: 1.6;
+        }
+
+        .callout-body[hidden] {
+            display: none;
+        }
+
+        /* Budget Module */
+        .budget-charts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr));
+            gap: var(--space-lg);
+        }
+
+        .chart-panel {
+            background: var(--surface-container-low);
+            border: 1px solid var(--outline-variant);
+            border-radius: var(--rounded-lg);
+            box-shadow: var(--shadow-soft);
+            padding: var(--space-md) var(--space-lg);
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-sm);
+        }
+
+        .chart-wrap {
+            position: relative;
+            min-height: 260px;
+            height: 260px;
+            width: 100%;
+        }
+
+        /* Kiln Table Style */
+        .table-wrap {
+            overflow-x: auto;
+            background: var(--background);
+            border: 1px solid var(--outline-variant);
+            border-radius: var(--rounded);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .kiln-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9375rem;
+        }
+
+        .kiln-table th {
+            text-align: left;
+            padding: var(--space-sm) var(--space-md);
+            background: var(--surface-container-low);
+            border-top: none;
+            border-bottom: 1px solid var(--outline-variant);
+            font-size: 0.8125rem;
+            font-weight: 600;
+            color: var(--on-surface);
+            white-space: nowrap;
+        }
+
+        .kiln-table td {
+            padding: var(--space-sm) var(--space-md);
+            border-bottom: var(--rule-linen);
+            vertical-align: middle;
+        }
+
+        .kiln-table tr.total-row td {
+            font-weight: 600;
+            background: var(--surface-container-low);
+            border-top: 1px solid var(--outline-variant);
+            border-bottom: none;
+        }
+
+        .num-col {
+            text-align: right;
+            font-family: var(--font-label);
+            font-variant-numeric: lining-nums tabular-nums;
+            white-space: nowrap;
+        }
+
+        .pretrip-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+            gap: var(--space-md);
+        }
+
+        .pretrip-item {
+            background: var(--surface-container-low);
+            border: 1px solid var(--outline-variant);
+            border-radius: var(--rounded-lg);
+            box-shadow: var(--shadow-soft);
+            padding: var(--space-md);
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-sm);
+        }
+
+        .checkbox-row {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            cursor: pointer;
+            min-height: 36px;
+            font-size: 0.875rem;
+        }
+
+        .checkbox-row input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--secondary);
+            cursor: pointer;
+        }
+
+        /* Modal Editor */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: var(--scrim);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: var(--space-md);
+            z-index: 1000;
+        }
+
+        .modal-backdrop[hidden] {
+            display: none;
+        }
+
+        .modal-panel {
+            width: 100%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            background: var(--background);
+            border: 1px solid var(--outline-variant);
+            border-radius: var(--rounded-lg);
+            box-shadow: var(--shadow-modal);
+            padding: var(--space-lg);
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-md);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: var(--space-sm);
+            border-bottom: var(--rule-linen);
+        }
+
+        .modal-form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+            gap: var(--space-md);
+        }
+
+        .form-error {
+            color: var(--error);
+            font-size: 0.875rem;
+            font-weight: 500;
+            margin: 0;
+        }
+
+        .toast-banner {
+            position: fixed;
+            bottom: var(--space-lg);
+            right: var(--space-lg);
+            background: var(--primary);
+            color: var(--on-primary);
+            padding: 0.65rem 1.25rem;
+            border-radius: var(--rounded-full);
+            box-shadow: var(--shadow-hover);
+            font-size: 0.875rem;
+            z-index: 1100;
+            max-width: 340px;
+        }
+
+        .toast-banner[hidden] {
+            display: none;
+        }
+
+        .view-panel[hidden] {
+            display: none;
+        }
+
+        .divider-hairline {
+            border: 0;
+            border-top: var(--rule-linen);
+            margin: var(--space-sm) 0;
+        }
+
+        .source-footer {
+            padding-top: var(--space-lg);
+            border-top: var(--rule-linen);
+            font-size: 0.8125rem;
+            color: var(--on-surface-variant);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: var(--space-sm);
+        }
+
+        .btn,
+        .day-pill,
+        .status-btn,
+        .view-switch-btn,
+        .trip-meta-toggle,
+        .callout-toggle,
+        .advisory-toggle {
+            touch-action: manipulation;
+        }
+
+        @media (max-width: 640px) {
+            .page-grid {
+                padding: var(--space-md) var(--space-md) calc(var(--space-xl) + env(safe-area-inset-bottom, 0px));
+                gap: var(--space-md);
+            }
+
+            .masthead {
+                gap: var(--space-md);
+            }
+
+            .kpi-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: var(--space-sm);
+            }
+
+            .washi-card {
+                padding: 0.85rem var(--space-md);
+            }
+
+            .washi-card .value {
+                font-size: 1.25rem;
+            }
+
+            .trip-meta-toggle {
+                padding: 0.75rem var(--space-md);
+            }
+
+            .trip-meta-strip {
+                padding: var(--space-md);
+            }
+
+            .day-lane {
+                padding: var(--space-md);
+            }
+
+            .day-pills {
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+                padding-bottom: 4px;
+                scrollbar-width: none;
+            }
+
+            .day-pills::-webkit-scrollbar {
+                display: none;
+            }
+
+            .day-pill {
+                flex: 0 0 auto;
+            }
+
+            /* Prevent iOS Safari auto-zoom on input focus */
+            .input,
+            .select,
+            .textarea,
+            .dir-quick-add .select {
+                font-size: 16px;
+                min-width: 0;
+            }
+
+            .toast-banner {
+                left: var(--space-md);
+                right: var(--space-md);
+                bottom: calc(var(--space-md) + env(safe-area-inset-bottom, 0px));
+                max-width: none;
+                text-align: center;
+            }
+
+            .board-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .workspace-bar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .tab-group,
+            .action-group {
+                width: 100%;
+            }
+
+            .tab-group .btn,
+            .action-group .btn {
+                flex: 1 1 auto;
+            }
+        }
+
+        @media (pointer: coarse) {
+            .drag-grip {
+                display: none;
+            }
+
+            .activity-card {
+                cursor: default;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="page-grid">
+        <!-- Masthead -->
+        <header class="masthead">
+            <div>
+                <p class="kicker">OSAKA · KYOTO · SHIGA — 26–30 JAN 2027</p>
+                <h1 class="display">แผนจัดการทริปโอซาก้า 2027</h1>
+                <p class="subhead-moss">5 วัน 4 คืน · ลากวางจัดลำดับกิจกรรม · คลังร้านอาหาร &amp; ห้าง ·
+                    สรุปงบประมาณเชื่อมโยงอัตโนมัติ</p>
+            </div>
+            <div class="seal-stamp" aria-hidden="true">KIX · 2027</div>
+        </header>
+        <!-- Collapsible Flight & Hotel Metadata Box -->
+        <section class="trip-meta-box" aria-label="ข้อมูลเที่ยวบินและที่พัก">
+            <button type="button" class="trip-meta-toggle" id="btn-trip-meta-toggle" aria-expanded="false"
+                aria-controls="trip-meta-content" onclick="toggleCollapsible('headerDetailsOpen')">
+                <span class="trip-meta-toggle-text">
+                    <strong>รายละเอียดเที่ยวบิน ที่พัก และประกัน</strong>
+                    <span class="trip-meta-summary">Peach Air (KIX T2) · Travelodge Honmachi · MSIG Easy 2 &amp; Tax Refund</span>
+                </span>
+                <i data-lucide="chevron-down" class="icon-sm chevron-icon" aria-hidden="true"></i>
+            </button>
+            <div class="trip-meta-strip" id="trip-meta-content" hidden>
+                <div class="meta-item">
+                    <span class="kicker">FLIGHT — PEACH AIR (KIX T2)</span> <strong>ขาไป MM092 (26 ม.ค. | 01:10–08:45 น.) ·
+                        ขากลับ (30 ม.ค. | 19:15–23:55 น.)</strong> <span>ขาไป Carry-on 7 กก. · ขากลับ Carry-on 7 กก. + โหลด
+                        20 กก. (ลงเครื่อง Terminal 2)</span>
+                </div>
+                <div class="meta-item">
+                    <span class="kicker">STAY — 4 NIGHTS</span> <strong>Travelodge Honmachi Osaka (ฮอนมาชิ)</strong>
+                    <span>Midosuji Line ทางออก 3 (ลิฟต์ Exit 7/8) · Cashless · Coin Laundry · มีอ่างอาบน้ำ</span>
+                </div>
+                <div class="meta-item">
+                    <span class="kicker">INSURANCE &amp; TAX REFUND</span> <strong>MSIG Easy 2 (Cashless OPD/IPD 3 ล้านบาท)
+                        · K PLUS / Travel Card</strong> <span>Tax Refund ระบบใหม่ (พ.ย. 2026): จ่ายเต็มก่อน แล้วสแกน Kiosk
+                        ก่อนโหลดกระเป๋าที่ KIX</span>
+                </div>
+            </div>
+        </section>
+        <!-- Live KPI Summary Cards -->
+        <section class="kpi-grid" aria-label="สรุปภาพรวมทริป">
+            <article class="washi-card">
+                <span class="kicker">TOTAL ACTIVITIES</span>
+                <div class="value mono-num" id="kpi-total-count">19 รายการ</div>
+                <span class="note" id="kpi-days-breakdown">กระจายแผนครบ 5 วันเดินทาง</span>
+            </article>
+            <article class="washi-card">
+                <span class="kicker">CONFIRMED PROGRESS</span>
+                <div class="value mono-num" id="kpi-confirmed-pct">26%</div>
+                <span class="note" id="kpi-confirmed-detail">ยืนยันแล้ว 5 จาก 19 รายการ</span>
+                <div class="progress-track" aria-hidden="true">
+                    <div class="progress-fill" id="kpi-progress-bar" style="width: 26%;"></div>
+                </div>
+            </article>
+            <article class="washi-card">
+                <span class="kicker">ITINERARY BUDGET (JPY)</span>
+                <div class="value mono-num" id="kpi-itinerary-jpy">¥0</div>
+                <span class="note" id="kpi-itinerary-thb">≈ ฿0 (เรท 0.23 บาท/เยน)</span>
+            </article>
+            <article class="washi-card">
+                <span class="kicker">TOTAL TRIP ESTIMATE (THB)</span>
+                <div class="value mono-num" id="kpi-grand-thb">฿19,523</div>
+                <span class="note" id="kpi-grand-note">จ่ายแล้ว ฿13,523 · เตรียมเพิ่ม ฿6,000</span>
+            </article>
+        </section>
+        <!-- Workspace Navigation & Global Actions -->
+        <nav class="workspace-bar" aria-label="เมนูหลัก">
+            <div class="tab-group" role="tablist">
+                <button type="button" class="btn btn-tab active" role="tab" aria-selected="true" id="tab-itinerary"
+                    onclick="switchWorkspace(&#39;itinerary&#39;)"> <i data-lucide="calendar-days" class="icon-sm"
+                        aria-hidden="true"></i> แผนเที่ยว 5 วัน (ลากวาง) </button> <button type="button"
+                    class="btn btn-tab" role="tab" aria-selected="false" id="tab-directory"
+                    onclick="switchWorkspace(&#39;directory&#39;)"> <i data-lucide="utensils" class="icon-sm"
+                        aria-hidden="true"></i> ลิสต์ร้านอาหาร &amp; ห้าง </button> <button type="button"
+                    class="btn btn-tab" role="tab" aria-selected="false" id="tab-budget"
+                    onclick="switchWorkspace(&#39;budget&#39;)"> <i data-lucide="wallet" class="icon-sm"
+                        aria-hidden="true"></i> สรุปงบประมาณ </button>
+            </div>
+            <div class="action-group">
+                <button type="button" class="btn btn-primary" onclick="openActivityModal(null, 1)"> <i
+                        data-lucide="plus" class="icon-sm" aria-hidden="true"></i> เพิ่มกิจกรรม </button> <button
+                    type="button" class="btn" onclick="exportItineraryCSV()"> <i data-lucide="download" class="icon-sm"
+                        aria-hidden="true"></i> ส่งออก CSV </button> <button type="button" class="btn"
+                    onclick="exportBackupJSON()"> <i data-lucide="file-down" class="icon-sm"
+                        aria-hidden="true"></i> สำรอง JSON </button> <button type="button" class="btn"
+                    onclick="triggerImportJSON()"> <i data-lucide="file-up" class="icon-sm"
+                        aria-hidden="true"></i> นำเข้า JSON </button> <input type="file" id="import-json-input"
+                    accept="application/json,.json" hidden onchange="handleImportJSONFile(event)"> <button type="button"
+                    class="btn" id="btn-reset-sheet" onclick="handleResetSheet(this)"> <i data-lucide="rotate-ccw"
+                        class="icon-sm" aria-hidden="true"></i> รีเซ็ตตามชีต </button>
+            </div>
+        </nav>
+        <!-- VIEW 1: ITINERARY PLANNER (DRAG & DROP) -->
+        <main id="view-itinerary" class="view-panel">
+            <section class="filter-toolbar" aria-label="ตัวกรองและแถบวางเพื่อย้ายวัน">
+                <div>
+                    <p class="field-label" style="margin: 0 0 var(--space-xs) 0;">เลือกดูรายวัน หรือ
+                        ลากการ์ดมาวางบนปุ่มวันเพื่อย้ายข้ามวันได้ทันที</p>
+                    <div class="day-pills" id="day-filter-bar">
+                        <button type="button" class="day-pill active" data-day="all"
+                            onclick="setDayFilter(&#39;all&#39;)">ทั้งหมด (5 วัน)</button> <button type="button"
+                            class="day-pill" data-day="1" onclick="setDayFilter(&#39;1&#39;)"
+                            ondragover="handlePillDragOver(event)" ondragleave="handlePillDragLeave(event)"
+                            ondrop="handlePillDrop(event, 1)">Day 1 (26 ม.ค.)</button> <button type="button"
+                            class="day-pill" data-day="2" onclick="setDayFilter(&#39;2&#39;)"
+                            ondragover="handlePillDragOver(event)" ondragleave="handlePillDragLeave(event)"
+                            ondrop="handlePillDrop(event, 2)">Day 2 (27 ม.ค.)</button> <button type="button"
+                            class="day-pill" data-day="3" onclick="setDayFilter(&#39;3&#39;)"
+                            ondragover="handlePillDragOver(event)" ondragleave="handlePillDragLeave(event)"
+                            ondrop="handlePillDrop(event, 3)">Day 3 (28 ม.ค.)</button> <button type="button"
+                            class="day-pill" data-day="4" onclick="setDayFilter(&#39;4&#39;)"
+                            ondragover="handlePillDragOver(event)" ondragleave="handlePillDragLeave(event)"
+                            ondrop="handlePillDrop(event, 4)">Day 4 (29 ม.ค.)</button> <button type="button"
+                            class="day-pill" data-day="5" onclick="setDayFilter(&#39;5&#39;)"
+                            ondragover="handlePillDragOver(event)" ondragleave="handlePillDragLeave(event)"
+                            ondrop="handlePillDrop(event, 5)">Day 5 (30 ม.ค.)</button>
+                    </div>
+                </div>
+                <div class="filter-row">
+                    <div class="field-group">
+                        <label class="field-label" for="itin-search">ค้นหากิจกรรม / สถานที่ / ย่าน</label> <input
+                            type="search" id="itin-search" class="input"
+                            placeholder="เช่น Biwako, Uji, Katsuoji, Honmachi..." oninput="renderItinerary()">
+                    </div>
+                    <div class="field-group">
+                        <label class="field-label" for="itin-cat-filter">หมวดหมู่</label> <select id="itin-cat-filter"
+                            class="select" onchange="renderItinerary()">
+                            <option value="all">ทุกหมวดหมู่</option>
+                            <option value="การเดินทาง">การเดินทาง</option>
+                            <option value="ที่พัก">ที่พัก</option>
+                            <option value="เที่ยวชม">เที่ยวชม</option>
+                            <option value="ช้อปปิ้ง &amp; อาหาร">ช้อปปิ้ง &amp; อาหาร</option>
+                            <option value="กิจกรรม">กิจกรรม</option>
+                        </select>
+                    </div>
+                    <div class="field-group">
+                        <label class="field-label" for="itin-status-filter">สถานะ</label> <select
+                            id="itin-status-filter" class="select" onchange="renderItinerary()">
+                            <option value="all">ทุกสถานะ</option>
+                            <option value="ยืนยันแล้ว">ยืนยันแล้ว</option>
+                            <option value="วางแผนแล้ว">วางแผนแล้ว</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+            <!-- Advisory Drawer -->
+            <section class="advisory-box" style="margin-top: var(--space-md);">
+                <button type="button" class="advisory-toggle" aria-expanded="false" id="btn-advisory-toggle"
+                    onclick="toggleAdvisory()"> <span>คำแนะนำปรับเวลา &amp; แผนสำรองหน้าหนาว 2027
+                        (คลิกเพื่อดู/ซ่อน)</span> <i data-lucide="chevron-down" class="icon-sm" id="advisory-chevron"
+                        aria-hidden="true"></i> </button>
+                <div class="advisory-content" id="advisory-content" hidden>
+                    <div class="advisory-note">
+                        <strong>Day 2: Biwako Valley &amp; แผนสำรองชิงะ</strong> <span>ขาไป JR Kosei Line + Kojaku Bus
+                            ใช้เวลา ~1.5–2 ชม. ช่วงปลาย ม.ค. 2027 เอลนีโญอาจทำให้ลมแรงหรือหิมะแฉะ หากกระเช้า/Snow
+                            Zipline ปิด สามารถสลับไป <em>Omihachiman (คลอง Hachiman-bori + La Collina)</em>
+                            หรือแวะแช่ออนเซ็นที่ <em>Ogoto Onsen</em> ได้</span>
+                    </div>
+                    <div class="advisory-note">
+                        <strong>Day 3: Uji สายมัทฉะ → Kiyomizu-dera</strong> <span>นั่ง Keihan Line จาก Yodoyabashi →
+                            Uji (รีบกดคิว Nakamura Tokichi ก่อนเดินวัดเบียวโดอิน) แล้วนั่ง Keihan ตรงขึ้นเหนือไปสถานี
+                            Kiyomizu-Gojo สะดวกกว่าข้ามเมือง · วัดน้ำใสช่วง ม.ค. มืดเร็วตั้งแต่ 17:00 น.</span>
+                    </div>
+                    <div class="advisory-note">
+                        <strong>Day 4: แก้จุดแน่น Katsuoji + ช้อปปิ้ง</strong> <span>วัด Katsuoji ใช้เวลาจริง 4–4.5 ชม.
+                            (Midosuji ลง Minoh-Kayano + Hankyu Bus #30 ออก ชม. ละ 1–2 คัน) · แนะนำเลือกช้อป 1 โซน เช่น
+                            Amerikamura / Orange Street และแวะ Donki สาขา Midosuji Mitsudera แทนริมคลอง</span>
+                    </div>
+                    <div class="advisory-note">
+                        <strong>Day 5: KIX T2 &amp; Tax Refund ระบบใหม่</strong> <span>เผื่อเวลาถึงสนามบิน 3–3.5 ชม.
+                            เพื่อสแกนตู้ Tax-Free Kiosk <em>ก่อน</em> โหลดกระเป๋าที่เคาน์เตอร์ Peach Air (ปิดก่อนบิน 50
+                            นาที) · ช้อปของฝากให้จบจากในเมืองเพราะร้านที่ T2 มีน้อย
+                            และเตรียมเสื้อโค้ตขึ้นเครื่องเพราะไม่มีงวงช้าง</span>
+                    </div>
+                </div>
+            </section>
+            <!-- 5-Day Kanban / Drag-and-Drop Grid -->
+            <section id="itinerary-board" class="board-grid" style="margin-top: var(--space-lg);"
+                aria-label="ตารางแผนเที่ยวรายวันแบบลากวาง"></section>
+        </main>
+        <!-- VIEW 2: RESTAURANTS & SHOPPING MALLS DIRECTORY -->
+        <section id="view-directory" class="view-panel" hidden aria-label="คลังร้านอาหารและห้างสรรพสินค้า">
+            <div class="filter-toolbar">
+                <div class="dir-toolbar-top">
+                    <div class="tab-group" role="tablist">
+                        <button type="button" class="btn btn-tab active" id="subtab-restaurants"
+                            onclick="switchDirectoryType(&#39;restaurants&#39;)"> <i data-lucide="utensils-crossed"
+                                class="icon-sm" aria-hidden="true"></i> ลิสต์ร้านอาหาร &amp; คาเฟ่ (27 ร้าน) </button>
+                        <button type="button" class="btn btn-tab" id="subtab-malls"
+                            onclick="switchDirectoryType(&#39;malls&#39;)"> <i data-lucide="shopping-bag" class="icon-sm"
+                                aria-hidden="true"></i> ลิสต์ห้างสรรพสินค้า &amp; แหล่งช้อป (18 แห่ง) </button>
+                    </div>
+                    <div class="dir-view-controls">
+                        <span class="dir-count-badge" id="dir-result-count">27 รายการ</span>
+                        <div class="view-switch" role="group" aria-label="สลับมุมมองรายการ">
+                            <button type="button" class="view-switch-btn active" id="btn-view-grid"
+                                aria-pressed="true" onclick="setDirectoryView('grid')">
+                                <i data-lucide="layout-grid" class="icon-sm" aria-hidden="true"></i>
+                                <span>Grid</span>
+                            </button>
+                            <button type="button" class="view-switch-btn" id="btn-view-list"
+                                aria-pressed="false" onclick="setDirectoryView('list')">
+                                <i data-lucide="list" class="icon-sm" aria-hidden="true"></i>
+                                <span>List</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="filter-row">
+                    <div class="field-group">
+                        <label class="field-label" for="dir-search">ค้นหาชื่อร้าน / ห้าง / เมนู / แบรนด์</label> <input
+                            type="search" id="dir-search" class="input"
+                            placeholder="เช่น มัทฉะ, อุด้ง, ทงคัตสึ, Montbell, Nintendo..." oninput="renderDirectory()">
+                    </div>
+                    <div class="field-group" id="dir-cat-wrap">
+                        <label class="field-label" for="dir-cat-filter">ประเภท</label> <select id="dir-cat-filter"
+                            class="select" onchange="renderDirectory()"></select>
+                    </div>
+                    <div class="field-group">
+                        <label class="field-label" for="dir-area-filter">เมือง / ย่าน</label> <select
+                            id="dir-area-filter" class="select" onchange="renderDirectory()">
+                            <option value="all">ทุกย่าน</option>
+                            <option value="Honmachi">Honmachi (ใกล้ที่พัก)</option>
+                            <option value="Dotonbori / Namba">Dotonbori / Namba / Shinsaibashi</option>
+                            <option value="Umeda">Umeda (โซนเหนือ)</option>
+                            <option value="Kyoto / Uji">Kyoto / Uji / Kawaramachi</option>
+                            <option value="Shiga">Shiga (Biwako / Omihachiman)</option>
+                            <option value="ทั่วเมือง">หลายสาขาทั่วเมือง</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <!-- Contextual Notice (Diet constraints OR Tax Refund Strategy) -->
+            <div id="dir-notice-restaurants" class="policy-callout" style="margin-top: var(--space-md);">
+                <button type="button" class="callout-toggle" id="btn-rest-notice-toggle" aria-expanded="false"
+                    aria-controls="rest-notice-body" onclick="toggleCollapsible('restNoticeOpen')">
+                    <span>เกณฑ์คัดกรองร้านอาหารของทริปนี้: Non-Beef (ไม่กินเนื้อวัว) &amp; ไม่เน้นปลาดิบ</span>
+                    <i data-lucide="chevron-down" class="icon-sm chevron-icon" aria-hidden="true"></i>
+                </button>
+                <div class="callout-body" id="rest-notice-body" hidden>รวมครบทั้งร้าน Must-Try ระดับ Bib Gourmand, ร้าน Local ลับแถว Honmachi ที่เปิดเช้า,
+                    ร้านประหยัด/Chains (¥350–1,000) และสวรรค์มัทฉะเมือง Uji — เลือกวันแล้วกด <em>+ เพิ่มเข้าแผน</em>
+                    เพื่อส่งเข้าตารางเที่ยวได้ทันที</div>
+            </div>
+            <div id="dir-notice-malls" class="policy-callout" style="margin-top: var(--space-md);" hidden>
+                <button type="button" class="callout-toggle" id="btn-mall-notice-toggle" aria-expanded="false"
+                    aria-controls="mall-notice-body" onclick="toggleCollapsible('mallNoticeOpen')">
+                    <span>กลยุทธ์ช้อปปิ้ง Hybrid &amp; กฎ Tax Refund ใหม่ (เริ่ม 1 พ.ย. 2026)</span>
+                    <i data-lucide="chevron-down" class="icon-sm chevron-icon" aria-hidden="true"></i>
+                </button>
+                <div class="callout-body" id="mall-notice-body" hidden>1)
+                    ยาและสกินแคร์ซื้อที่ <strong>Sun Drug / Daikoku Drug</strong> ถูกกว่า Donki 10–25% · 2)
+                    ขนมและของฝากซื้อดึกที่ <strong>Donki สาขา Midosuji Mitsudera</strong> คิวน้อยกว่า Dotonbori · 3)
+                    ระบบ Tax Refund ใหม่ต้องจ่ายเต็มก่อน (ขั้นต่ำ ¥5,000 รวมของใช้+ของกินได้, ห้ามแกะใช้ในญี่ปุ่น) ใช้
+                    <strong>Travel Card</strong> จะได้เงินคืนสะดวกกว่า K PLUS และต้องสแกนตู้ Kiosk
+                    <strong>ก่อนโหลดกระเป๋าที่ KIX</strong></div>
+            </div>
+            <div id="directory-grid" class="directory-cards" style="margin-top: var(--space-lg);"></div>
+        </section>
+        <!-- VIEW 3: BUDGET SUMMARY -->
+        <section id="view-budget" class="view-panel" hidden aria-label="หน้าสรุปงบประมาณทริป">
+            <div class="filter-toolbar">
+                <div class="filter-row">
+                    <div class="field-group" style="max-width: 240px;">
+                        <label class="field-label" for="exchange-rate-input">อัตราแลกเปลี่ยน (1 JPY = กี่บาท
+                            THB)</label> <input type="number" id="exchange-rate-input" class="input mono-num"
+                            step="0.005" min="0.1" max="1" value="0.23" oninput="updateExchangeRate(this.value)">
+                    </div>
+                    <div class="field-group" style="flex: 2 1 320px;">
+                        <span class="field-label">โหลดชุดประมาณการงบกิจกรรมตามแผน (เชื่อมโยงกับตาราง 5 วัน)</span>
+                        <div class="action-group">
+                            <button type="button" class="btn btn-primary btn-sm"
+                                onclick="applyBudgetPreset(&#39;standard&#39;)">งบมาตรฐานแนะนำ (รวมกระเช้า &amp;
+                                ซิปไลน์)</button> <button type="button" class="btn btn-sm"
+                                onclick="applyBudgetPreset(&#39;frugal&#39;)">งบสายประหยัด</button> <button
+                                type="button" class="btn btn-sm" onclick="applyBudgetPreset(&#39;zero&#39;)">รีเซ็ตเป็น
+                                ¥0 ตามชีต</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Charts -->
+            <div class="budget-charts-grid" style="margin-top: var(--space-lg);">
+                <article class="chart-panel">
+                    <span class="kicker">CATEGORY BREAKDOWN (JPY)</span>
+                    <h2 class="section-title">สัดส่วนงบประมาณตามหมวดหมู่</h2>
+                    <div class="chart-wrap">
+                        <canvas id="chart-budget-category" aria-label="กราฟสัดส่วนงบประมาณตามหมวดหมู่"></canvas>
+                    </div>
+                </article>
+                <article class="chart-panel">
+                    <span class="kicker">DAILY SPEND (DAY 1 – DAY 5)</span>
+                    <h2 class="section-title">งบประมาณรายวันในแผนการเดินทาง (JPY)</h2>
+                    <div class="chart-wrap">
+                        <canvas id="chart-budget-daily" aria-label="กราฟงบประมาณรายวัน"></canvas>
+                    </div>
+                </article>
+            </div>
+            <!-- Sheet-synced Budget Summary Table -->
+            <section style="margin-top: var(--space-xl);">
+                <p class="kicker">BUDGET SUMMARY — LINKED TO ITINERARY</p>
+                <h2 class="section-title" style="margin-bottom: var(--space-md);">สรุปงบประมาณตามหมวดหมู่
+                    (เชื่อมโยงอัตโนมัติจากแผนเที่ยว)</h2>
+                <div class="table-wrap">
+                    <table class="kiln-table">
+                        <thead>
+                            <tr>
+                                <th>หมวดหมู่</th>
+                                <th class="num-col">จำนวนรายการ</th>
+                                <th class="num-col">งบประมาณที่วางไว้ (JPY)</th>
+                                <th class="num-col">คิดเป็นเงินบาท (THB)</th>
+                                <th class="num-col">สัดส่วน (%)</th>
+                                <th>หมายเหตุ</th>
+                            </tr>
+                        </thead>
+                        <tbody id="budget-category-tbody"></tbody>
+                    </table>
+                </div>
+            </section>
+            <hr class="divider-hairline" style="margin: var(--space-xl) 0;">
+            <!-- Pre-Trip & Additional Costs Estimator -->
+            <section>
+                <p class="kicker">PRE-TRIP &amp; VARIABLE ALLOWANCE</p>
+                <h2 class="section-title">งบค่าตั๋ว ที่พัก ประกัน อุปกรณ์กันหนาว และงบกิน-ช้อปปิ้งเพิ่มเติม</h2>
+                <p style="color: var(--on-surface-variant); margin: var(--space-xs) 0 var(--space-md) 0;">
+                    ปรับตัวเลขหรือติ๊กสถานะ "จ่ายแล้ว" เพื่อคำนวณยอดเงินที่ต้องเตรียมเพิ่มทั้งหมด (อิงข้อมูลตั๋ว Peach
+                    Air 13,130 บ., ประกัน MSIG Easy 2 392.50 บ. และประมาณการอุปกรณ์กันหนาว/กิน-ช้อป)</p>
+                <div class="pretrip-grid" id="pretrip-grid"></div>
+                <div class="washi-card" style="margin-top: var(--space-lg);">
+                    <span class="kicker">CASH VS CARD STRATEGY</span>
+                    <h3 class="section-title" style="font-size: 1.125rem;">คำแนะนำสัดส่วนการพกเงิน &amp; ช่องทางจ่าย
+                    </h3>
+                    <p style="margin: var(--space-xs) 0 0 0; color: var(--on-surface-variant); font-size: 0.9375rem;">
+                        <strong>เงินสด (~¥25,000–30,000):</strong> สำหรับเติม IC Card, รถบัส Kojaku/Hankyu,
+                        ร้านอุด้งยืนกิน Local, ตู้กดน้ำ และทำบุญวัด · <strong>บัตร Travel Card / เครดิต
+                            (~¥30,000–40,000):</strong> ใช้รูดในห้าง, Donki, ร้านขายยา เพื่อรับเงินคืน Tax Refund
+                        ระบบใหม่เข้าบัตรอัตโนมัติ · <strong>K PLUS (K+ Go Inter):</strong> ใช้สแกน Alipay+ / PayPay
+                        ตามร้านอาหารและร้านสะดวกซื้อที่ไม่ทำ Tax-free
+                    </p>
+                </div>
+            </section>
+        </section>
+        <footer class="source-footer">
+            <span>ฐานข้อมูลอ้างอิง: ชีต Osaka Trip 2027 (26–30 Jan) และบันทึกการวางแผนทริป</span> <span
+                class="mono-num">Travelodge Honmachi Osaka · Peach Air KIX T2</span>
+        </footer>
+    </div>
+    <!-- Add / Edit Activity Modal -->
+    <div class="modal-backdrop" id="activity-modal" hidden role="dialog" aria-modal="true"
+        aria-labelledby="modal-title">
+        <div class="modal-panel">
+            <div class="modal-header">
+                <h2 class="section-title" id="modal-title">เพิ่มกิจกรรมใหม่</h2>
+                <button type="button" class="btn btn-sm" onclick="closeActivityModal()" aria-label="ปิดหน้าต่าง"> <i
+                        data-lucide="x" class="icon-sm" aria-hidden="true"></i> ปิด </button>
+            </div>
+            <form id="activity-form" onsubmit="saveActivityForm(event)">
+                <input type="hidden" id="form-id" value="">
+                <div class="modal-form-grid">
+                    <div class="field-group">
+                        <label class="field-label" for="form-day">วันที่เดินทาง</label> <select id="form-day"
+                            class="select" required>
+                            <option value="1">Day 1 (26 ม.ค. 2027)</option>
+                            <option value="2">Day 2 (27 ม.ค. 2027)</option>
+                            <option value="3">Day 3 (28 ม.ค. 2027)</option>
+                            <option value="4">Day 4 (29 ม.ค. 2027)</option>
+                            <option value="5">Day 5 (30 ม.ค. 2027)</option>
+                        </select>
+                    </div>
+                    <div class="field-group">
+                        <label class="field-label" for="form-time">ช่วงเวลา</label> <input type="text" id="form-time"
+                            class="input" placeholder="เช่น เช้า (09:00), บ่าย, เย็น" required>
+                    </div>
+                </div>
+                <div class="field-group" style="margin-top: var(--space-md);">
+                    <label class="field-label" for="form-title">ชื่อกิจกรรม / สถานที่</label> <input type="text"
+                        id="form-title" class="input" placeholder="เช่น เดินเล่นย่าน Nakazakicho / Umeda" required>
+                </div>
+                <div class="modal-form-grid" style="margin-top: var(--space-md);">
+                    <div class="field-group">
+                        <label class="field-label" for="form-area">เมือง / ย่าน</label> <input type="text"
+                            id="form-area" class="input" placeholder="เช่น Honmachi, Osaka หรือ Uji, Kyoto" required>
+                    </div>
+                    <div class="field-group">
+                        <label class="field-label" for="form-category">หมวดหมู่</label> <select id="form-category"
+                            class="select" required>
+                            <option value="การเดินทาง">การเดินทาง</option>
+                            <option value="ที่พัก">ที่พัก</option>
+                            <option value="เที่ยวชม">เที่ยวชม</option>
+                            <option value="ช้อปปิ้ง &amp; อาหาร">ช้อปปิ้ง &amp; อาหาร</option>
+                            <option value="กิจกรรม">กิจกรรม</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-form-grid" style="margin-top: var(--space-md);">
+                    <div class="field-group">
+                        <label class="field-label" for="form-status">สถานะ</label> <select id="form-status"
+                            class="select" required>
+                            <option value="วางแผนแล้ว">วางแผนแล้ว</option>
+                            <option value="ยืนยันแล้ว">ยืนยันแล้ว</option>
+                        </select>
+                    </div>
+                    <div class="field-group">
+                        <label class="field-label" for="form-budget">งบประมาณ (JPY)</label> <input type="number"
+                            id="form-budget" class="input mono-num" min="0" step="10" value="0" required>
+                    </div>
+                </div>
+                <div class="field-group" style="margin-top: var(--space-md);">
+                    <label class="field-label" for="form-note">หมายเหตุ / เส้นทางการเดินทาง</label> <textarea
+                        id="form-note" class="textarea"
+                        placeholder="รายละเอียดสายรถไฟ เวลาเปิด-ปิด หรือสิ่งที่ต้องเตรียม..."></textarea>
+                </div>
+                <p class="form-error" id="form-error-msg" hidden></p>
+                <div class="action-group" style="margin-top: var(--space-lg); justify-content: flex-end;">
+                    <button type="button" class="btn" onclick="closeActivityModal()">ยกเลิก</button> <button
+                        type="submit" class="btn btn-primary">บันทึกกิจกรรม</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <!-- Inline Toast Notification -->
+    <div class="toast-banner" id="toast-banner" hidden role="status" aria-live="polite"></div>
+    <script>
+        // =========================================================================
+        // 1. INITIAL DATA (GROUNDED IN SHEET & CONVERSATION SOURCES)
+        // =========================================================================
+        const DAY_INFO = {
+            1: { title: `Day 1 — อังคาร 26 ม.ค. 2027`, sub: `ถึง KIX T2 · เข้าที่พัก Honmachi · Umeda & Dotonbori` },
+            2: { title: `Day 2 — พุธ 27 ม.ค. 2027`, sub: `Biwako Valley (หิมะ & ซิปไลน์) · เกียวโต Gion / แม่น้ำ Kamo` },
+            3: { title: `Day 3 — พฤหัสบดี 28 ม.ค. 2027`, sub: `เมืองอุจิ (มัทฉะ & วัดเบียวโดอิน) · วัดน้ำใส Kiyomizu-dera` },
+            4: { title: `Day 4 — ศุกร์ 29 ม.ค. 2027`, sub: `City Run ปราสาทโอซาก้า · วัดดารุมะ Katsuoji · ช้อปปิ้งเก็บตก` },
+            5: { title: `Day 5 — เสาร์ 30 ม.ค. 2027`, sub: `เช็กเอาท์ · Namba / Den Den Town · Tax Refund & บินกลับ KIX T2` }
+        };
+
+        const CATEGORY_META = {
+            'การเดินทาง': { note: `ตั๋วเครื่องบิน, รถไฟ JR/Subway, รถรับส่งสนามบิน` },
+            'ที่พัก': { note: `Travelodge Honmachi Osaka (4 คืน)` },
+            'เที่ยวชม': { note: `ค่าเข้าชมวัด, กระเช้า Biwako Valley, สถานที่ท่องเที่ยว` },
+            'ช้อปปิ้ง & อาหาร': { note: `ค่าอาหาร, คาเฟ่, ของฝาก และช้อปปิ้ง` },
+            'กิจกรรม': { note: `กิจกรรมเสริม เช่น City Run รอบปราสาทโอซาก้า, Snow Zipline` }
+        };
+
+        const DEFAULT_ITINERARY = [
+            { id: `act-1`, day: 1, time: `เช้า (08:45)`, title: `เดินทางถึงสนามบินคันไซ (Land at KIX)`, area: `Kansai Airport`, category: `การเดินทาง`, status: `ยืนยันแล้ว`, budget: 0, note: `Peach Air เที่ยวบิน MM092 BKK-KIX (01:10-08:45) ลง Terminal 2 · ขึ้น Shuttle Bus ฟรีไป Aeroplaza` },
+            { id: `act-2`, day: 1, time: `บ่าย`, title: `ฝากกระเป๋าที่โรงแรม (Leave luggage at hotel)`, area: `Honmachi, Osaka`, category: `ที่พัก`, status: `ยืนยันแล้ว`, budget: 0, note: `Travelodge Honmachi Osaka · Nankai Airport Express → Namba → Midosuji Line → Honmachi Exit 3` },
+            { id: `act-3`, day: 1, time: `บ่าย`, title: `เดินเล่นย่าน Nakazakicho / Umeda`, area: `Nakazakicho / Umeda`, category: `เที่ยวชม`, status: `วางแผนแล้ว`, budget: 0, note: `เดินเล่นย่านคาเฟ่และช้อปปิ้งโซน Umeda (Grand Front, LUCUA, Hankyu)` },
+            { id: `act-4`, day: 1, time: `บ่าย`, title: `เช็กอินโรงแรม (Check in)`, area: `Honmachi, Osaka`, category: `ที่พัก`, status: `ยืนยันแล้ว`, budget: 0, note: `Travelodge Honmachi Osaka · เตรียมบัตรเครดิต/พาสปอร์ต (โรงแรมเป็นระบบ Cashless)` },
+            { id: `act-5`, day: 1, time: `เย็น`, title: `เดินเล่นย่าน Shinsaibashi / Dotonbori & กลับโรงแรม`, area: `Shinsaibashi / Dotonbori`, category: `ช้อปปิ้ง & อาหาร`, status: `วางแผนแล้ว`, budget: 0, note: `เดินถ่ายรูปป้ายกูลิโกะ แนะนำเลี่ยงคิวร้านริมคลองไปกินในซอย Hozenji Yokocho หรือ Ura-Namba` },
+
+            { id: `act-6`, day: 2, time: `เช้ามืด`, title: `เดินทางไป Biwako Valley`, area: `Shiga (Biwako Valley)`, category: `เที่ยวชม`, status: `วางแผนแล้ว`, budget: 0, note: `JR Kosei Line จาก Osaka → Shiga → Kojaku Bus · เช็กสถานะกระเช้าและ Snow Zipline ตอนเช้า (สำรอง: Omihachiman)` },
+            { id: `act-7`, day: 2, time: `บ่าย / เย็น`, title: `เดินทางต่อไปเกียวโต (Go to Kyoto)`, area: `Kyoto`, category: `การเดินทาง`, status: `วางแผนแล้ว`, budget: 0, note: `นั่งรถไฟจาก Shiga เข้าเมืองเกียวโต (หากเหนื่อยสามารถแวะ Ogoto Onsen หรือกลับโอซาก้าเลย)` },
+            { id: `act-8`, day: 2, time: `บ่าย / เย็น`, title: `เดินเล่นย่าน Gion / ริมแม่น้ำ Kamo`, area: `Gion / Kamo River`, category: `เที่ยวชม`, status: `วางแผนแล้ว`, budget: 0, note: `เดินชมบรรยากาศเมืองเก่าและริมน้ำ` },
+            { id: `act-9`, day: 2, time: `เย็น`, title: `เดินทางกลับโอซาก้า (Return to Osaka)`, area: `Osaka`, category: `การเดินทาง`, status: `วางแผนแล้ว`, budget: 0, note: `กลับเข้าที่พักย่าน Honmachi` },
+
+            { id: `act-10`, day: 3, time: `เช้า`, title: `เดินทางไปเกียวโต / เมืองอุจิ (Go to Kyoto / Uji)`, area: `Kyoto / Uji`, category: `เที่ยวชม`, status: `วางแผนแล้ว`, budget: 0, note: `Midosuji → Yodoyabashi ต่อ Keihan Line → Uji · รีบไปกดคิว Nakamura Tokichi แล้วเดินวัดเบียวโดอิน` },
+            { id: `act-11`, day: 3, time: `บ่าย`, title: `เที่ยววัดคิโยมิซึเดระ (Go to Kiyomizu-dera)`, area: `Kyoto (Higashiyama)`, category: `เที่ยวชม`, status: `วางแผนแล้ว`, budget: 0, note: `นั่ง Keihan จาก Uji ตรงไป Kiyomizu-Gojo · เดินเนิน Ninenzaka/Sannenzaka (หน้าหนาวมืดเร็ว 17:00 น.)` },
+            { id: `act-12`, day: 3, time: `เย็น`, title: `เดินทางกลับโอซาก้า (Return to Osaka)`, area: `Osaka`, category: `การเดินทาง`, status: `วางแผนแล้ว`, budget: 0, note: `เดินผ่านย่าน Kawaramachi / Pontocho ขึ้น Keihan จาก Gion-Shijo → Yodoyabashi → Honmachi` },
+
+            { id: `act-13`, day: 4, time: `เช้ามืด`, title: `วิ่ง City Run รอบปราสาทโอซาก้า`, area: `Osaka Castle`, category: `กิจกรรม`, status: `วางแผนแล้ว`, budget: 0, note: `วิ่งออกกำลังกายยามเช้าชมวิวคูเมืองและปราสาทด้านนอก (ไม่ต้องเสียเวลาเข้าข้างในตัวปราสาท)` },
+            { id: `act-14`, day: 4, time: `เช้า`, title: `เดินทางไปวัดคัตสึโอจิ (Go to Katsuoji Temple)`, area: `Minoh, Osaka`, category: `เที่ยวชม`, status: `วางแผนแล้ว`, budget: 0, note: `วัดดารุมะ · Midosuji สุดสาย Minoh-Kayano + Hankyu Bus #30 (ออก ชม.ละ 1–2 คัน · เผื่อเวลา 4–4.5 ชม.)` },
+            { id: `act-15`, day: 4, time: `บ่าย / เย็น`, title: `ช้อปปิ้งและตะลุยกินรอบเมืองโอซาก้า`, area: `Osaka`, category: `ช้อปปิ้ง & อาหาร`, status: `วางแผนแล้ว`, budget: 0, note: `เก็บตกโซน Amerikamura / Orange Street, ร้านขายยา Sun Drug และ Donki สาขา Midosuji Mitsudera` },
+
+            { id: `act-16`, day: 5, time: `เช้า`, title: `เช็กเอาท์จากโรงแรม (Check out)`, area: `Honmachi, Osaka`, category: `ที่พัก`, status: `ยืนยันแล้ว`, budget: 0, note: `Travelodge Honmachi Osaka (ฝากกระเป๋าก่อนเที่ยว · เผื่อเวลารอลิฟต์ช่วง 10:00 น.)` },
+            { id: `act-17`, day: 5, time: `เช้า`, title: `เดินเล่นย่าน Namba / Denden Town`, area: `Namba / Denden Town`, category: `ช้อปปิ้ง & อาหาร`, status: `วางแผนแล้ว`, budget: 0, note: `ย่านสินค้าอนิเมะ เกม Takashimaya / Namba Parks · ช้อปของฝากให้ครบจากในเมืองก่อนไป T2` },
+            { id: `act-18`, day: 5, time: `บ่าย`, title: `เดินทางไปสนามบินคันไซ (Go to airport)`, area: `Kansai Airport`, category: `การเดินทาง`, status: `วางแผนแล้ว`, budget: 0, note: `ถึง KIX ก่อนบิน 3–3.5 ชม. เพื่อสแกนตู้ Tax Refund ก่อนโหลดกระเป๋า + นั่ง Shuttle Bus ไป T2` },
+            { id: `act-19`, day: 5, time: `เย็น (19:15)`, title: `เดินทางกลับกรุงเทพฯ (Return to BKK)`, area: `KIX → BKK`, category: `การเดินทาง`, status: `ยืนยันแล้ว`, budget: 0, note: `Peach Air KIX-BKK (19:15-23:55) · เช็กอินและเคาน์เตอร์ปิดก่อนบิน 50 นาทีตรง · ใส่โค้ตขึ้นเครื่อง` }
+        ];
+
+        const PRESET_STANDARD = {
+            'act-1': 0, 'act-2': 1160, 'act-3': 400, 'act-4': 0, 'act-5': 3500,
+            'act-6': 7820, 'act-7': 800, 'act-8': 2000, 'act-9': 600,
+            'act-10': 3800, 'act-11': 1400, 'act-12': 2000,
+            'act-13': 200, 'act-14': 2500, 'act-15': 15000,
+            'act-16': 0, 'act-17': 16000, 'act-18': 1300, 'act-19': 0
+        };
+
+        const PRESET_FRUGAL = {
+            'act-1': 0, 'act-2': 1160, 'act-3': 400, 'act-4': 0, 'act-5': 2000,
+            'act-6': 6900, 'act-7': 800, 'act-8': 1200, 'act-9': 600,
+            'act-10': 2500, 'act-11': 1100, 'act-12': 1200,
+            'act-13': 0, 'act-14': 2200, 'act-15': 10000,
+            'act-16': 0, 'act-17': 10000, 'act-18': 1300, 'act-19': 0
+        };
+
+        const DEFAULT_PRETRIP = [
+            { id: `pt-flight`, title: `ตั๋วเครื่องบิน Peach Air ไป-กลับ`, amountTHB: 13130, paid: true, note: `รวม Carry-on 7 กก. ขาไป + โหลด 20 กก. และเลือกที่นั่งขากลับ` },
+            { id: `pt-bag`, title: `โหลดกระเป๋าขาไป 20 กก. (ทางเลือก)`, amountTHB: 0, paid: false, note: `หากต้องการโหลดเพิ่มจ่าย 1,320 บ. (เลือกที่นั่งขาไป 390–900 บ.)` },
+            { id: `pt-hotel`, title: `ที่พัก Travelodge Honmachi Osaka (4 คืน)`, amountTHB: 0, paid: true, note: `จองผ่านเว็บตรง (จ่ายที่โรงแรม/ตัดบัตรใกล้เข้าพัก)` },
+            { id: `pt-ins`, title: `ประกันการเดินทาง MSIG แผน Easy 2`, amountTHB: 392.5, paid: true, note: `Cashless OPD/IPD 3 ล้านบาท + คุ้มครองเที่ยวบินดีเลย์` },
+            { id: `pt-winter`, title: `เสื้อกันหนาว & อุปกรณ์กันหนาว`, amountTHB: 5500, paid: false, note: `เสื้อโค้ตกันลม, Heattech Extra Warm, ถุงมือกันน้ำเล่นซิปไลน์` },
+            { id: `pt-luggage`, title: `กระเป๋าเสริมพับได้ / กระเป๋าเดินทาง`, amountTHB: 500, paid: false, note: `กระเป๋าผ้าร่มพับได้ใส่ของฝากโหลดขากลับ 20 กก.` }
+        ];
+
+        const RESTAURANTS = [
+            { name: `Udon Kyutaro (ウドン キュータロー)`, type: `Local ลับ`, area: `Honmachi`, price: `¥500–850`, dish: `Kake Udon ซุปดาชิ + เทมปุระไก่ (Toriten) / อุด้งหมูชาชูย่างไฟ`, tip: `เดินจาก Travelodge Honmachi 3 นาที! ร้านยืนกิน เปิด 07:00 น. คะแนน Tabelog 3.8+` },
+            { name: `Tonkatsu Katsutaro (かつ太郎)`, type: `Local ลับ`, area: `Honmachi`, price: `¥800–1,000`, dish: `Miso Katsu กระทะร้อน, คัตสึโทจิหมูทอดต้มไข่หม้อดิน`, tip: `ร้านคุณลุงคุณป้าใต้ตึกสำนักงาน ลูกค้าเป็นพนักงานออฟฟิศท้องถิ่นล้วน` },
+            { name: `Torisei (鳥せゑ)`, type: `Local ลับ`, area: `Kyoto / Uji`, price: `¥850–1,000`, dish: `Yakitori-don ข้าวหน้าไก่ย่างถ่าน, Oyakodon`, tip: `ย่าน Sanjo / Gion ใช้เนื้อไก่ล้วน 100% ปลอดภัยสำหรับคนไม่ทานเนื้อวัว` },
+            { name: `Tosuiro (豆水楼)`, type: `Local ลับ`, area: `Kyoto / Uji`, price: `¥1,800–3,000`, dish: `Yudofu หม้อไฟเต้าหู้ร้อนโบราณ`, tip: `ย่าน Kiyamachi เหมาะสำหรับวันอากาศหนาวจัด เต้าหู้นุ่มเนียนเหมือนพุดดิ้ง` },
+            { name: `Oden Yasuke (やすけ)`, type: `Local ลับ`, area: `Dotonbori / Namba`, price: `¥1,000–1,800`, dish: `หัวไชเท้าต้ม Daikon, ไข่ต้ม, เต้าหู้ทอด, ชิคุวะ`, tip: `ตรอกหลัง Dotonbori / Hozenji เคาน์เตอร์ไม้เล็กๆ ไร้ป้ายภาษาอังกฤษ อุ่นคลายหนาวดีมาก` },
+
+            { name: `Mizuno (お好み焼 美津の)`, type: `Must-Try`, area: `Dotonbori / Namba`, price: `¥1,500–2,200`, dish: `Yamaimo-yaki (มันมือเสือ 100%) หน้าหมูคุโรบูตะ + กุ้ง/หอยเชลล์`, tip: `ระดับ Michelin Bib Gourmand แป้งนุ่มละลายไม่เลี่ยน` },
+            { name: `Chibo (千房)`, type: `Must-Try`, area: `Dotonbori / Namba`, price: `¥1,500–2,500`, dish: `ยากิโซบะซีฟู้ด, โอโคโนมิยากิรวมมิตรหมู/ซีฟู้ด`, tip: `มีสาขาทั้ง Dotonbori และ Umeda เชฟทำโชว์บนเตาเทปปัน แยกเมนูหมู/ซีฟู้ดชัดเจน` },
+            { name: `Katsukura (かつくら)`, type: `Must-Try`, area: `Kyoto / Uji`, price: `¥1,600–2,400`, dish: `ทงคัตสึหมูแบรนด์เนม ทอดน้ำมันรำข้าว`, tip: `มีที่ Sanjo / สถานีเกียวโต และ Umeda บดงาคั่วเอง เติมข้าวบาร์เลย์/ซุป/กะหล่ำปลีไม่อั้น` },
+            { name: `Tonkatsu Epais (エペ)`, type: `Must-Try`, area: `Umeda`, price: `¥2,200–3,500`, dish: `ทงคัตสึหมูดำ Kagoshima Kurobuta จิ้มเกลือทรัฟเฟิล`, tip: `ย่าน Kitashinchi ใกล้ Umeda ควรจองล่วงหน้าหรือไปต่อคิวก่อนร้านเปิด` },
+            { name: `Kagari Osaka (銀座 篝)`, type: `Must-Try`, area: `Umeda`, price: `¥1,200–1,600`, dish: `Tori Paitan ราเมนซุปไก่เข้มข้นสีขาวนวล + อกไก่ซูวีด์`, tip: `ตั้งอยู่ชั้น B2 ห้าง LUCUA Osaka ซดน้ำซุปร้อนๆ คลายหนาวดีเยี่ยม` },
+            { name: `Human Being Everybody Noodles (人類みな麺類)`, type: `Must-Try`, area: `ทั่วเมือง`, price: `¥950–1,300`, dish: `ราเมนซุปโชยุปลาแห้ง-หอย + หมูชาชูชิ้นหนาเปื่อยนุ่ม`, tip: `ย่าน Nishinakajima นั่ง Midosuji จาก Honmachi เพียง 4 สถานี` },
+            { name: `Tendon Makino (天丼まきの)`, type: `Must-Try`, area: `Kyoto / Uji`, price: `¥1,400–2,000`, dish: `ข้าวหน้าเทมปุระล้นชาม (กุ้ง ปลาหมึก ไข่ออนเซ็น)`, tip: `มีสาขา Teramachi (เกียวโต) และ Umeda ช่วงท้ายมื้อขอน้ำซุปปลามาราดเป็น Chazuke ได้` },
+            { name: `Kushikatsu Daruma (串カツ だるま)`, type: `Must-Try`, area: `Dotonbori / Namba`, price: `¥1,200–2,000`, dish: `ของทอดเสียบไม้ (หมูสามชั้น กุ้ง หอยเชลล์ ชีส ไข่นกกระทา)`, tip: `สั่งเป็นไม้เดี่ยวได้ตามชอบ แป้งบางกรอบไม่อมน้ำมัน` },
+            { name: `Kogaryu (甲賀流)`, type: `Must-Try`, area: `Dotonbori / Namba`, price: `¥550–750`, dish: `ทาโกะยากิแป้งซุปดาชิ ปลาหมึกยักษ์ซอสมายองเนส`, tip: `อยู่ย่าน Amerikamura ใกล้ Shinsaibashi ได้รางวัล Bib Gourmand` },
+
+            { name: `Nakamura Tokichi Honten (中村藤吉 本店)`, type: `มัทฉะ & คาเฟ่`, area: `Kyoto / Uji`, price: `¥1,200–2,000`, dish: `Maruto Parfait ในกระบอกไม้ไผ่ + มัทฉะชงสด`, tip: `ถึงสถานี Uji แล้วให้รีบเดินไปกดบัตรคิวร้านนี้เป็นอันดับแรก ก่อนไปเดินวัดเบียวโดอิน` },
+            { name: `Itohkyuemon (伊藤久右衛門)`, type: `มัทฉะ & คาเฟ่`, area: `Kyoto / Uji`, price: `¥1,000–1,800`, dish: `Matcha Soba (โซบะชาเขียวร้อน) + พาร์เฟต์ตามฤดูกาล`, tip: `เหมาะทานมื้อเที่ยงในเมืองอุจิ และมีโซนของฝากนามะช็อกโกแลตชาเขียว` },
+            { name: `Tsuen Tea (通圓)`, type: `มัทฉะ & คาเฟ่`, area: `Kyoto / Uji`, price: `¥700–1,200`, dish: `มัทฉะร้อนคู่ดังโงะชาเขียว`, tip: `ร้านน้ำชาเก่าแก่ที่สุดในญี่ปุ่น (เปิดปี ค.ศ. 1160) เชิงสะพาน Uji บรรยากาศบ้านไม้โบราณ` },
+            { name: `La Collina Omihachiman`, type: `มัทฉะ & คาเฟ่`, area: `Shiga`, price: `¥600–1,500`, dish: `เค้กบามคูเฮนอบร้อนสดใหม่ Club Harie + ขนม Taneya`, tip: `จุดเช็กอินแผนสำรอง Omihachiman นั่งบัสจากคลอง Hachiman-bori 5–10 นาที` },
+
+            { name: `Saizeriya (ไซเซริยะ)`, type: `ประหยัด & Chains`, area: `ทั่วเมือง`, price: `¥300–1,000`, dish: `Milano Doria (¥300), หอยทากอบเนย (¥400), Drink Bar ¥200`, tip: `อิตาเลียนสไตล์ญี่ปุ่นราคาคุ้มที่สุด โต๊ะกว้าง นั่งพักขาคลายหนาวได้ยาวๆ` },
+            { name: `Matsuya (松屋)`, type: `ประหยัด & Chains`, area: `Honmachi`, price: `¥400–750`, dish: `เซ็ตหมูผัดขิง, ข้าวหน้าแกงกะหรี่, เซ็ตอาหารเช้า`, tip: `แถมซุปมิโซะร้อนฟรีทุกชาม เลือกเมนูหมู/ไก่แทนเนื้อได้ง่ายผ่านตู้สั่ง` },
+            { name: `Yayoi Ken (やよい軒)`, type: `ประหยัด & Chains`, area: `ทั่วเมือง`, price: `¥750–1,100`, dish: `ปลาซาบะย่างซีอิ๊ว, คัตสึโทจิ (หมูทอดต้มไข่กระทะร้อน)`, tip: `มีเครื่องกดเติมข้าวสวยร้อนฟรีแบบไม่อั้น (Free Rice Refill)` },
+            { name: `Marugame Seimen (丸亀製麺)`, type: `ประหยัด & Chains`, area: `ทั่วเมือง`, price: `¥390–700`, dish: `อุด้งเส้นสด + เทมปุระไก่/กุ้ง/ผัก`, tip: `โรยต้นหอมซอยและแป้งกรอบเทนคาสุฟรีไม่อั้น รวดเร็วไม่เสียเวลาเที่ยว` },
+            { name: `Nakau (なか卯)`, type: `ประหยัด & Chains`, area: `ทั่วเมือง`, price: `¥450–700`, dish: `Oyakodon ข้าวหน้าไก่ไข่นุ่ม + อุด้งซุปร้อน`, tip: `ไข่เยิ้มหอมหวาน ราคาเริ่มต้นเพียง ~450 เยน` },
+            { name: `Gyoza no Ohsho (餃子の王将)`, type: `ประหยัด & Chains`, area: `ทั่วเมือง`, price: `¥350–900`, dish: `เกี๊ยวซ่ากรอบฉ่ำ + ข้าวผัด (Chahan)`, tip: `อิ่มจุกเสิร์ฟเร็ว มีสาขาใกล้สถานีรถไฟใหญ่ทั่วไป` },
+            { name: `Katsuya (かつや)`, type: `ประหยัด & Chains`, area: `ทั่วเมือง`, price: `¥550–700`, dish: `Katsudon ข้าวหน้าหมูทอดราดไข่`, tip: `ทอดสดใหม่ถูกกว่าห้างเกินครึ่ง มักได้คูปองลด ¥100 สำหรับมื้อถัดไป` },
+            { name: `Tenya (天丼てんや)`, type: `ประหยัด & Chains`, area: `ทั่วเมือง`, price: `¥550–650`, dish: `Tendon ข้าวหน้าเทมปุระรวมราดซอสทาเระ`, tip: `แป้งบางกรอบ รวดเร็ว ราคาสบายกระเป๋ามาก` },
+            { name: `ซูเปอร์มาร์เก็ต Life / KOHYO (ป้ายเหลือง)`, type: `ประหยัด & Chains`, area: `Honmachi`, price: `¥300–500`, dish: `ข้าวกล่องเบนโตะ, หมูทอด, อาหารปรุงสุกลดราคา 20–50%`, tip: `ไปช่วง 19:30–20:30 น. เป็นต้นไป ซื้อมาอุ่นไมโครเวฟทานที่ Travelodge Honmachi ได้` }
+        ];
+
+        const MALLS = [
+            { name: `Hankyu Umeda`, zone: `Umeda`, highlight: `สกินแคร์ตัวท็อป & Depachika ขนมของฝากหรู (ชั้น B1–B2)`, tip: `เคาน์เตอร์เครื่องสำอางอลังการสุดในคันไซ ขนมแบรนด์ร่วมมือพิเศษเพียบ` },
+            { name: `LUCUA & LUCUA 1100`, zone: `Umeda`, highlight: `แฟชั่นญี่ปุ่นวัยรุ่น-ทำงาน (BEAMS, United Arrows, Freak's Store)`, tip: `เชื่อมตรง JR Osaka ชั้น B2 เป็น Food Hall และมีร้านราเมน Kagari` },
+            { name: `Grand Front Osaka`, zone: `Umeda`, highlight: `MUJI สาขาใหญ่, แบรนด์ Outdoor, คาเฟ่วิวสวย`, tip: `ทางเดินกว้างขวางโปร่งโล่ง เหมาะเดินดูของแต่งบ้านและอุปกรณ์เดินป่า` },
+            { name: `HEP FIVE`, zone: `Umeda`, highlight: `ชิงช้าสวรรค์สีแดงบนดาดฟ้า, แฟชั่นวัยรุ่น, เกมเซ็นเตอร์`, tip: `สายป๊อปคัลเจอร์ ตู้คีบตุ๊กตา และเสื้อผ้าแนวสตรีทราคาย่อมเยา` },
+            { name: `Daimaru Umeda`, zone: `Umeda`, highlight: `ชั้น 13: Pokémon Center Osaka, Nintendo OSAKA, One Piece, Capcom`, tip: `จุดรวมสายสะสมคาแรกเตอร์ฝั่งโซนเหนือ ไม่ต้องไปแย่งคิวฝั่งใต้` },
+            { name: `KITTE Osaka`, zone: `Umeda`, highlight: `ศูนย์รวมของฝาก Local Specialty จากทั่วทุกภูมิภาคญี่ปุ่น`, tip: `ห้างใหม่ในอาคาร JP Tower ทางออกทิศตะวันตกของ JR Osaka` },
+            { name: `Grand Green Osaka`, zone: `Umeda`, highlight: `สวน Umekita Park + Time Out Market Osaka`, tip: `พื้นที่สีเขียวโปร่งโล่ง เหมาะไปนั่งจิบกาแฟ ถ่ายรูป พักผ่อน` },
+            { name: `Hanshin Umeda`, zone: `Umeda`, highlight: `Food Hall & Snack Bar ของกินท้องถิ่น (Ikayaki ปลาหมึกย่าง)`, tip: `อยู่ติด Hankyu Umeda แต่ของกินราคาน่ารักและเข้าถึงง่ายกว่า` },
+
+            { name: `Takashimaya Osaka`, zone: `Dotonbori / Namba`, highlight: `ติดสถานี Nankai Namba · แบรนด์หรู & Food Hall ใหญ่`, tip: `สะดวกที่สุดสำหรับแวะซื้อขนมของฝากวันสุดท้ายก่อนขึ้นรถไฟ Nankai ไป KIX` },
+            { name: `Namba Parks`, zone: `Dotonbori / Namba`, highlight: `สถาปัตยกรรมหุบเขา & สวนลอยฟ้า, Montbell, Snow Peak, North Face`, tip: `ห้างเดินสบายไม่แออัด สาย Outdoor และสตรีทแวร์ต้องมา` },
+            { name: `Daimaru Shinsaibashi & PARCO`, zone: `Dotonbori / Namba`, highlight: `Daimaru ชั้น 9 (Pokémon DX/Jump) · PARCO ชั้น 6 (Ghibli, Godzilla)`, tip: `สองห้างเดินทะลุถึงกันได้ เป็นจุดรวมคาแรกเตอร์ใหญ่ที่สุดใน Shinsaibashi` },
+            { name: `Amerikamura & Orange Street`, zone: `Dotonbori / Namba`, highlight: `ร้านวินเทจมือสอง (2nd STREET, KINJI, JAM) & สตรีทแฟชั่น`, tip: `ใกล้โรงแรม Honmachi เหมาะจัดไว้ช่วงบ่าย Day 4 แทนการข้ามไป Nakazakicho` },
+            { name: `Den Den Town (Nipponbashi)`, zone: `Dotonbori / Namba`, highlight: `ย่านสินค้าอนิเมะ เกม ฟิกเกอร์ การ์ด และเครื่องใช้ไฟฟ้า`, tip: `อยู่ในแผนเช้า Day 5 เดินเล่นเรื่อยๆ ก่อนกลับโรงแรมรับกระเป๋าไปสนามบิน` },
+
+            { name: `Kawaramachi / Teramachi / Nishiki`, zone: `Kyoto / Uji`, highlight: `Takashimaya Kyoto, Fujii Daimaru, ตรอกช้อปปิ้งในร่ม Teramachi`, tip: `เดินช้อปปิ้งหลบหนาวและหาของกินในตรอก Pontocho ช่วงเย็น Day 3 ก่อนกลับโอซาก้า` },
+
+            { name: `Don Quijote (สาขา Midosuji Mitsudera)`, zone: `ร้านยา, Donki & Outdoor`, highlight: `ขนมของฝาก ของใช้ครบวงจร เปิดดึก คิวน้อยกว่า Dotonbori`, tip: `แนะนำสาขานี้เพื่อเลี่ยงคิว Tax Refund 30–60 นาทีที่ริมคลอง · รวมบิล ¥10,000+ ลดเพิ่ม 5%` },
+            { name: `Sun Drug / Daikoku Drug / Matsumoto Kiyoshi`, zone: `ร้านยา, Donki & Outdoor`, highlight: `ยาสามัญ, วิตามิน, สกินแคร์ (Annessa, LuLuLun, ยาหยอดตา Rohto)`, tip: `ราคาตั้งต้นถูกกว่า Donki 10–25% แต่ปิดเร็วกว่า (~20:30–21:30 น.)` },
+            { name: `Workman Colors (Namba City / Namba Walk)`, zone: `ร้านยา, Donki & Outdoor`, highlight: `เสื้อกันหนาวกันลม/กันน้ำ, ถุงมือ, กางเกงฟลีซ สเปกโหดราคาถูก`, tip: `เริ่มต้นเพียง ¥1,900–3,900 คุ้มค่ามากสำหรับเตรียมลุยหิมะ` },
+            { name: `Montbell (Namba Parks / Grand Front)`, zone: `ร้านยา, Donki & Outdoor`, highlight: `แบรนด์เอาต์ดอร์ญี่ปุ่นน้ำหนักเบา เก็บความอบอุ่นสูง`, tip: `ซื้อที่ญี่ปุ่นถูกกว่าไทย ~20–30% และทำ Tax Refund ได้` }
+        ];
+
+        // =========================================================================
+        // 2. APPLICATION STATE
+        // =========================================================================
+        let appState = {
+            itinerary: JSON.parse(JSON.stringify(DEFAULT_ITINERARY)),
+            exchangeRate: 0.23,
+            preTripExpenses: JSON.parse(JSON.stringify(DEFAULT_PRETRIP)),
+            activeWorkspace: `itinerary`,
+            dayFilter: `all`,
+            directoryType: `restaurants`,
+            uiPrefs: {
+                headerDetailsOpen: false,
+                restNoticeOpen: false,
+                mallNoticeOpen: false,
+                directoryView: 'grid'
+            }
+        };
+
+        let dragSourceId = null;
+        let toastTimer = null;
+        let chartCategoryInstance = null;
+        let chartDailyInstance = null;
+
+        // =========================================================================
+        // 3. PERSISTENCE & INITIALIZATION
+        // =========================================================================
+        const STORAGE_KEY = 'osaka-trip-2027-state-v1';
+        const STORAGE_VERSION = 1;
+        let storageWarned = false;
+
+        const StorageAdapter = {
+            save: function (payload) {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+            },
+            load: function () {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return null;
+                return JSON.parse(raw);
+            }
+        };
+
+        function sanitizeStateData(raw) {
+            const result = {};
+            if (!raw || typeof raw !== 'object') return result;
+
+            if (Array.isArray(raw.itinerary)) {
+                result.itinerary = raw.itinerary
+                    .filter(function (entry) {
+                        return entry && typeof entry === 'object' && String(entry.title || '').trim().length > 0;
+                    })
+                    .map(function (entry, idx) {
+                        const rawDay = Number(entry.day);
+                        const day = Number.isFinite(rawDay) ? Math.min(5, Math.max(1, Math.round(rawDay))) : 1;
+                        const status = entry.status === 'ยืนยันแล้ว' ? 'ยืนยันแล้ว' : 'วางแผนแล้ว';
+                        const budgetNum = Number(entry.budget);
+                        return {
+                            id: String(entry.id || `act-imported-${Date.now()}-${idx}`),
+                            day: day,
+                            time: String(entry.time || ''),
+                            title: String(entry.title || '').trim(),
+                            area: String(entry.area || ''),
+                            category: String(entry.category || 'เที่ยวชม'),
+                            status: status,
+                            budget: Number.isFinite(budgetNum) ? Math.max(0, budgetNum) : 0,
+                            note: String(entry.note || '')
+                        };
+                    });
+            }
+
+            if (typeof raw.exchangeRate === 'number' && Number.isFinite(raw.exchangeRate) && raw.exchangeRate > 0 && raw.exchangeRate <= 2) {
+                result.exchangeRate = raw.exchangeRate;
+            }
+
+            if (Array.isArray(raw.preTripExpenses)) {
+                result.preTripExpenses = raw.preTripExpenses
+                    .filter(function (entry) {
+                        return entry && typeof entry === 'object' && String(entry.title || '').trim().length > 0;
+                    })
+                    .map(function (entry, idx) {
+                        const amt = Number(entry.amountTHB);
+                        return {
+                            id: String(entry.id || `pt-imported-${Date.now()}-${idx}`),
+                            title: String(entry.title || '').trim(),
+                            amountTHB: Number.isFinite(amt) ? Math.max(0, amt) : 0,
+                            paid: Boolean(entry.paid),
+                            note: String(entry.note || '')
+                        };
+                    });
+            }
+
+            if (raw.uiPrefs && typeof raw.uiPrefs === 'object') {
+                result.uiPrefs = {
+                    headerDetailsOpen: Boolean(raw.uiPrefs.headerDetailsOpen),
+                    restNoticeOpen: Boolean(raw.uiPrefs.restNoticeOpen),
+                    mallNoticeOpen: Boolean(raw.uiPrefs.mallNoticeOpen),
+                    directoryView: raw.uiPrefs.directoryView === 'list' ? 'list' : 'grid'
+                };
+            }
+
+            return result;
+        }
+
+        function saveState() {
+            try {
+                const payload = {
+                    version: STORAGE_VERSION,
+                    updatedAt: new Date().toISOString(),
+                    itinerary: appState.itinerary,
+                    exchangeRate: appState.exchangeRate,
+                    preTripExpenses: appState.preTripExpenses,
+                    uiPrefs: appState.uiPrefs
+                };
+                StorageAdapter.save(payload);
+            } catch (err) {
+                console.error('State save error:', err);
+                if (!storageWarned) {
+                    storageWarned = true;
+                    showToast('ไม่สามารถบันทึกอัตโนมัติในเบราว์เซอร์นี้ได้ — แนะนำใช้ปุ่ม "สำรอง JSON"');
+                }
+            }
+        }
+
+        function initApp() {
+            try {
+                const saved = StorageAdapter.load();
+                const clean = sanitizeStateData(saved);
+                if (Array.isArray(clean.itinerary)) {
+                    appState.itinerary = clean.itinerary;
+                }
+                if (typeof clean.exchangeRate === 'number') {
+                    appState.exchangeRate = clean.exchangeRate;
+                }
+                if (Array.isArray(clean.preTripExpenses)) {
+                    appState.preTripExpenses = clean.preTripExpenses;
+                }
+                if (clean.uiPrefs) {
+                    appState.uiPrefs = clean.uiPrefs;
+                }
+            } catch (err) {
+                console.error('State restore error:', err);
+            }
+
+            const rateInput = document.getElementById('exchange-rate-input');
+            if (rateInput) rateInput.value = String(appState.exchangeRate);
+
+            populateDirectoryCategoryOptions();
+            applyUIPrefs();
+            renderAll();
+
+            if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator && typeof location !== 'undefined' && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+                navigator.serviceWorker.register('./sw.js').catch(function (err) {
+                    console.warn('Service worker registration skipped:', err);
+                });
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', initApp);
+
+        // =========================================================================
+        // 4. FORMATTING & UTILITY HELPERS
+        // =========================================================================
+        function formatJPY(val) {
+            const n = Math.round(Number(val) || 0);
+            return `¥${n.toLocaleString('en-US')}`;
+        }
+
+        function formatTHB(val) {
+            const n = Number(val) || 0;
+            return `฿${n.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 0 })}`;
+        }
+
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function showToast(msg) {
+            const el = document.getElementById('toast-banner');
+            if (!el) return;
+            el.textContent = msg;
+            el.hidden = false;
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(function () {
+                el.hidden = true;
+            }, 3000);
+        }
+
+        function refreshIcons() {
+            if (window.lucide && typeof window.lucide.createIcons === 'function') {
+                window.lucide.createIcons();
+            }
+        }
+
+        // =========================================================================
+        // 5. WORKSPACE SWITCHING & ADVISORY TOGGLE
+        // =========================================================================
+        function switchWorkspace(name) {
+            appState.activeWorkspace = name;
+            const views = ['itinerary', 'directory', 'budget'];
+            views.forEach(function (v) {
+                const panel = document.getElementById(`view-${v}`);
+                const tab = document.getElementById(`tab-${v}`);
+                const isTarget = v === name;
+                if (panel) panel.hidden = !isTarget;
+                if (tab) {
+                    tab.classList.toggle('active', isTarget);
+                    tab.setAttribute('aria-selected', isTarget ? 'true' : 'false');
+                }
+            });
+
+            if (name === 'budget') {
+                renderBudgetModule();
+            } else if (name === 'directory') {
+                renderDirectory();
+            } else {
+                renderItinerary();
+            }
+            refreshIcons();
+        }
+
+        function applyUIPrefs() {
+            const p = appState.uiPrefs || {};
+
+            const metaBtn = document.getElementById('btn-trip-meta-toggle');
+            const metaContent = document.getElementById('trip-meta-content');
+            const metaOpen = Boolean(p.headerDetailsOpen);
+            if (metaBtn) metaBtn.setAttribute('aria-expanded', metaOpen ? 'true' : 'false');
+            if (metaContent) metaContent.hidden = !metaOpen;
+
+            const restBtn = document.getElementById('btn-rest-notice-toggle');
+            const restBody = document.getElementById('rest-notice-body');
+            const restOpen = Boolean(p.restNoticeOpen);
+            if (restBtn) restBtn.setAttribute('aria-expanded', restOpen ? 'true' : 'false');
+            if (restBody) restBody.hidden = !restOpen;
+
+            const mallBtn = document.getElementById('btn-mall-notice-toggle');
+            const mallBody = document.getElementById('mall-notice-body');
+            const mallOpen = Boolean(p.mallNoticeOpen);
+            if (mallBtn) mallBtn.setAttribute('aria-expanded', mallOpen ? 'true' : 'false');
+            if (mallBody) mallBody.hidden = !mallOpen;
+
+            const isList = p.directoryView === 'list';
+            const dirGrid = document.getElementById('directory-grid');
+            const btnGrid = document.getElementById('btn-view-grid');
+            const btnList = document.getElementById('btn-view-list');
+            if (dirGrid) dirGrid.classList.toggle('is-list', isList);
+            if (btnGrid) {
+                btnGrid.classList.toggle('active', !isList);
+                btnGrid.setAttribute('aria-pressed', !isList ? 'true' : 'false');
+            }
+            if (btnList) {
+                btnList.classList.toggle('active', isList);
+                btnList.setAttribute('aria-pressed', isList ? 'true' : 'false');
+            }
+        }
+
+        function toggleCollapsible(prefKey) {
+            const allowed = ['headerDetailsOpen', 'restNoticeOpen', 'mallNoticeOpen'];
+            if (!allowed.includes(prefKey)) return;
+            appState.uiPrefs[prefKey] = !appState.uiPrefs[prefKey];
+            applyUIPrefs();
+            saveState();
+        }
+
+        function setDirectoryView(mode) {
+            appState.uiPrefs.directoryView = mode === 'list' ? 'list' : 'grid';
+            applyUIPrefs();
+            saveState();
+        }
+
+        function toggleAdvisory() {
+            const content = document.getElementById('advisory-content');
+            const btn = document.getElementById('btn-advisory-toggle');
+            const chev = document.getElementById('advisory-chevron');
+            if (!content || !btn) return;
+            const isHidden = content.hidden;
+            content.hidden = !isHidden;
+            btn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+            if (chev) {
+                chev.style.transform = isHidden ? 'rotate(180deg)' : 'rotate(0deg)';
+            }
+        }
+
+        // =========================================================================
+        // 6. KPI SUMMARY & MASTER RENDER
+        // =========================================================================
+        function renderKPIs() {
+            const items = appState.itinerary;
+            const total = items.length;
+            const confirmed = items.filter(function (i) { return i.status === 'ยืนยันแล้ว'; }).length;
+            const pct = total > 0 ? Math.round((confirmed / total) * 100) : 0;
+            const totalJPY = items.reduce(function (sum, i) { return sum + (Number(i.budget) || 0); }, 0);
+            const itineraryTHB = totalJPY * appState.exchangeRate;
+
+            let paidTHB = 0;
+            let unpaidPreTHB = 0;
+            appState.preTripExpenses.forEach(function (p) {
+                const amt = Number(p.amountTHB) || 0;
+                if (p.paid) paidTHB += amt;
+                else unpaidPreTHB += amt;
+            });
+
+            const grandTHB = paidTHB + unpaidPreTHB + itineraryTHB;
+            const remainingTHB = unpaidPreTHB + itineraryTHB;
+
+            const elCount = document.getElementById('kpi-total-count');
+            const elDays = document.getElementById('kpi-days-breakdown');
+            const elPct = document.getElementById('kpi-confirmed-pct');
+            const elDet = document.getElementById('kpi-confirmed-detail');
+            const elBar = document.getElementById('kpi-progress-bar');
+            const elJPY = document.getElementById('kpi-itinerary-jpy');
+            const elTHB = document.getElementById('kpi-itinerary-thb');
+            const elGrand = document.getElementById('kpi-grand-thb');
+            const elGrandNote = document.getElementById('kpi-grand-note');
+
+            if (elCount) elCount.textContent = `${total} รายการ`;
+            if (elDays) {
+                const counts = [1, 2, 3, 4, 5].map(function (d) {
+                    return `D${d}:${items.filter(function (i) { return Number(i.day) === d; }).length}`;
+                }).join(' · ');
+                elDays.textContent = counts;
+            }
+            if (elPct) elPct.textContent = `${pct}%`;
+            if (elDet) elDet.textContent = `ยืนยันแล้ว ${confirmed} จาก ${total} รายการ`;
+            if (elBar) elBar.style.width = `${pct}%`;
+            if (elJPY) elJPY.textContent = formatJPY(totalJPY);
+            if (elTHB) elTHB.textContent = `≈ ${formatTHB(itineraryTHB)} (เรท ${appState.exchangeRate} บาท/เยน)`;
+            if (elGrand) elGrand.textContent = formatTHB(grandTHB);
+            if (elGrandNote) elGrandNote.textContent = `จ่ายแล้ว ${formatTHB(paidTHB)} · เตรียมเพิ่ม ${formatTHB(remainingTHB)}`;
+        }
+
+        function renderAll() {
+            renderKPIs();
+            renderItinerary();
+            renderDirectory();
+            renderBudgetModule();
+            refreshIcons();
+        }
+
+        // =========================================================================
+        // 7. ITINERARY RENDER & DRAG-AND-DROP
+        // =========================================================================
+        function setDayFilter(dayVal) {
+            appState.dayFilter = String(dayVal);
+            const pills = document.querySelectorAll('#day-filter-bar .day-pill');
+            pills.forEach(function (pill) {
+                pill.classList.toggle('active', pill.dataset.day === appState.dayFilter);
+            });
+            renderItinerary();
+            refreshIcons();
+        }
+
+        function renderItinerary() {
+            const board = document.getElementById('itinerary-board');
+            if (!board) return;
+
+            const searchEl = document.getElementById('itin-search');
+            const catEl = document.getElementById('itin-cat-filter');
+            const statusEl = document.getElementById('itin-status-filter');
+
+            const query = (searchEl ? searchEl.value : '').trim().toLowerCase();
+            const catFilter = catEl ? catEl.value : 'all';
+            const statusFilter = statusEl ? statusEl.value : 'all';
+
+            const daysToShow = appState.dayFilter === 'all' ? [1, 2, 3, 4, 5] : [Number(appState.dayFilter)];
+
+            let html = '';
+            daysToShow.forEach(function (dayNum) {
+                const info = DAY_INFO[dayNum];
+                const dayAllItems = appState.itinerary.filter(function (i) { return Number(i.day) === dayNum; });
+                const dayTotalJPY = dayAllItems.reduce(function (s, i) { return s + (Number(i.budget) || 0); }, 0);
+
+                const filteredItems = dayAllItems.filter(function (item) {
+                    if (catFilter !== 'all' && item.category !== catFilter) return false;
+                    if (statusFilter !== 'all' && item.status !== statusFilter) return false;
+                    if (query) {
+                        const hay = `${item.title} ${item.area} ${item.note} ${item.time}`.toLowerCase();
+                        if (!hay.includes(query)) return false;
+                    }
+                    return true;
+                });
+
+                let cardsHtml = '';
+                if (filteredItems.length === 0) {
+                    cardsHtml = `<div class="empty-lane">ไม่มีกิจกรรมที่แสดงในวันนี้ — ลากการ์ดจากวันอื่นมาวาง หรือกด "+ เพิ่ม"</div>`;
+                } else {
+                    filteredItems.forEach(function (item, idx) {
+                        const isConfirmed = item.status === 'ยืนยันแล้ว';
+                        const statusClass = isConfirmed ? 'confirmed' : 'planned';
+                        const cardStateClass = isConfirmed ? 'is-confirmed' : 'is-planned';
+                        const isFirst = idx === 0;
+                        const isLast = idx === filteredItems.length - 1;
+
+                        cardsHtml += `
+              <article class="activity-card ${cardStateClass}"
+                draggable="true"
+                data-id="${escapeHtml(item.id)}"
+                data-day="${dayNum}"
+                ondragstart="handleCardDragStart(event, '${escapeHtml(item.id)}')"
+                ondragend="handleCardDragEnd(event)"
+                ondragover="handleCardDragOver(event)"
+                ondragleave="handleCardDragLeave(event)"
+                ondrop="handleCardDropOnCard(event, '${escapeHtml(item.id)}')">
+                <div class="activity-top">
+                  <div class="activity-badges">
+                    <span class="drag-grip" title="ลากเพื่อจัดลำดับหรือย้ายวัน" aria-hidden="true">
+                      <i data-lucide="grip-vertical" class="icon-sm"></i>
+                    </span>
+                    <span class="tag tag-time">${escapeHtml(item.time)}</span>
+                    <span class="tag tag-cat">${escapeHtml(item.category)}</span>
+                  </div>
+                  <button type="button" class="status-btn ${statusClass}" onclick="toggleActivityStatus('${escapeHtml(item.id)}')" title="คลิกเพื่อเปลี่ยนสถานะ">
+                    ${escapeHtml(item.status)}
+                  </button>
+                </div>
+                <h3 class="activity-title">${escapeHtml(item.title)}</h3>
+                <div class="activity-meta">
+                  <span><i data-lucide="map-pin" class="icon-sm" style="vertical-align: -3px;" aria-hidden="true"></i> ${escapeHtml(item.area)}</span>
+                </div>
+                ${item.note ? `<p class="activity-note">${escapeHtml(item.note)}</p>` : ''}
+                <div class="activity-footer">
+                  <span class="activity-budget">${formatJPY(item.budget)}</span>
+                  <div class="activity-actions">
+                    <button type="button" class="btn btn-sm" ${isFirst ? 'disabled' : ''} onclick="moveActivityStep('${escapeHtml(item.id)}', -1)" aria-label="เลื่อนขึ้น" title="เลื่อนขึ้น">
+                      <i data-lucide="arrow-up" class="icon-sm" aria-hidden="true"></i>
+                    </button>
+                    <button type="button" class="btn btn-sm" ${isLast ? 'disabled' : ''} onclick="moveActivityStep('${escapeHtml(item.id)}', 1)" aria-label="เลื่อนลง" title="เลื่อนลง">
+                      <i data-lucide="arrow-down" class="icon-sm" aria-hidden="true"></i>
+                    </button>
+                    <button type="button" class="btn btn-sm" onclick="openActivityModal('${escapeHtml(item.id)}', ${dayNum})">
+                      <i data-lucide="pencil" class="icon-sm" aria-hidden="true"></i>
+                      แก้ไข
+                    </button>
+                    <button type="button" class="btn btn-sm" onclick="deleteActivity('${escapeHtml(item.id)}', this)">
+                      <i data-lucide="trash-2" class="icon-sm" aria-hidden="true"></i>
+                      ลบ
+                    </button>
+                  </div>
+                </div>
+              </article>
+            `;
+                    });
+                }
+
+                html += `
+          <section class="day-lane"
+            data-day="${dayNum}"
+            ondragover="handleLaneDragOver(event)"
+            ondragleave="handleLaneDragLeave(event)"
+            ondrop="handleLaneDrop(event, ${dayNum})">
+            <div class="day-lane-header">
+              <div>
+                <h2 class="day-title">${escapeHtml(info.title)}</h2>
+                <div class="day-subtitle">${escapeHtml(info.sub)}</div>
+              </div>
+              <div class="day-summary-meta">
+                <span class="tag mono-num">${dayAllItems.length} รายการ · ${formatJPY(dayTotalJPY)}</span>
+                <button type="button" class="btn btn-sm" onclick="openActivityModal(null, ${dayNum})">
+                  <i data-lucide="plus" class="icon-sm" aria-hidden="true"></i>
+                  เพิ่มใน Day ${dayNum}
+                </button>
+              </div>
+            </div>
+            <div class="drop-zone-list">
+              ${cardsHtml}
+            </div>
+          </section>
+        `;
+            });
+
+            board.innerHTML = html;
+            refreshIcons();
+        }
+
+        // Drag & Drop Handlers
+        function handleCardDragStart(e, id) {
+            dragSourceId = id;
+            if (e.dataTransfer) {
+                e.dataTransfer.effectAllowed = 'move';
+                e.dataTransfer.setData('text/plain', id);
+            }
+            const card = e.currentTarget;
+            if (card) card.classList.add('dragging');
+        }
+
+        function handleCardDragEnd(e) {
+            dragSourceId = null;
+            document.querySelectorAll('.dragging, .drag-over, .drop-target-above').forEach(function (el) {
+                el.classList.remove('dragging', 'drag-over', 'drop-target-above');
+            });
+        }
+
+        function handleCardDragOver(e) {
+            e.preventDefault();
+            const targetCard = e.currentTarget;
+            if (!targetCard || targetCard.dataset.id === dragSourceId) return;
+            targetCard.classList.add('drop-target-above');
+        }
+
+        function handleCardDragLeave(e) {
+            e.currentTarget.classList.remove('drop-target-above');
+        }
+
+        function handleCardDropOnCard(e, targetId) {
+            e.preventDefault();
+            e.stopPropagation();
+            e.currentTarget.classList.remove('drop-target-above');
+            const sourceId = dragSourceId || (e.dataTransfer ? e.dataTransfer.getData('text/plain') : null);
+            if (!sourceId || sourceId === targetId) return;
+
+            const srcIdx = appState.itinerary.findIndex(function (i) { return i.id === sourceId; });
+            const tgtIdx = appState.itinerary.findIndex(function (i) { return i.id === targetId; });
+            if (srcIdx === -1 || tgtIdx === -1) return;
+
+            const targetDay = appState.itinerary[tgtIdx].day;
+            const movedItem = appState.itinerary.splice(srcIdx, 1)[0];
+            movedItem.day = targetDay;
+
+            const newTgtIdx = appState.itinerary.findIndex(function (i) { return i.id === targetId; });
+            appState.itinerary.splice(newTgtIdx, 0, movedItem);
+
+            saveState();
+            renderAll();
+            showToast(`ย้าย "${movedItem.title}" ไปยัง Day ${targetDay} แล้ว`);
+        }
+
+        function handleLaneDragOver(e) {
+            e.preventDefault();
+            e.currentTarget.classList.add('drag-over');
+        }
+
+        function handleLaneDragLeave(e) {
+            if (!e.currentTarget.contains(e.relatedTarget)) {
+                e.currentTarget.classList.remove('drag-over');
+            }
+        }
+
+        function handleLaneDrop(e, targetDay) {
+            e.preventDefault();
+            e.currentTarget.classList.remove('drag-over');
+            const sourceId = dragSourceId || (e.dataTransfer ? e.dataTransfer.getData('text/plain') : null);
+            if (!sourceId) return;
+
+            const srcIdx = appState.itinerary.findIndex(function (i) { return i.id === sourceId; });
+            if (srcIdx === -1) return;
+
+            const movedItem = appState.itinerary.splice(srcIdx, 1)[0];
+            movedItem.day = Number(targetDay);
+            appState.itinerary.push(movedItem);
+
+            saveState();
+            renderAll();
+            showToast(`ย้าย "${movedItem.title}" ไปไว้ที่ Day ${targetDay} แล้ว`);
+        }
+
+        function handlePillDragOver(e) {
+            e.preventDefault();
+            e.currentTarget.classList.add('drag-over');
+        }
+
+        function handlePillDragLeave(e) {
+            e.currentTarget.classList.remove('drag-over');
+        }
+
+        function handlePillDrop(e, targetDay) {
+            e.preventDefault();
+            e.currentTarget.classList.remove('drag-over');
+            const sourceId = dragSourceId || (e.dataTransfer ? e.dataTransfer.getData('text/plain') : null);
+            if (!sourceId) return;
+
+            const srcIdx = appState.itinerary.findIndex(function (i) { return i.id === sourceId; });
+            if (srcIdx === -1) return;
+
+            const movedItem = appState.itinerary.splice(srcIdx, 1)[0];
+            movedItem.day = Number(targetDay);
+            appState.itinerary.push(movedItem);
+
+            saveState();
+            renderAll();
+            showToast(`ย้าย "${movedItem.title}" ไปไว้ที่ Day ${targetDay} แล้ว`);
+        }
+
+        // Reorder via Keyboard/Touch buttons
+        function moveActivityStep(id, direction) {
+            const idx = appState.itinerary.findIndex(function (i) { return i.id === id; });
+            if (idx === -1) return;
+            const item = appState.itinerary[idx];
+            const sameDayIndices = [];
+            appState.itinerary.forEach(function (entry, pos) {
+                if (Number(entry.day) === Number(item.day)) sameDayIndices.push(pos);
+            });
+            const posInDay = sameDayIndices.indexOf(idx);
+            const swapPosInDay = posInDay + direction;
+            if (swapPosInDay < 0 || swapPosInDay >= sameDayIndices.length) return;
+
+            const targetGlobalIdx = sameDayIndices[swapPosInDay];
+            const temp = appState.itinerary[targetGlobalIdx];
+            appState.itinerary[targetGlobalIdx] = appState.itinerary[idx];
+            appState.itinerary[idx] = temp;
+
+            saveState();
+            renderAll();
+        }
+
+        // =========================================================================
+        // 8. ADD / EDIT / DELETE / STATUS TOGGLE
+        // =========================================================================
+        function toggleActivityStatus(id) {
+            const item = appState.itinerary.find(function (i) { return i.id === id; });
+            if (!item) return;
+            item.status = item.status === 'ยืนยันแล้ว' ? 'วางแผนแล้ว' : 'ยืนยันแล้ว';
+            saveState();
+            renderAll();
+        }
+
+        function deleteActivity(id, btnEl) {
+            if (btnEl && btnEl.dataset.armed !== 'true') {
+                btnEl.dataset.armed = 'true';
+                btnEl.classList.add('btn-danger-armed');
+                btnEl.textContent = 'ยืนยันลบ?';
+                setTimeout(function () {
+                    if (btnEl && btnEl.dataset.armed === 'true') {
+                        btnEl.dataset.armed = 'false';
+                        btnEl.classList.remove('btn-danger-armed');
+                        renderItinerary();
+                    }
+                }, 3200);
+                return;
+            }
+
+            const idx = appState.itinerary.findIndex(function (i) { return i.id === id; });
+            if (idx === -1) return;
+            const removed = appState.itinerary.splice(idx, 1)[0];
+            saveState();
+            renderAll();
+            showToast(`ลบ "${removed.title}" ออกจากแผนแล้ว`);
+        }
+
+        function openActivityModal(editId, defaultDay) {
+            const modal = document.getElementById('activity-modal');
+            const titleEl = document.getElementById('modal-title');
+            const errEl = document.getElementById('form-error-msg');
+            if (!modal) return;
+            if (errEl) { errEl.hidden = true; errEl.textContent = ''; }
+
+            const fId = document.getElementById('form-id');
+            const fDay = document.getElementById('form-day');
+            const fTime = document.getElementById('form-time');
+            const fTitle = document.getElementById('form-title');
+            const fArea = document.getElementById('form-area');
+            const fCat = document.getElementById('form-category');
+            const fStatus = document.getElementById('form-status');
+            const fBudget = document.getElementById('form-budget');
+            const fNote = document.getElementById('form-note');
+
+            if (editId) {
+                const item = appState.itinerary.find(function (i) { return i.id === editId; });
+                if (!item) return;
+                if (titleEl) titleEl.textContent = `แก้ไขกิจกรรม`;
+                if (fId) fId.value = item.id;
+                if (fDay) fDay.value = String(item.day);
+                if (fTime) fTime.value = item.time;
+                if (fTitle) fTitle.value = item.title;
+                if (fArea) fArea.value = item.area;
+                if (fCat) fCat.value = item.category;
+                if (fStatus) fStatus.value = item.status;
+                if (fBudget) fBudget.value = String(item.budget || 0);
+                if (fNote) fNote.value = item.note || '';
+            } else {
+                if (titleEl) titleEl.textContent = `เพิ่มกิจกรรมใหม่`;
+                if (fId) fId.value = '';
+                if (fDay) fDay.value = String(defaultDay || 1);
+                if (fTime) fTime.value = `บ่าย`;
+                if (fTitle) fTitle.value = '';
+                if (fArea) fArea.value = '';
+                if (fCat) fCat.value = `เที่ยวชม`;
+                if (fStatus) fStatus.value = `วางแผนแล้ว`;
+                if (fBudget) fBudget.value = '0';
+                if (fNote) fNote.value = '';
+            }
+
+            modal.hidden = false;
+            if (fTitle) fTitle.focus();
+            refreshIcons();
+        }
+
+        function closeActivityModal() {
+            const modal = document.getElementById('activity-modal');
+            if (modal) modal.hidden = true;
+        }
+
+        function saveActivityForm(e) {
+            e.preventDefault();
+            const errEl = document.getElementById('form-error-msg');
+            const fId = document.getElementById('form-id').value;
+            const day = Number(document.getElementById('form-day').value);
+            const time = document.getElementById('form-time').value.trim();
+            const title = document.getElementById('form-title').value.trim();
+            const area = document.getElementById('form-area').value.trim();
+            const category = document.getElementById('form-category').value;
+            const status = document.getElementById('form-status').value;
+            const budget = Math.max(0, Number(document.getElementById('form-budget').value) || 0);
+            const note = document.getElementById('form-note').value.trim();
+
+            if (!title || !time || !area) {
+                if (errEl) {
+                    errEl.textContent = `กรุณากรอกช่วงเวลา ชื่อกิจกรรม และเมือง/ย่านให้ครบถ้วน`;
+                    errEl.hidden = false;
+                }
+                return;
+            }
+
+            if (fId) {
+                const idx = appState.itinerary.findIndex(function (i) { return i.id === fId; });
+                if (idx !== -1) {
+                    appState.itinerary[idx] = { id: fId, day: day, time: time, title: title, area: area, category: category, status: status, budget: budget, note: note };
+                    showToast(`บันทึกการแก้ไข "${title}" แล้ว`);
+                }
+            } else {
+                const newId = `act-${Date.now()}`;
+                appState.itinerary.push({ id: newId, day: day, time: time, title: title, area: area, category: category, status: status, budget: budget, note: note });
+                showToast(`เพิ่ม "${title}" ลงใน Day ${day} แล้ว`);
+            }
+
+            closeActivityModal();
+            saveState();
+            renderAll();
+        }
+
+        function handleResetSheet(btn) {
+            if (btn && btn.dataset.armed !== 'true') {
+                btn.dataset.armed = 'true';
+                btn.classList.add('btn-danger-armed');
+                btn.textContent = 'กดอีกครั้งเพื่อยืนยันรีเซ็ต';
+                setTimeout(function () {
+                    if (btn && btn.dataset.armed === 'true') {
+                        btn.dataset.armed = 'false';
+                        btn.classList.remove('btn-danger-armed');
+                        btn.innerHTML = `<i data-lucide="rotate-ccw" class="icon-sm" aria-hidden="true"></i> รีเซ็ตตามชีต`;
+                        refreshIcons();
+                    }
+                }, 3500);
+                return;
+            }
+
+            if (btn) {
+                btn.dataset.armed = 'false';
+                btn.classList.remove('btn-danger-armed');
+                btn.innerHTML = `<i data-lucide="rotate-ccw" class="icon-sm" aria-hidden="true"></i> รีเซ็ตตามชีต`;
+            }
+
+            appState.itinerary = JSON.parse(JSON.stringify(DEFAULT_ITINERARY));
+            saveState();
+            renderAll();
+            showToast(`รีเซ็ตแผนการเดินทางกลับเป็น 19 รายการตามชีตตั้งต้นแล้ว`);
+        }
+
+        function downloadBlobFile(content, filename, mimeType) {
+            const blob = new Blob([content], { type: mimeType });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = filename;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            setTimeout(function () {
+                URL.revokeObjectURL(url);
+            }, 1000);
+        }
+
+        function exportItineraryCSV() {
+            const headers = ['Day', 'ช่วงเวลา', 'กิจกรรม/สถานที่', 'เมือง/ย่าน', 'หมวดหมู่', 'สถานะ', 'งบประมาณ (JPY)', 'หมายเหตุ'];
+            const rows = appState.itinerary.map(function (i) {
+                return [
+                    `Day ${i.day}`,
+                    i.time,
+                    i.title,
+                    i.area,
+                    i.category,
+                    i.status,
+                    i.budget,
+                    i.note
+                ].map(function (cell) {
+                    const s = String(cell || '').replace(/"/g, '""');
+                    return `"${s}"`;
+                }).join(',');
+            });
+            const csv = '\uFEFF' + [headers.join(','), ...rows].join('\n');
+            downloadBlobFile(csv, 'osaka-trip-2027-itinerary.csv', 'text/csv;charset=utf-8');
+            showToast(`ดาวน์โหลดไฟล์ osaka-trip-2027-itinerary.csv แล้ว (${appState.itinerary.length} รายการ)`);
+        }
+
+        function exportBackupJSON() {
+            const now = new Date();
+            const yyyy = now.getFullYear();
+            const mm = String(now.getMonth() + 1).padStart(2, '0');
+            const dd = String(now.getDate()).padStart(2, '0');
+            const filename = `osaka-trip-2027-backup-${yyyy}${mm}${dd}.json`;
+            const payload = {
+                version: STORAGE_VERSION,
+                exportedAt: now.toISOString(),
+                app: 'osaka-trip-2027',
+                itinerary: appState.itinerary,
+                exchangeRate: appState.exchangeRate,
+                preTripExpenses: appState.preTripExpenses
+            };
+            downloadBlobFile(JSON.stringify(payload, null, 2), filename, 'application/json;charset=utf-8');
+            showToast(`สำรองข้อมูลเป็น ${filename} แล้ว`);
+        }
+
+        function triggerImportJSON() {
+            const input = document.getElementById('import-json-input');
+            if (!input) return;
+            input.value = '';
+            input.click();
+        }
+
+        function handleImportJSONFile(event) {
+            const input = event && event.target;
+            const file = input && input.files ? input.files[0] : null;
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function (loadEvent) {
+                try {
+                    const text = String(loadEvent.target.result || '');
+                    const parsed = JSON.parse(text);
+                    if (!parsed || typeof parsed !== 'object' || !Array.isArray(parsed.itinerary)) {
+                        showToast('ไฟล์ JSON ไม่ถูกต้องหรือไม่ใช่ไฟล์สำรองของทริปนี้');
+                        return;
+                    }
+                    const clean = sanitizeStateData(parsed);
+                    if (!Array.isArray(clean.itinerary)) {
+                        showToast('ไฟล์ JSON ไม่มีรายการแผนการเดินทางที่ใช้งานได้');
+                        return;
+                    }
+                    appState.itinerary = clean.itinerary;
+                    if (typeof clean.exchangeRate === 'number') {
+                        appState.exchangeRate = clean.exchangeRate;
+                    }
+                    if (Array.isArray(clean.preTripExpenses)) {
+                        appState.preTripExpenses = clean.preTripExpenses;
+                    }
+                    const rateInput = document.getElementById('exchange-rate-input');
+                    if (rateInput) rateInput.value = String(appState.exchangeRate);
+
+                    saveState();
+                    renderAll();
+                    showToast('นำเข้าข้อมูลสำรองสำเร็จแล้ว');
+                } catch (err) {
+                    console.error('JSON import error:', err);
+                    showToast('ไฟล์ JSON ไม่ถูกต้องหรือไม่ใช่ไฟล์สำรองของทริปนี้');
+                }
+            };
+            reader.onerror = function () {
+                showToast('ไม่สามารถอ่านไฟล์ที่เลือกได้');
+            };
+            reader.readAsText(file, 'utf-8');
+        }
+
+        // =========================================================================
+        // 9. DIRECTORY (RESTAURANTS & MALLS)
+        // =========================================================================
+        function populateDirectoryCategoryOptions() {
+            const catSel = document.getElementById('dir-cat-filter');
+            if (!catSel) return;
+            if (appState.directoryType === 'restaurants') {
+                catSel.innerHTML = `
+          <option value="all">ทุกหมวดร้านอาหาร</option>
+          <option value="Must-Try">Must-Try (ต้องลอง)</option>
+          <option value="Local ลับ">Local ลับ (คนพื้นที่)</option>
+          <option value="มัทฉะ &amp; คาเฟ่">มัทฉะ &amp; คาเฟ่</option>
+          <option value="ประหยัด &amp; Chains">ประหยัด &amp; Chains</option>
+        `;
+            } else {
+                catSel.innerHTML = `
+          <option value="all">ทุกโซนช้อปปิ้ง</option>
+          <option value="Umeda">Umeda (โซนเหนือ)</option>
+          <option value="Dotonbori / Namba">Namba / Shinsaibashi (ใต้)</option>
+          <option value="Kyoto / Uji">Kyoto (Kawaramachi)</option>
+          <option value="ร้านยา, Donki &amp; Outdoor">ร้านยา, Donki &amp; Outdoor</option>
+        `;
+            }
+        }
+
+        function switchDirectoryType(type) {
+            appState.directoryType = type;
+            const btnRest = document.getElementById('subtab-restaurants');
+            const btnMall = document.getElementById('subtab-malls');
+            const noteRest = document.getElementById('dir-notice-restaurants');
+            const noteMall = document.getElementById('dir-notice-malls');
+
+            if (btnRest) btnRest.classList.toggle('active', type === 'restaurants');
+            if (btnMall) btnMall.classList.toggle('active', type === 'malls');
+            if (noteRest) noteRest.hidden = type !== 'restaurants';
+            if (noteMall) noteMall.hidden = type !== 'malls';
+
+            populateDirectoryCategoryOptions();
+            renderDirectory();
+            refreshIcons();
+        }
+
+        function renderDirectory() {
+            const grid = document.getElementById('directory-grid');
+            if (!grid) return;
+
+            const searchVal = (document.getElementById('dir-search') ? document.getElementById('dir-search').value : '').trim().toLowerCase();
+            const catVal = document.getElementById('dir-cat-filter') ? document.getElementById('dir-cat-filter').value : 'all';
+            const areaVal = document.getElementById('dir-area-filter') ? document.getElementById('dir-area-filter').value : 'all';
+
+            let html = '';
+            const countEl = document.getElementById('dir-result-count');
+            if (appState.directoryType === 'restaurants') {
+                const list = RESTAURANTS.filter(function (r) {
+                    if (catVal !== 'all' && r.type !== catVal) return false;
+                    if (areaVal !== 'all' && r.area !== areaVal) return false;
+                    if (searchVal) {
+                        const hay = `${r.name} ${r.type} ${r.area} ${r.dish} ${r.tip}`.toLowerCase();
+                        if (!hay.includes(searchVal)) return false;
+                    }
+                    return true;
+                });
+
+                if (countEl) {
+                    countEl.textContent = list.length === RESTAURANTS.length
+                        ? `${list.length} รายการ`
+                        : `แสดง ${list.length} จาก ${RESTAURANTS.length} รายการ`;
+                }
+
+                if (list.length === 0) {
+                    html = `<div class="empty-lane" style="grid-column: 1 / -1;">ไม่พบร้านอาหารที่ตรงกับเงื่อนไข — ลองล้างตัวกรองเพื่อดูร้านทั้งหมด</div>`;
+                } else {
+                    list.forEach(function (r, idx) {
+                        html += `
+              <article class="dir-card">
+                <div class="dir-card-head">
+                  <div>
+                    <h3 class="dir-name">${escapeHtml(r.name)}</h3>
+                    <div class="dir-sub">${escapeHtml(r.type)} · ${escapeHtml(r.area)}</div>
+                  </div>
+                  <span class="tag mono-num">${escapeHtml(r.price)}</span>
+                </div>
+                <div class="dir-body">
+                  <div><strong>เมนูแนะนำ:</strong> ${escapeHtml(r.dish)}</div>
+                  <div><strong>ทิปส์:</strong> ${escapeHtml(r.tip)}</div>
+                </div>
+                <div class="dir-quick-add">
+                  <select class="select" id="quick-day-rest-${idx}" aria-label="เลือกวันเพื่อเพิ่ม ${escapeHtml(r.name)}">
+                    <option value="1">Day 1 (26 ม.ค.)</option>
+                    <option value="2">Day 2 (27 ม.ค.)</option>
+                    <option value="3">Day 3 (28 ม.ค.)</option>
+                    <option value="4">Day 4 (29 ม.ค.)</option>
+                    <option value="5">Day 5 (30 ม.ค.)</option>
+                  </select>
+                  <button type="button" class="btn btn-primary" onclick="quickAddDirectoryItem('rest', ${idx})">
+                    <i data-lucide="plus" class="icon-sm" aria-hidden="true"></i>
+                    เพิ่มเข้าแผน
+                  </button>
+                </div>
+              </article>
+            `;
+                    });
+                }
+            } else {
+                const list = MALLS.filter(function (m) {
+                    if (catVal !== 'all' && m.zone !== catVal) return false;
+                    if (areaVal !== 'all' && m.zone !== areaVal) return false;
+                    if (searchVal) {
+                        const hay = `${m.name} ${m.zone} ${m.highlight} ${m.tip}`.toLowerCase();
+                        if (!hay.includes(searchVal)) return false;
+                    }
+                    return true;
+                });
+
+                if (countEl) {
+                    countEl.textContent = list.length === MALLS.length
+                        ? `${list.length} รายการ`
+                        : `แสดง ${list.length} จาก ${MALLS.length} รายการ`;
+                }
+
+                if (list.length === 0) {
+                    html = `<div class="empty-lane" style="grid-column: 1 / -1;">ไม่พบห้างหรือแหล่งช้อปปิ้งที่ตรงกับคำค้นหา</div>`;
+                } else {
+                    list.forEach(function (m, idx) {
+                        html += `
+              <article class="dir-card">
+                <div class="dir-card-head">
+                  <div>
+                    <h3 class="dir-name">${escapeHtml(m.name)}</h3>
+                    <div class="dir-sub">${escapeHtml(m.zone)}</div>
+                  </div>
+                  <span class="tag">Shopping</span>
+                </div>
+                <div class="dir-body">
+                  <div><strong>จุดเด่น:</strong> ${escapeHtml(m.highlight)}</div>
+                  <div><strong>คำแนะนำ:</strong> ${escapeHtml(m.tip)}</div>
+                </div>
+                <div class="dir-quick-add">
+                  <select class="select" id="quick-day-mall-${idx}" aria-label="เลือกวันเพื่อเพิ่ม ${escapeHtml(m.name)}">
+                    <option value="1">Day 1 (26 ม.ค.)</option>
+                    <option value="4">Day 4 (29 ม.ค.)</option>
+                    <option value="5">Day 5 (30 ม.ค.)</option>
+                    <option value="2">Day 2 (27 ม.ค.)</option>
+                    <option value="3">Day 3 (28 ม.ค.)</option>
+                  </select>
+                  <button type="button" class="btn btn-primary" onclick="quickAddDirectoryItem('mall', ${idx})">
+                    <i data-lucide="plus" class="icon-sm" aria-hidden="true"></i>
+                    เพิ่มเข้าแผน
+                  </button>
+                </div>
+              </article>
+            `;
+                    });
+                }
+            }
+
+            grid.innerHTML = html;
+            applyUIPrefs();
+            refreshIcons();
+        }
+
+        function quickAddDirectoryItem(kind, filteredIdx) {
+            const searchVal = (document.getElementById('dir-search') ? document.getElementById('dir-search').value : '').trim().toLowerCase();
+            const catVal = document.getElementById('dir-cat-filter') ? document.getElementById('dir-cat-filter').value : 'all';
+            const areaVal = document.getElementById('dir-area-filter') ? document.getElementById('dir-area-filter').value : 'all';
+
+            let daySelect = null;
+            let item = null;
+
+            if (kind === 'rest') {
+                const list = RESTAURANTS.filter(function (r) {
+                    if (catVal !== 'all' && r.type !== catVal) return false;
+                    if (areaVal !== 'all' && r.area !== areaVal) return false;
+                    if (searchVal && !`${r.name} ${r.type} ${r.area} ${r.dish} ${r.tip}`.toLowerCase().includes(searchVal)) return false;
+                    return true;
+                });
+                item = list[filteredIdx];
+                daySelect = document.getElementById(`quick-day-rest-${filteredIdx}`);
+                if (!item) return;
+                const targetDay = daySelect ? Number(daySelect.value) : 1;
+                appState.itinerary.push({
+                    id: `act-${Date.now()}`,
+                    day: targetDay,
+                    time: `มื้ออาหาร`,
+                    title: `แวะทาน: ${item.name}`,
+                    area: item.area,
+                    category: `ช้อปปิ้ง & อาหาร`,
+                    status: `วางแผนแล้ว`,
+                    budget: 1000,
+                    note: `เมนูแนะนำ: ${item.dish} · ${item.tip}`
+                });
+                saveState();
+                renderAll();
+                showToast(`เพิ่ม "${item.name}" ลงใน Day ${targetDay} แล้ว`);
+            } else {
+                const list = MALLS.filter(function (m) {
+                    if (catVal !== 'all' && m.zone !== catVal) return false;
+                    if (areaVal !== 'all' && m.zone !== areaVal) return false;
+                    if (searchVal && !`${m.name} ${m.zone} ${m.highlight} ${m.tip}`.toLowerCase().includes(searchVal)) return false;
+                    return true;
+                });
+                item = list[filteredIdx];
+                daySelect = document.getElementById(`quick-day-mall-${filteredIdx}`);
+                if (!item) return;
+                const targetDay = daySelect ? Number(daySelect.value) : 1;
+                appState.itinerary.push({
+                    id: `act-${Date.now()}`,
+                    day: targetDay,
+                    time: `บ่าย / เย็น`,
+                    title: `ช้อปปิ้ง: ${item.name}`,
+                    area: item.zone,
+                    category: `ช้อปปิ้ง & อาหาร`,
+                    status: `วางแผนแล้ว`,
+                    budget: 0,
+                    note: `${item.highlight} · ${item.tip}`
+                });
+                saveState();
+                renderAll();
+                showToast(`เพิ่ม "${item.name}" ลงใน Day ${targetDay} แล้ว`);
+            }
+        }
+
+        // =========================================================================
+        // 10. BUDGET MODULE & CHARTS
+        // =========================================================================
+        function updateExchangeRate(val) {
+            const n = Number(val);
+            if (n > 0 && n <= 2) {
+                appState.exchangeRate = n;
+                saveState();
+                renderKPIs();
+                renderBudgetTable();
+            }
+        }
+
+        function applyBudgetPreset(mode) {
+            const map = mode === 'standard' ? PRESET_STANDARD : (mode === 'frugal' ? PRESET_FRUGAL : null);
+            appState.itinerary.forEach(function (item) {
+                if (mode === 'zero') {
+                    item.budget = 0;
+                } else if (map && Object.prototype.hasOwnProperty.call(map, item.id)) {
+                    item.budget = map[item.id];
+                }
+            });
+            saveState();
+            renderAll();
+            if (mode === 'standard') showToast(`โหลดงบประมาณสายมาตรฐานแนะนำ (~¥58,680) แล้ว`);
+            else if (mode === 'frugal') showToast(`โหลดงบประมาณสายประหยัด (~¥41,360) แล้ว`);
+            else showToast(`รีเซ็ตงบรายการทั้งหมดเป็น ¥0 ตามชีตตั้งต้นแล้ว`);
+        }
+
+        function renderBudgetTable() {
+            const tbody = document.getElementById('budget-category-tbody');
+            if (!tbody) return;
+
+            const categories = Object.keys(CATEGORY_META);
+            const totalJPY = appState.itinerary.reduce(function (s, i) { return s + (Number(i.budget) || 0); }, 0);
+            let html = '';
+
+            categories.forEach(function (cat) {
+                const items = appState.itinerary.filter(function (i) { return i.category === cat; });
+                const catJPY = items.reduce(function (s, i) { return s + (Number(i.budget) || 0); }, 0);
+                const catTHB = catJPY * appState.exchangeRate;
+                const pct = totalJPY > 0 ? ((catJPY / totalJPY) * 100).toFixed(1) : '0.0';
+
+                html += `
+          <tr>
+            <td><strong>${escapeHtml(cat)}</strong></td>
+            <td class="num-col">${items.length}</td>
+            <td class="num-col">${formatJPY(catJPY)}</td>
+            <td class="num-col">${formatTHB(catTHB)}</td>
+            <td class="num-col">${pct}%</td>
+            <td style="color: var(--on-surface-variant);">${escapeHtml(CATEGORY_META[cat].note)}</td>
+          </tr>
+        `;
+            });
+
+            const totalPct = totalJPY > 0 ? '100.0%' : '0.0%';
+            html += `
+        <tr class="total-row">
+          <td>รวมทั้งหมด (เชื่อมโยงจากแผนเที่ยว)</td>
+          <td class="num-col">${appState.itinerary.length}</td>
+          <td class="num-col">${formatJPY(totalJPY)}</td>
+          <td class="num-col">${formatTHB(totalJPY * appState.exchangeRate)}</td>
+          <td class="num-col">${totalPct}</td>
+          <td>ยอดรวมคำนวณอัตโนมัติจากแท็บแผนเที่ยว 5 วัน</td>
+        </tr>
+      `;
+            tbody.innerHTML = html;
+        }
+
+        function renderPreTripGrid() {
+            const grid = document.getElementById('pretrip-grid');
+            if (!grid) return;
+            let html = '';
+            appState.preTripExpenses.forEach(function (p, idx) {
+                html += `
+          <article class="pretrip-item">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-sm);">
+              <strong>${escapeHtml(p.title)}</strong>
+              <label class="checkbox-row" style="min-height: 24px;">
+                <input type="checkbox" ${p.paid ? 'checked' : ''} onchange="togglePreTripPaid(${idx}, this.checked)">
+                <span>จ่ายแล้ว</span>
+              </label>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="pt-amt-${idx}">งบประมาณ (บาท THB)</label>
+              <input type="number" id="pt-amt-${idx}" class="input mono-num" min="0" step="10" value="${Number(p.amountTHB) || 0}" oninput="updatePreTripAmount(${idx}, this.value)">
+            </div>
+            <span style="font-size: 0.8125rem; color: var(--on-surface-variant);">${escapeHtml(p.note)}</span>
+          </article>
+        `;
+            });
+            grid.innerHTML = html;
+        }
+
+        function togglePreTripPaid(idx, isPaid) {
+            if (!appState.preTripExpenses[idx]) return;
+            appState.preTripExpenses[idx].paid = Boolean(isPaid);
+            saveState();
+            renderKPIs();
+        }
+
+        function updatePreTripAmount(idx, val) {
+            if (!appState.preTripExpenses[idx]) return;
+            appState.preTripExpenses[idx].amountTHB = Math.max(0, Number(val) || 0);
+            saveState();
+            renderKPIs();
+        }
+
+        function renderBudgetCharts() {
+            if (typeof Chart === 'undefined') return;
+            Chart.defaults.font.family = "'Google Sans', sans-serif";
+            const styles = getComputedStyle(document.documentElement);
+            const c1 = styles.getPropertyValue('--data-1').trim();
+            const c2 = styles.getPropertyValue('--data-2').trim();
+            const c3 = styles.getPropertyValue('--data-3').trim();
+            const c4 = styles.getPropertyValue('--data-4').trim();
+            const cGrid = styles.getPropertyValue('--outline-variant').trim();
+            const cText = styles.getPropertyValue('--on-surface').trim();
+            const cSub = styles.getPropertyValue('--on-surface-variant').trim();
+            const cMuted = styles.getPropertyValue('--data-context').trim();
+
+            const catLabels = Object.keys(CATEGORY_META);
+            const catValues = catLabels.map(function (cat) {
+                return appState.itinerary
+                    .filter(function (i) { return i.category === cat; })
+                    .reduce(function (s, i) { return s + (Number(i.budget) || 0); }, 0);
+            });
+
+            const catCanvas = document.getElementById('chart-budget-category');
+            if (catCanvas) {
+                if (chartCategoryInstance) chartCategoryInstance.destroy();
+                chartCategoryInstance = new Chart(catCanvas, {
+                    type: 'bar',
+                    data: {
+                        labels: catLabels,
+                        datasets: [{
+                            label: 'งบประมาณ (JPY)',
+                            data: catValues,
+                            backgroundColor: [c1, c4, c2, c3, cMuted],
+                            borderWidth: 0,
+                            borderRadius: 8
+                        }]
+                    },
+                    options: {
+                        indexAxis: 'y',
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { display: false }
+                        },
+                        scales: {
+                            x: {
+                                beginAtZero: true,
+                                grid: { color: cGrid },
+                                ticks: { color: cSub }
+                            },
+                            y: {
+                                grid: { display: false },
+                                ticks: { color: cText }
+                            }
+                        }
+                    }
+                });
+            }
+
+            const dayLabels = ['Day 1 (26 ม.ค.)', 'Day 2 (27 ม.ค.)', 'Day 3 (28 ม.ค.)', 'Day 4 (29 ม.ค.)', 'Day 5 (30 ม.ค.)'];
+            const dayValues = [1, 2, 3, 4, 5].map(function (d) {
+                return appState.itinerary
+                    .filter(function (i) { return Number(i.day) === d; })
+                    .reduce(function (s, i) { return s + (Number(i.budget) || 0); }, 0);
+            });
+
+            const dayCanvas = document.getElementById('chart-budget-daily');
+            if (dayCanvas) {
+                if (chartDailyInstance) chartDailyInstance.destroy();
+                chartDailyInstance = new Chart(dayCanvas, {
+                    type: 'bar',
+                    data: {
+                        labels: dayLabels,
+                        datasets: [{
+                            label: 'รายวัน (JPY)',
+                            data: dayValues,
+                            backgroundColor: dayValues.map(function (v, idx) {
+                                return idx === 1 ? c2 : c1;
+                            }),
+                            borderWidth: 0,
+                            borderRadius: 8
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { display: false }
+                        },
+                        scales: {
+                            x: {
+                                grid: { display: false },
+                                ticks: { color: cText }
+                            },
+                            y: {
+                                beginAtZero: true,
+                                grid: { color: cGrid },
+                                ticks: { color: cSub }
+                            }
+                        }
+                    }
+                });
+            }
+        }
+
+        function renderBudgetModule() {
+            renderBudgetTable();
+            renderPreTripGrid();
+            if (appState.activeWorkspace === 'budget') {
+                renderBudgetCharts();
+            }
+        }
+    </script>
+</body>
+
+</html>

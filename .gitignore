@@ -1,0 +1,8 @@
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.log
+.vscode/
+node_modules/
+osaka-trip-2027-backup-*.json
+osaka-trip-2027-itinerary.csv
