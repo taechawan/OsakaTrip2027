@@ -1302,9 +1302,224 @@
             touch-action: manipulation;
         }
 
+        .tab-label-short {
+            display: none;
+        }
+
+        /* Mobile Floating Action Button (FAB) */
+        .fab-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(28, 27, 24, 0.32);
+            -webkit-backdrop-filter: blur(2px);
+            backdrop-filter: blur(2px);
+            z-index: 940;
+        }
+
+        .fab-backdrop[hidden] {
+            display: none;
+        }
+
+        .fab-container {
+            display: none;
+            position: fixed;
+            right: 1rem;
+            bottom: calc(80px + env(safe-area-inset-bottom, 0px));
+            z-index: 950;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 0.65rem;
+        }
+
+        .fab-menu {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 0.5rem;
+        }
+
+        .fab-menu[hidden] {
+            display: none;
+        }
+
+        .fab-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            min-height: 44px;
+            padding: 0 1rem;
+            border-radius: var(--rounded-full);
+            border: 1px solid var(--outline-variant);
+            background: var(--background);
+            color: var(--on-surface);
+            font-size: 0.875rem;
+            font-weight: 500;
+            box-shadow: var(--shadow-hover);
+            cursor: pointer;
+            touch-action: manipulation;
+            white-space: nowrap;
+        }
+
+        .fab-item-primary {
+            background: var(--secondary);
+            color: var(--on-primary);
+            border-color: var(--secondary);
+        }
+
+        .fab-item.btn-danger-armed {
+            background: var(--error);
+            color: var(--on-error);
+            border-color: var(--error);
+        }
+
+        .fab-main {
+            width: 56px;
+            height: 56px;
+            border-radius: var(--rounded-full);
+            border: none;
+            background: var(--primary);
+            color: var(--on-primary);
+            box-shadow: 0 8px 24px rgba(28, 27, 24, 0.25);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            touch-action: manipulation;
+            transition: transform var(--dur-short) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+        }
+
+        .fab-main[aria-expanded="true"] {
+            background: var(--tertiary);
+            transform: rotate(45deg);
+        }
+
+        /* Directory Google Maps & Inline Edit/Delete Controls */
+        .dir-meta-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+            margin-top: 6px;
+        }
+
+        .dir-map-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            min-height: 30px;
+            padding: 2px 10px;
+            border-radius: var(--rounded-full);
+            border: 1px solid var(--secondary);
+            background: var(--secondary-tint);
+            color: var(--secondary);
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-decoration: none;
+            touch-action: manipulation;
+            transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+        }
+
+        .dir-map-link:hover {
+            background: var(--secondary);
+            color: var(--on-primary);
+        }
+
+        .dir-inline-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            min-height: 30px;
+            padding: 2px 10px;
+            border-radius: var(--rounded-full);
+            border: 1px solid var(--outline-variant);
+            background: var(--background);
+            color: var(--on-surface-variant);
+            font-size: 0.75rem;
+            font-weight: 500;
+            cursor: pointer;
+            touch-action: manipulation;
+            transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+        }
+
+        .dir-inline-btn:hover {
+            background: var(--surface-container);
+            color: var(--on-surface);
+        }
+
+        .dir-inline-btn.btn-danger-armed {
+            background: var(--error);
+            color: var(--on-error);
+            border-color: var(--error);
+        }
+
+        @media (max-width: 768px) {
+            .page-grid {
+                padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px));
+            }
+
+            .workspace-bar {
+                border-bottom: none;
+                padding: 0;
+                margin: 0;
+                min-height: 0;
+            }
+
+            .workspace-bar > .action-group {
+                display: none;
+            }
+
+            .workspace-bar > .tab-group {
+                position: fixed;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                z-index: 900;
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 4px;
+                padding: 6px 10px calc(6px + env(safe-area-inset-bottom, 0px));
+                background: rgba(244, 241, 234, 0.94);
+                -webkit-backdrop-filter: blur(12px);
+                backdrop-filter: blur(12px);
+                border-top: 1px solid var(--outline-variant);
+                box-shadow: 0 -4px 20px rgba(28, 27, 24, 0.08);
+            }
+
+            .workspace-bar > .tab-group .btn-tab {
+                flex-direction: column;
+                gap: 3px;
+                min-height: 52px;
+                padding: 6px 4px;
+                border: none;
+                border-radius: var(--rounded);
+                font-size: 0.75rem;
+                line-height: 1.15;
+            }
+
+            .workspace-bar > .tab-group .tab-label-full {
+                display: none;
+            }
+
+            .workspace-bar > .tab-group .tab-label-short {
+                display: inline;
+            }
+
+            .fab-container {
+                display: flex;
+            }
+
+            .toast-banner {
+                left: var(--space-md);
+                right: var(--space-md);
+                bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+                max-width: none;
+                text-align: center;
+            }
+        }
+
         @media (max-width: 640px) {
             .page-grid {
-                padding: var(--space-md) var(--space-md) calc(var(--space-xl) + env(safe-area-inset-bottom, 0px));
+                padding: var(--space-md) var(--space-md) calc(104px + env(safe-area-inset-bottom, 0px));
                 gap: var(--space-md);
             }
 
@@ -1362,30 +1577,15 @@
                 min-width: 0;
             }
 
-            .toast-banner {
-                left: var(--space-md);
-                right: var(--space-md);
-                bottom: calc(var(--space-md) + env(safe-area-inset-bottom, 0px));
-                max-width: none;
-                text-align: center;
-            }
-
             .board-grid {
                 grid-template-columns: 1fr;
             }
 
-            .workspace-bar {
-                flex-direction: column;
-                align-items: stretch;
-            }
-
-            .tab-group,
-            .action-group {
+            #view-directory .tab-group {
                 width: 100%;
             }
 
-            .tab-group .btn,
-            .action-group .btn {
+            #view-directory .tab-group .btn {
                 flex: 1 1 auto;
             }
         }
@@ -1483,13 +1683,13 @@
             <div class="tab-group" role="tablist">
                 <button type="button" class="btn btn-tab active" role="tab" aria-selected="true" id="tab-itinerary"
                     onclick="switchWorkspace(&#39;itinerary&#39;)"> <i data-lucide="calendar-days" class="icon-sm"
-                        aria-hidden="true"></i> แผนเที่ยว 5 วัน (ลากวาง) </button> <button type="button"
+                        aria-hidden="true"></i> <span class="tab-label-full">แผนเที่ยว 5 วัน (ลากวาง)</span><span class="tab-label-short">แผนเที่ยว</span> </button> <button type="button"
                     class="btn btn-tab" role="tab" aria-selected="false" id="tab-directory"
                     onclick="switchWorkspace(&#39;directory&#39;)"> <i data-lucide="utensils" class="icon-sm"
-                        aria-hidden="true"></i> ลิสต์ร้านอาหาร &amp; ห้าง </button> <button type="button"
+                        aria-hidden="true"></i> <span class="tab-label-full">ลิสต์ร้านอาหาร &amp; ห้าง</span><span class="tab-label-short">ร้าน &amp; ห้าง</span> </button> <button type="button"
                     class="btn btn-tab" role="tab" aria-selected="false" id="tab-budget"
                     onclick="switchWorkspace(&#39;budget&#39;)"> <i data-lucide="wallet" class="icon-sm"
-                        aria-hidden="true"></i> สรุปงบประมาณ </button>
+                        aria-hidden="true"></i> <span class="tab-label-full">สรุปงบประมาณ</span><span class="tab-label-short">งบประมาณ</span> </button>
             </div>
             <div class="action-group">
                 <button type="button" class="btn btn-primary" onclick="openActivityModal(null, 1)"> <i
@@ -1600,13 +1800,17 @@
                     <div class="tab-group" role="tablist">
                         <button type="button" class="btn btn-tab active" id="subtab-restaurants"
                             onclick="switchDirectoryType(&#39;restaurants&#39;)"> <i data-lucide="utensils-crossed"
-                                class="icon-sm" aria-hidden="true"></i> ลิสต์ร้านอาหาร &amp; คาเฟ่ (27 ร้าน) </button>
+                                class="icon-sm" aria-hidden="true"></i> ลิสต์ร้านอาหาร &amp; คาเฟ่ (<span id="subtab-rest-count">27</span> ร้าน) </button>
                         <button type="button" class="btn btn-tab" id="subtab-malls"
                             onclick="switchDirectoryType(&#39;malls&#39;)"> <i data-lucide="shopping-bag" class="icon-sm"
-                                aria-hidden="true"></i> ลิสต์ห้างสรรพสินค้า &amp; แหล่งช้อป (18 แห่ง) </button>
+                                aria-hidden="true"></i> ลิสต์ห้างสรรพสินค้า &amp; แหล่งช้อป (<span id="subtab-mall-count">18</span> แห่ง) </button>
                     </div>
                     <div class="dir-view-controls">
                         <span class="dir-count-badge" id="dir-result-count">27 รายการ</span>
+                        <button type="button" class="btn btn-primary btn-sm" onclick="openDirectoryModal()">
+                            <i data-lucide="plus" class="icon-sm" aria-hidden="true"></i>
+                            เพิ่มร้าน/ห้าง
+                        </button>
                         <div class="view-switch" role="group" aria-label="สลับมุมมองรายการ">
                             <button type="button" class="view-switch-btn active" id="btn-view-grid"
                                 aria-pressed="true" onclick="setDirectoryView('grid')">
@@ -1832,6 +2036,100 @@
             </form>
         </div>
     </div>
+    <!-- Add / Edit Directory Item Modal (Restaurants & Malls) -->
+    <div class="modal-backdrop" id="directory-modal" hidden role="dialog" aria-modal="true"
+        aria-labelledby="dir-modal-title">
+        <div class="modal-panel">
+            <div class="modal-header">
+                <h2 class="section-title" id="dir-modal-title">เพิ่มร้านอาหาร / ห้าง</h2>
+                <button type="button" class="btn btn-sm" onclick="closeDirectoryModal()" aria-label="ปิดหน้าต่าง"> <i
+                        data-lucide="x" class="icon-sm" aria-hidden="true"></i> ปิด </button>
+            </div>
+            <form id="directory-form" onsubmit="saveDirectoryForm(event)">
+                <input type="hidden" id="dir-form-id" value="">
+                <input type="hidden" id="dir-form-orig-kind" value="">
+                <div class="modal-form-grid">
+                    <div class="field-group">
+                        <label class="field-label" for="dir-form-kind">ประเภทรายการ</label>
+                        <select id="dir-form-kind" class="select" onchange="syncDirectoryModalFields()">
+                            <option value="restaurants">ร้านอาหาร &amp; คาเฟ่</option>
+                            <option value="malls">ห้างสรรพสินค้า &amp; แหล่งช้อป</option>
+                        </select>
+                    </div>
+                    <div class="field-group">
+                        <label class="field-label" for="dir-form-category">หมวดหมู่ / โซน</label>
+                        <select id="dir-form-category" class="select" required></select>
+                    </div>
+                </div>
+                <div class="field-group" style="margin-top: var(--space-md);">
+                    <label class="field-label" for="dir-form-name">ชื่อร้าน / ชื่อห้าง</label>
+                    <input type="text" id="dir-form-name" class="input" placeholder="เช่น Ichiran Ramen หรือ Uniqlo Shinsaibashi" required>
+                </div>
+                <div class="modal-form-grid" id="dir-form-rest-extras" style="margin-top: var(--space-md);">
+                    <div class="field-group" id="dir-form-area-wrap">
+                        <label class="field-label" for="dir-form-area">เมือง / ย่าน</label>
+                        <select id="dir-form-area" class="select">
+                            <option value="Honmachi">Honmachi (ใกล้ที่พัก)</option>
+                            <option value="Dotonbori / Namba">Dotonbori / Namba / Shinsaibashi</option>
+                            <option value="Umeda">Umeda (โซนเหนือ)</option>
+                            <option value="Kyoto / Uji">Kyoto / Uji / Kawaramachi</option>
+                            <option value="Shiga">Shiga (Biwako / Omihachiman)</option>
+                            <option value="ทั่วเมือง">หลายสาขาทั่วเมือง</option>
+                        </select>
+                    </div>
+                    <div class="field-group" id="dir-form-price-wrap">
+                        <label class="field-label" for="dir-form-price">ช่วงราคา</label>
+                        <input type="text" id="dir-form-price" class="input" placeholder="เช่น ¥800–1,500">
+                    </div>
+                </div>
+                <div class="field-group" style="margin-top: var(--space-md);">
+                    <label class="field-label" id="dir-form-primary-label" for="dir-form-primary">เมนูแนะนำ</label>
+                    <input type="text" id="dir-form-primary" class="input" placeholder="เช่น ราเมนซุปกระดูกหมู, เกี๊ยวซ่า">
+                </div>
+                <div class="field-group" style="margin-top: var(--space-md);">
+                    <label class="field-label" id="dir-form-tip-label" for="dir-form-tip">ทิปส์</label>
+                    <textarea id="dir-form-tip" class="textarea" placeholder="เวลาเปิด-ปิด การเดินทาง หรือข้อควรรู้..."></textarea>
+                </div>
+                <div class="field-group" style="margin-top: var(--space-md);">
+                    <label class="field-label" for="dir-form-map">ลิงก์ Google Maps (ไม่บังคับ)</label>
+                    <input type="url" id="dir-form-map" class="input" placeholder="https://maps.app.goo.gl/... (เว้นว่างได้ ระบบจะสร้างลิงก์ค้นหาให้อัตโนมัติ)">
+                </div>
+                <p class="form-error" id="dir-form-error" hidden></p>
+                <div class="action-group" style="margin-top: var(--space-lg); justify-content: flex-end;">
+                    <button type="button" class="btn" onclick="closeDirectoryModal()">ยกเลิก</button>
+                    <button type="submit" class="btn btn-primary">บันทึกข้อมูล</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <!-- Mobile Floating Action Button (FAB) -->
+    <div class="fab-backdrop" id="fab-backdrop" hidden onclick="closeFabMenu()"></div>
+    <div class="fab-container" id="fab-container" aria-label="เมนูคำสั่งด่วน">
+        <div class="fab-menu" id="fab-menu" hidden>
+            <button type="button" class="fab-item fab-item-primary" onclick="runFabAction(function () { openActivityModal(null, 1); })">
+                <i data-lucide="calendar-plus" class="icon-sm" aria-hidden="true"></i> เพิ่มกิจกรรม
+            </button>
+            <button type="button" class="fab-item fab-item-primary" onclick="runFabAction(function () { openDirectoryModal(); })">
+                <i data-lucide="map-pin-plus" class="icon-sm" aria-hidden="true"></i> เพิ่มร้านอาหาร / ห้าง
+            </button>
+            <button type="button" class="fab-item" onclick="runFabAction(function () { exportItineraryCSV(); })">
+                <i data-lucide="download" class="icon-sm" aria-hidden="true"></i> ส่งออก CSV
+            </button>
+            <button type="button" class="fab-item" onclick="runFabAction(function () { exportBackupJSON(); })">
+                <i data-lucide="file-down" class="icon-sm" aria-hidden="true"></i> สำรอง JSON
+            </button>
+            <button type="button" class="fab-item" onclick="runFabAction(function () { triggerImportJSON(); })">
+                <i data-lucide="file-up" class="icon-sm" aria-hidden="true"></i> นำเข้า JSON
+            </button>
+            <button type="button" class="fab-item" id="btn-fab-reset" onclick="handleResetSheet(this)">
+                <i data-lucide="rotate-ccw" class="icon-sm" aria-hidden="true"></i> รีเซ็ตตามชีต
+            </button>
+        </div>
+        <button type="button" class="fab-main" id="btn-fab-main" aria-expanded="false" aria-controls="fab-menu"
+            aria-label="เปิดเมนูคำสั่ง" onclick="toggleFabMenu()">
+            <i data-lucide="plus" class="icon-sm" style="width: 24px; height: 24px;" aria-hidden="true"></i>
+        </button>
+    </div>
     <!-- Inline Toast Notification -->
     <div class="toast-banner" id="toast-banner" hidden role="status" aria-live="polite"></div>
     <script>
@@ -1905,61 +2203,85 @@
             { id: `pt-luggage`, title: `กระเป๋าเสริมพับได้ / กระเป๋าเดินทาง`, amountTHB: 500, paid: false, note: `กระเป๋าผ้าร่มพับได้ใส่ของฝากโหลดขากลับ 20 กก.` }
         ];
 
-        const RESTAURANTS = [
-            { name: `Udon Kyutaro (ウドン キュータロー)`, type: `Local ลับ`, area: `Honmachi`, price: `¥500–850`, dish: `Kake Udon ซุปดาชิ + เทมปุระไก่ (Toriten) / อุด้งหมูชาชูย่างไฟ`, tip: `เดินจาก Travelodge Honmachi 3 นาที! ร้านยืนกิน เปิด 07:00 น. คะแนน Tabelog 3.8+` },
-            { name: `Tonkatsu Katsutaro (かつ太郎)`, type: `Local ลับ`, area: `Honmachi`, price: `¥800–1,000`, dish: `Miso Katsu กระทะร้อน, คัตสึโทจิหมูทอดต้มไข่หม้อดิน`, tip: `ร้านคุณลุงคุณป้าใต้ตึกสำนักงาน ลูกค้าเป็นพนักงานออฟฟิศท้องถิ่นล้วน` },
-            { name: `Torisei (鳥せゑ)`, type: `Local ลับ`, area: `Kyoto / Uji`, price: `¥850–1,000`, dish: `Yakitori-don ข้าวหน้าไก่ย่างถ่าน, Oyakodon`, tip: `ย่าน Sanjo / Gion ใช้เนื้อไก่ล้วน 100% ปลอดภัยสำหรับคนไม่ทานเนื้อวัว` },
-            { name: `Tosuiro (豆水楼)`, type: `Local ลับ`, area: `Kyoto / Uji`, price: `¥1,800–3,000`, dish: `Yudofu หม้อไฟเต้าหู้ร้อนโบราณ`, tip: `ย่าน Kiyamachi เหมาะสำหรับวันอากาศหนาวจัด เต้าหู้นุ่มเนียนเหมือนพุดดิ้ง` },
-            { name: `Oden Yasuke (やすけ)`, type: `Local ลับ`, area: `Dotonbori / Namba`, price: `¥1,000–1,800`, dish: `หัวไชเท้าต้ม Daikon, ไข่ต้ม, เต้าหู้ทอด, ชิคุวะ`, tip: `ตรอกหลัง Dotonbori / Hozenji เคาน์เตอร์ไม้เล็กๆ ไร้ป้ายภาษาอังกฤษ อุ่นคลายหนาวดีมาก` },
+        function buildDefaultMapUrl(query) {
+            return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(String(query || '').trim())}`;
+        }
 
-            { name: `Mizuno (お好み焼 美津の)`, type: `Must-Try`, area: `Dotonbori / Namba`, price: `¥1,500–2,200`, dish: `Yamaimo-yaki (มันมือเสือ 100%) หน้าหมูคุโรบูตะ + กุ้ง/หอยเชลล์`, tip: `ระดับ Michelin Bib Gourmand แป้งนุ่มละลายไม่เลี่ยน` },
-            { name: `Chibo (千房)`, type: `Must-Try`, area: `Dotonbori / Namba`, price: `¥1,500–2,500`, dish: `ยากิโซบะซีฟู้ด, โอโคโนมิยากิรวมมิตรหมู/ซีฟู้ด`, tip: `มีสาขาทั้ง Dotonbori และ Umeda เชฟทำโชว์บนเตาเทปปัน แยกเมนูหมู/ซีฟู้ดชัดเจน` },
-            { name: `Katsukura (かつくら)`, type: `Must-Try`, area: `Kyoto / Uji`, price: `¥1,600–2,400`, dish: `ทงคัตสึหมูแบรนด์เนม ทอดน้ำมันรำข้าว`, tip: `มีที่ Sanjo / สถานีเกียวโต และ Umeda บดงาคั่วเอง เติมข้าวบาร์เลย์/ซุป/กะหล่ำปลีไม่อั้น` },
-            { name: `Tonkatsu Epais (エペ)`, type: `Must-Try`, area: `Umeda`, price: `¥2,200–3,500`, dish: `ทงคัตสึหมูดำ Kagoshima Kurobuta จิ้มเกลือทรัฟเฟิล`, tip: `ย่าน Kitashinchi ใกล้ Umeda ควรจองล่วงหน้าหรือไปต่อคิวก่อนร้านเปิด` },
-            { name: `Kagari Osaka (銀座 篝)`, type: `Must-Try`, area: `Umeda`, price: `¥1,200–1,600`, dish: `Tori Paitan ราเมนซุปไก่เข้มข้นสีขาวนวล + อกไก่ซูวีด์`, tip: `ตั้งอยู่ชั้น B2 ห้าง LUCUA Osaka ซดน้ำซุปร้อนๆ คลายหนาวดีเยี่ยม` },
-            { name: `Human Being Everybody Noodles (人類みな麺類)`, type: `Must-Try`, area: `ทั่วเมือง`, price: `¥950–1,300`, dish: `ราเมนซุปโชยุปลาแห้ง-หอย + หมูชาชูชิ้นหนาเปื่อยนุ่ม`, tip: `ย่าน Nishinakajima นั่ง Midosuji จาก Honmachi เพียง 4 สถานี` },
-            { name: `Tendon Makino (天丼まきの)`, type: `Must-Try`, area: `Kyoto / Uji`, price: `¥1,400–2,000`, dish: `ข้าวหน้าเทมปุระล้นชาม (กุ้ง ปลาหมึก ไข่ออนเซ็น)`, tip: `มีสาขา Teramachi (เกียวโต) และ Umeda ช่วงท้ายมื้อขอน้ำซุปปลามาราดเป็น Chazuke ได้` },
-            { name: `Kushikatsu Daruma (串カツ だるま)`, type: `Must-Try`, area: `Dotonbori / Namba`, price: `¥1,200–2,000`, dish: `ของทอดเสียบไม้ (หมูสามชั้น กุ้ง หอยเชลล์ ชีส ไข่นกกระทา)`, tip: `สั่งเป็นไม้เดี่ยวได้ตามชอบ แป้งบางกรอบไม่อมน้ำมัน` },
-            { name: `Kogaryu (甲賀流)`, type: `Must-Try`, area: `Dotonbori / Namba`, price: `¥550–750`, dish: `ทาโกะยากิแป้งซุปดาชิ ปลาหมึกยักษ์ซอสมายองเนส`, tip: `อยู่ย่าน Amerikamura ใกล้ Shinsaibashi ได้รางวัล Bib Gourmand` },
+        function sanitizeMapUrl(rawUrl) {
+            const trimmed = String(rawUrl || '').trim();
+            if (!trimmed) return '';
+            if (!/^https?:\/\//i.test(trimmed)) return '';
+            try {
+                const parsed = new URL(trimmed);
+                return (parsed.protocol === 'https:' || parsed.protocol === 'http:') ? trimmed : '';
+            } catch (err) {
+                return '';
+            }
+        }
 
-            { name: `Nakamura Tokichi Honten (中村藤吉 本店)`, type: `มัทฉะ & คาเฟ่`, area: `Kyoto / Uji`, price: `¥1,200–2,000`, dish: `Maruto Parfait ในกระบอกไม้ไผ่ + มัทฉะชงสด`, tip: `ถึงสถานี Uji แล้วให้รีบเดินไปกดบัตรคิวร้านนี้เป็นอันดับแรก ก่อนไปเดินวัดเบียวโดอิน` },
-            { name: `Itohkyuemon (伊藤久右衛門)`, type: `มัทฉะ & คาเฟ่`, area: `Kyoto / Uji`, price: `¥1,000–1,800`, dish: `Matcha Soba (โซบะชาเขียวร้อน) + พาร์เฟต์ตามฤดูกาล`, tip: `เหมาะทานมื้อเที่ยงในเมืองอุจิ และมีโซนของฝากนามะช็อกโกแลตชาเขียว` },
-            { name: `Tsuen Tea (通圓)`, type: `มัทฉะ & คาเฟ่`, area: `Kyoto / Uji`, price: `¥700–1,200`, dish: `มัทฉะร้อนคู่ดังโงะชาเขียว`, tip: `ร้านน้ำชาเก่าแก่ที่สุดในญี่ปุ่น (เปิดปี ค.ศ. 1160) เชิงสะพาน Uji บรรยากาศบ้านไม้โบราณ` },
-            { name: `La Collina Omihachiman`, type: `มัทฉะ & คาเฟ่`, area: `Shiga`, price: `¥600–1,500`, dish: `เค้กบามคูเฮนอบร้อนสดใหม่ Club Harie + ขนม Taneya`, tip: `จุดเช็กอินแผนสำรอง Omihachiman นั่งบัสจากคลอง Hachiman-bori 5–10 นาที` },
+        function getPlaceMapUrl(item, kind) {
+            if (!item) return buildDefaultMapUrl('Osaka Japan');
+            const clean = sanitizeMapUrl(item.mapUrl);
+            if (clean) return clean;
+            const loc = kind === 'rest' ? (item.area || '') : (item.zone || '');
+            return buildDefaultMapUrl(`${item.name} ${loc} Japan`.trim());
+        }
 
-            { name: `Saizeriya (ไซเซริยะ)`, type: `ประหยัด & Chains`, area: `ทั่วเมือง`, price: `¥300–1,000`, dish: `Milano Doria (¥300), หอยทากอบเนย (¥400), Drink Bar ¥200`, tip: `อิตาเลียนสไตล์ญี่ปุ่นราคาคุ้มที่สุด โต๊ะกว้าง นั่งพักขาคลายหนาวได้ยาวๆ` },
-            { name: `Matsuya (松屋)`, type: `ประหยัด & Chains`, area: `Honmachi`, price: `¥400–750`, dish: `เซ็ตหมูผัดขิง, ข้าวหน้าแกงกะหรี่, เซ็ตอาหารเช้า`, tip: `แถมซุปมิโซะร้อนฟรีทุกชาม เลือกเมนูหมู/ไก่แทนเนื้อได้ง่ายผ่านตู้สั่ง` },
-            { name: `Yayoi Ken (やよい軒)`, type: `ประหยัด & Chains`, area: `ทั่วเมือง`, price: `¥750–1,100`, dish: `ปลาซาบะย่างซีอิ๊ว, คัตสึโทจิ (หมูทอดต้มไข่กระทะร้อน)`, tip: `มีเครื่องกดเติมข้าวสวยร้อนฟรีแบบไม่อั้น (Free Rice Refill)` },
-            { name: `Marugame Seimen (丸亀製麺)`, type: `ประหยัด & Chains`, area: `ทั่วเมือง`, price: `¥390–700`, dish: `อุด้งเส้นสด + เทมปุระไก่/กุ้ง/ผัก`, tip: `โรยต้นหอมซอยและแป้งกรอบเทนคาสุฟรีไม่อั้น รวดเร็วไม่เสียเวลาเที่ยว` },
-            { name: `Nakau (なか卯)`, type: `ประหยัด & Chains`, area: `ทั่วเมือง`, price: `¥450–700`, dish: `Oyakodon ข้าวหน้าไก่ไข่นุ่ม + อุด้งซุปร้อน`, tip: `ไข่เยิ้มหอมหวาน ราคาเริ่มต้นเพียง ~450 เยน` },
-            { name: `Gyoza no Ohsho (餃子の王将)`, type: `ประหยัด & Chains`, area: `ทั่วเมือง`, price: `¥350–900`, dish: `เกี๊ยวซ่ากรอบฉ่ำ + ข้าวผัด (Chahan)`, tip: `อิ่มจุกเสิร์ฟเร็ว มีสาขาใกล้สถานีรถไฟใหญ่ทั่วไป` },
-            { name: `Katsuya (かつや)`, type: `ประหยัด & Chains`, area: `ทั่วเมือง`, price: `¥550–700`, dish: `Katsudon ข้าวหน้าหมูทอดราดไข่`, tip: `ทอดสดใหม่ถูกกว่าห้างเกินครึ่ง มักได้คูปองลด ¥100 สำหรับมื้อถัดไป` },
-            { name: `Tenya (天丼てんや)`, type: `ประหยัด & Chains`, area: `ทั่วเมือง`, price: `¥550–650`, dish: `Tendon ข้าวหน้าเทมปุระรวมราดซอสทาเระ`, tip: `แป้งบางกรอบ รวดเร็ว ราคาสบายกระเป๋ามาก` },
-            { name: `ซูเปอร์มาร์เก็ต Life / KOHYO (ป้ายเหลือง)`, type: `ประหยัด & Chains`, area: `Honmachi`, price: `¥300–500`, dish: `ข้าวกล่องเบนโตะ, หมูทอด, อาหารปรุงสุกลดราคา 20–50%`, tip: `ไปช่วง 19:30–20:30 น. เป็นต้นไป ซื้อมาอุ่นไมโครเวฟทานที่ Travelodge Honmachi ได้` }
+        const DEFAULT_RESTAURANTS = [
+            { id: `rest-1`, name: `Udon Kyutaro (ウドン キュータロー)`, type: `Local ลับ`, area: `Honmachi`, price: `¥500–850`, dish: `Kake Udon ซุปดาชิ + เทมปุระไก่ (Toriten) / อุด้งหมูชาชูย่างไฟ`, tip: `เดินจาก Travelodge Honmachi 3 นาที! ร้านยืนกิน เปิด 07:00 น. คะแนน Tabelog 3.8+`, mapUrl: buildDefaultMapUrl(`ウドン キュータロー 本町 大阪`) },
+            { id: `rest-2`, name: `Tonkatsu Katsutaro (かつ太郎)`, type: `Local ลับ`, area: `Honmachi`, price: `¥800–1,000`, dish: `Miso Katsu กระทะร้อน, คัตสึโทจิหมูทอดต้มไข่หม้อดิน`, tip: `ร้านคุณลุงคุณป้าใต้ตึกสำนักงาน ลูกค้าเป็นพนักงานออฟฟิศท้องถิ่นล้วน`, mapUrl: buildDefaultMapUrl(`かつ太郎 本町 大阪`) },
+            { id: `rest-3`, name: `Torisei (鳥せゑ)`, type: `Local ลับ`, area: `Kyoto / Uji`, price: `¥850–1,000`, dish: `Yakitori-don ข้าวหน้าไก่ย่างถ่าน, Oyakodon`, tip: `ย่าน Sanjo / Gion ใช้เนื้อไก่ล้วน 100% ปลอดภัยสำหรับคนไม่ทานเนื้อวัว`, mapUrl: buildDefaultMapUrl(`鳥せゑ 三条 京都`) },
+            { id: `rest-4`, name: `Tosuiro (豆水楼)`, type: `Local ลับ`, area: `Kyoto / Uji`, price: `¥1,800–3,000`, dish: `Yudofu หม้อไฟเต้าหู้ร้อนโบราณ`, tip: `ย่าน Kiyamachi เหมาะสำหรับวันอากาศหนาวจัด เต้าหู้นุ่มเนียนเหมือนพุดดิ้ง`, mapUrl: buildDefaultMapUrl(`豆水楼 木屋町 京都`) },
+            { id: `rest-5`, name: `Oden Yasuke (やすけ)`, type: `Local ลับ`, area: `Dotonbori / Namba`, price: `¥1,000–1,800`, dish: `หัวไชเท้าต้ม Daikon, ไข่ต้ม, เต้าหู้ทอด, ชิคุวะ`, tip: `ตรอกหลัง Dotonbori / Hozenji เคาน์เตอร์ไม้เล็กๆ ไร้ป้ายภาษาอังกฤษ อุ่นคลายหนาวดีมาก`, mapUrl: buildDefaultMapUrl(`おでん やすけ 道頓堀 大阪`) },
+
+            { id: `rest-6`, name: `Mizuno (お好み焼 美津の)`, type: `Must-Try`, area: `Dotonbori / Namba`, price: `¥1,500–2,200`, dish: `Yamaimo-yaki (มันมือเสือ 100%) หน้าหมูคุโรบูตะ + กุ้ง/หอยเชลล์`, tip: `ระดับ Michelin Bib Gourmand แป้งนุ่มละลายไม่เลี่ยน`, mapUrl: buildDefaultMapUrl(`お好み焼 美津の 道頓堀 大阪`) },
+            { id: `rest-7`, name: `Chibo (千房)`, type: `Must-Try`, area: `Dotonbori / Namba`, price: `¥1,500–2,500`, dish: `ยากิโซบะซีฟู้ด, โอโคโนมิยากิรวมมิตรหมู/ซีฟู้ด`, tip: `มีสาขาทั้ง Dotonbori และ Umeda เชฟทำโชว์บนเตาเทปปัน แยกเมนูหมู/ซีฟู้ดชัดเจน`, mapUrl: buildDefaultMapUrl(`千房 道頓堀ビル 大阪`) },
+            { id: `rest-8`, name: `Katsukura (かつくら)`, type: `Must-Try`, area: `Kyoto / Uji`, price: `¥1,600–2,400`, dish: `ทงคัตสึหมูแบรนด์เนม ทอดน้ำมันรำข้าว`, tip: `มีที่ Sanjo / สถานีเกียวโต และ Umeda บดงาคั่วเอง เติมข้าวบาร์เลย์/ซุป/กะหล่ำปลีไม่อั้น`, mapUrl: buildDefaultMapUrl(`かつくら 三条本店 京都`) },
+            { id: `rest-9`, name: `Tonkatsu Epais (エペ)`, type: `Must-Try`, area: `Umeda`, price: `¥2,200–3,500`, dish: `ทงคัตสึหมูดำ Kagoshima Kurobuta จิ้มเกลือทรัฟเฟิล`, tip: `ย่าน Kitashinchi ใกล้ Umeda ควรจองล่วงหน้าหรือไปต่อคิวก่อนร้านเปิด`, mapUrl: buildDefaultMapUrl(`エペ 北新地 大阪`) },
+            { id: `rest-10`, name: `Kagari Osaka (銀座 篝)`, type: `Must-Try`, area: `Umeda`, price: `¥1,200–1,600`, dish: `Tori Paitan ราเมนซุปไก่เข้มข้นสีขาวนวล + อกไก่ซูวีด์`, tip: `ตั้งอยู่ชั้น B2 ห้าง LUCUA Osaka ซดน้ำซุปร้อนๆ คลายหนาวดีเยี่ยม`, mapUrl: buildDefaultMapUrl(`銀座 篝 ルクア大阪`) },
+            { id: `rest-11`, name: `Human Being Everybody Noodles (人類みな麺類)`, type: `Must-Try`, area: `ทั่วเมือง`, price: `¥950–1,300`, dish: `ราเมนซุปโชยุปลาแห้ง-หอย + หมูชาชูชิ้นหนาเปื่อยนุ่ม`, tip: `ย่าน Nishinakajima นั่ง Midosuji จาก Honmachi เพียง 4 สถานี`, mapUrl: buildDefaultMapUrl(`人類みな麺類 西中島南方 大阪`) },
+            { id: `rest-12`, name: `Tendon Makino (天丼まきの)`, type: `Must-Try`, area: `Kyoto / Uji`, price: `¥1,400–2,000`, dish: `ข้าวหน้าเทมปุระล้นชาม (กุ้ง ปลาหมึก ไข่ออนเซ็น)`, tip: `มีสาขา Teramachi (เกียวโต) และ Umeda ช่วงท้ายมื้อขอน้ำซุปปลามาราดเป็น Chazuke ได้`, mapUrl: buildDefaultMapUrl(`天丼まきの 京都寺町`) },
+            { id: `rest-13`, name: `Kushikatsu Daruma (串カツ だるま)`, type: `Must-Try`, area: `Dotonbori / Namba`, price: `¥1,200–2,000`, dish: `ของทอดเสียบไม้ (หมูสามชั้น กุ้ง หอยเชลล์ ชีส ไข่นกกระทา)`, tip: `สั่งเป็นไม้เดี่ยวได้ตามชอบ แป้งบางกรอบไม่อมน้ำมัน`, mapUrl: buildDefaultMapUrl(`串カツだるま 道頓堀 大阪`) },
+            { id: `rest-14`, name: `Kogaryu (甲賀流)`, type: `Must-Try`, area: `Dotonbori / Namba`, price: `¥550–750`, dish: `ทาโกะยากิแป้งซุปดาชิ ปลาหมึกยักษ์ซอสมายองเนส`, tip: `อยู่ย่าน Amerikamura ใกล้ Shinsaibashi ได้รางวัล Bib Gourmand`, mapUrl: buildDefaultMapUrl(`甲賀流 本店 アメリカ村 大阪`) },
+
+            { id: `rest-15`, name: `Nakamura Tokichi Honten (中村藤吉 本店)`, type: `มัทฉะ & คาเฟ่`, area: `Kyoto / Uji`, price: `¥1,200–2,000`, dish: `Maruto Parfait ในกระบอกไม้ไผ่ + มัทฉะชงสด`, tip: `ถึงสถานี Uji แล้วให้รีบเดินไปกดบัตรคิวร้านนี้เป็นอันดับแรก ก่อนไปเดินวัดเบียวโดอิน`, mapUrl: buildDefaultMapUrl(`中村藤吉本店 宇治 京都`) },
+            { id: `rest-16`, name: `Itohkyuemon (伊藤久右衛門)`, type: `มัทฉะ & คาเฟ่`, area: `Kyoto / Uji`, price: `¥1,000–1,800`, dish: `Matcha Soba (โซบะชาเขียวร้อน) + พาร์เฟต์ตามฤดูกาล`, tip: `เหมาะทานมื้อเที่ยงในเมืองอุจิ และมีโซนของฝากนามะช็อกโกแลตชาเขียว`, mapUrl: buildDefaultMapUrl(`伊藤久右衛門 宇治本店 京都`) },
+            { id: `rest-17`, name: `Tsuen Tea (通圓)`, type: `มัทฉะ & คาเฟ่`, area: `Kyoto / Uji`, price: `¥700–1,200`, dish: `มัทฉะร้อนคู่ดังโงะชาเขียว`, tip: `ร้านน้ำชาเก่าแก่ที่สุดในญี่ปุ่น (เปิดปี ค.ศ. 1160) เชิงสะพาน Uji บรรยากาศบ้านไม้โบราณ`, mapUrl: buildDefaultMapUrl(`通圓 茶屋 宇治 京都`) },
+            { id: `rest-18`, name: `La Collina Omihachiman`, type: `มัทฉะ & คาเฟ่`, area: `Shiga`, price: `¥600–1,500`, dish: `เค้กบามคูเฮนอบร้อนสดใหม่ Club Harie + ขนม Taneya`, tip: `จุดเช็กอินแผนสำรอง Omihachiman นั่งบัสจากคลอง Hachiman-bori 5–10 นาที`, mapUrl: buildDefaultMapUrl(`ラ コリーナ近江八幡 滋賀`) },
+
+            { id: `rest-19`, name: `Saizeriya (ไซเซริยะ)`, type: `ประหยัด & Chains`, area: `ทั่วเมือง`, price: `¥300–1,000`, dish: `Milano Doria (¥300), หอยทากอบเนย (¥400), Drink Bar ¥200`, tip: `อิตาเลียนสไตล์ญี่ปุ่นราคาคุ้มที่สุด โต๊ะกว้าง นั่งพักขาคลายหนาวได้ยาวๆ`, mapUrl: buildDefaultMapUrl(`Saizeriya Osaka`) },
+            { id: `rest-20`, name: `Matsuya (松屋)`, type: `ประหยัด & Chains`, area: `Honmachi`, price: `¥400–750`, dish: `เซ็ตหมูผัดขิง, ข้าวหน้าแกงกะหรี่, เซ็ตอาหารเช้า`, tip: `แถมซุปมิโซะร้อนฟรีทุกชาม เลือกเมนูหมู/ไก่แทนเนื้อได้ง่ายผ่านตู้สั่ง`, mapUrl: buildDefaultMapUrl(`松屋 本町 大阪`) },
+            { id: `rest-21`, name: `Yayoi Ken (やよい軒)`, type: `ประหยัด & Chains`, area: `ทั่วเมือง`, price: `¥750–1,100`, dish: `ปลาซาบะย่างซีอิ๊ว, คัตสึโทจิ (หมูทอดต้มไข่กระทะร้อน)`, tip: `มีเครื่องกดเติมข้าวสวยร้อนฟรีแบบไม่อั้น (Free Rice Refill)`, mapUrl: buildDefaultMapUrl(`やよい軒 大阪`) },
+            { id: `rest-22`, name: `Marugame Seimen (丸亀製麺)`, type: `ประหยัด & Chains`, area: `ทั่วเมือง`, price: `¥390–700`, dish: `อุด้งเส้นสด + เทมปุระไก่/กุ้ง/ผัก`, tip: `โรยต้นหอมซอยและแป้งกรอบเทนคาสุฟรีไม่อั้น รวดเร็วไม่เสียเวลาเที่ยว`, mapUrl: buildDefaultMapUrl(`丸亀製麺 大阪`) },
+            { id: `rest-23`, name: `Nakau (なか卯)`, type: `ประหยัด & Chains`, area: `ทั่วเมือง`, price: `¥450–700`, dish: `Oyakodon ข้าวหน้าไก่ไข่นุ่ม + อุด้งซุปร้อน`, tip: `ไข่เยิ้มหอมหวาน ราคาเริ่มต้นเพียง ~450 เยน`, mapUrl: buildDefaultMapUrl(`なか卯 大阪`) },
+            { id: `rest-24`, name: `Gyoza no Ohsho (餃子の王将)`, type: `ประหยัด & Chains`, area: `ทั่วเมือง`, price: `¥350–900`, dish: `เกี๊ยวซ่ากรอบฉ่ำ + ข้าวผัด (Chahan)`, tip: `อิ่มจุกเสิร์ฟเร็ว มีสาขาใกล้สถานีรถไฟใหญ่ทั่วไป`, mapUrl: buildDefaultMapUrl(`餃子の王将 大阪`) },
+            { id: `rest-25`, name: `Katsuya (かつや)`, type: `ประหยัด & Chains`, area: `ทั่วเมือง`, price: `¥550–700`, dish: `Katsudon ข้าวหน้าหมูทอดราดไข่`, tip: `ทอดสดใหม่ถูกกว่าห้างเกินครึ่ง มักได้คูปองลด ¥100 สำหรับมื้อถัดไป`, mapUrl: buildDefaultMapUrl(`かつや 大阪`) },
+            { id: `rest-26`, name: `Tenya (天丼てんや)`, type: `ประหยัด & Chains`, area: `ทั่วเมือง`, price: `¥550–650`, dish: `Tendon ข้าวหน้าเทมปุระรวมราดซอสทาเระ`, tip: `แป้งบางกรอบ รวดเร็ว ราคาสบายกระเป๋ามาก`, mapUrl: buildDefaultMapUrl(`天丼てんや 大阪`) },
+            { id: `rest-27`, name: `ซูเปอร์มาร์เก็ต Life / KOHYO (ป้ายเหลือง)`, type: `ประหยัด & Chains`, area: `Honmachi`, price: `¥300–500`, dish: `ข้าวกล่องเบนโตะ, หมูทอด, อาหารปรุงสุกลดราคา 20–50%`, tip: `ไปช่วง 19:30–20:30 น. เป็นต้นไป ซื้อมาอุ่นไมโครเวฟทานที่ Travelodge Honmachi ได้`, mapUrl: buildDefaultMapUrl(`ライフ コーヨー 本町 大阪`) }
         ];
 
-        const MALLS = [
-            { name: `Hankyu Umeda`, zone: `Umeda`, highlight: `สกินแคร์ตัวท็อป & Depachika ขนมของฝากหรู (ชั้น B1–B2)`, tip: `เคาน์เตอร์เครื่องสำอางอลังการสุดในคันไซ ขนมแบรนด์ร่วมมือพิเศษเพียบ` },
-            { name: `LUCUA & LUCUA 1100`, zone: `Umeda`, highlight: `แฟชั่นญี่ปุ่นวัยรุ่น-ทำงาน (BEAMS, United Arrows, Freak's Store)`, tip: `เชื่อมตรง JR Osaka ชั้น B2 เป็น Food Hall และมีร้านราเมน Kagari` },
-            { name: `Grand Front Osaka`, zone: `Umeda`, highlight: `MUJI สาขาใหญ่, แบรนด์ Outdoor, คาเฟ่วิวสวย`, tip: `ทางเดินกว้างขวางโปร่งโล่ง เหมาะเดินดูของแต่งบ้านและอุปกรณ์เดินป่า` },
-            { name: `HEP FIVE`, zone: `Umeda`, highlight: `ชิงช้าสวรรค์สีแดงบนดาดฟ้า, แฟชั่นวัยรุ่น, เกมเซ็นเตอร์`, tip: `สายป๊อปคัลเจอร์ ตู้คีบตุ๊กตา และเสื้อผ้าแนวสตรีทราคาย่อมเยา` },
-            { name: `Daimaru Umeda`, zone: `Umeda`, highlight: `ชั้น 13: Pokémon Center Osaka, Nintendo OSAKA, One Piece, Capcom`, tip: `จุดรวมสายสะสมคาแรกเตอร์ฝั่งโซนเหนือ ไม่ต้องไปแย่งคิวฝั่งใต้` },
-            { name: `KITTE Osaka`, zone: `Umeda`, highlight: `ศูนย์รวมของฝาก Local Specialty จากทั่วทุกภูมิภาคญี่ปุ่น`, tip: `ห้างใหม่ในอาคาร JP Tower ทางออกทิศตะวันตกของ JR Osaka` },
-            { name: `Grand Green Osaka`, zone: `Umeda`, highlight: `สวน Umekita Park + Time Out Market Osaka`, tip: `พื้นที่สีเขียวโปร่งโล่ง เหมาะไปนั่งจิบกาแฟ ถ่ายรูป พักผ่อน` },
-            { name: `Hanshin Umeda`, zone: `Umeda`, highlight: `Food Hall & Snack Bar ของกินท้องถิ่น (Ikayaki ปลาหมึกย่าง)`, tip: `อยู่ติด Hankyu Umeda แต่ของกินราคาน่ารักและเข้าถึงง่ายกว่า` },
+        const DEFAULT_MALLS = [
+            { id: `mall-1`, name: `Hankyu Umeda`, zone: `Umeda`, highlight: `สกินแคร์ตัวท็อป & Depachika ขนมของฝากหรู (ชั้น B1–B2)`, tip: `เคาน์เตอร์เครื่องสำอางอลังการสุดในคันไซ ขนมแบรนด์ร่วมมือพิเศษเพียบ`, mapUrl: buildDefaultMapUrl(`阪急うめだ本店 大阪`) },
+            { id: `mall-2`, name: `LUCUA & LUCUA 1100`, zone: `Umeda`, highlight: `แฟชั่นญี่ปุ่นวัยรุ่น-ทำงาน (BEAMS, United Arrows, Freak's Store)`, tip: `เชื่อมตรง JR Osaka ชั้น B2 เป็น Food Hall และมีร้านราเมน Kagari`, mapUrl: buildDefaultMapUrl(`LUCUA osaka`) },
+            { id: `mall-3`, name: `Grand Front Osaka`, zone: `Umeda`, highlight: `MUJI สาขาใหญ่, แบรนด์ Outdoor, คาเฟ่วิวสวย`, tip: `ทางเดินกว้างขวางโปร่งโล่ง เหมาะเดินดูของแต่งบ้านและอุปกรณ์เดินป่า`, mapUrl: buildDefaultMapUrl(`グランフロント大阪`) },
+            { id: `mall-4`, name: `HEP FIVE`, zone: `Umeda`, highlight: `ชิงช้าสวรรค์สีแดงบนดาดฟ้า, แฟชั่นวัยรุ่น, เกมเซ็นเตอร์`, tip: `สายป๊อปคัลเจอร์ ตู้คีบตุ๊กตา และเสื้อผ้าแนวสตรีทราคาย่อมเยา`, mapUrl: buildDefaultMapUrl(`HEP FIVE 大阪`) },
+            { id: `mall-5`, name: `Daimaru Umeda`, zone: `Umeda`, highlight: `ชั้น 13: Pokémon Center Osaka, Nintendo OSAKA, One Piece, Capcom`, tip: `จุดรวมสายสะสมคาแรกเตอร์ฝั่งโซนเหนือ ไม่ต้องไปแย่งคิวฝั่งใต้`, mapUrl: buildDefaultMapUrl(`大丸梅田店 大阪`) },
+            { id: `mall-6`, name: `KITTE Osaka`, zone: `Umeda`, highlight: `ศูนย์รวมของฝาก Local Specialty จากทั่วทุกภูมิภาคญี่ปุ่น`, tip: `ห้างใหม่ในอาคาร JP Tower ทางออกทิศตะวันตกของ JR Osaka`, mapUrl: buildDefaultMapUrl(`KITTE大阪`) },
+            { id: `mall-7`, name: `Grand Green Osaka`, zone: `Umeda`, highlight: `สวน Umekita Park + Time Out Market Osaka`, tip: `พื้นที่สีเขียวโปร่งโล่ง เหมาะไปนั่งจิบกาแฟ ถ่ายรูป พักผ่อน`, mapUrl: buildDefaultMapUrl(`グラングリーン大阪`) },
+            { id: `mall-8`, name: `Hanshin Umeda`, zone: `Umeda`, highlight: `Food Hall & Snack Bar ของกินท้องถิ่น (Ikayaki ปลาหมึกย่าง)`, tip: `อยู่ติด Hankyu Umeda แต่ของกินราคาน่ารักและเข้าถึงง่ายกว่า`, mapUrl: buildDefaultMapUrl(`阪神梅田本店 大阪`) },
 
-            { name: `Takashimaya Osaka`, zone: `Dotonbori / Namba`, highlight: `ติดสถานี Nankai Namba · แบรนด์หรู & Food Hall ใหญ่`, tip: `สะดวกที่สุดสำหรับแวะซื้อขนมของฝากวันสุดท้ายก่อนขึ้นรถไฟ Nankai ไป KIX` },
-            { name: `Namba Parks`, zone: `Dotonbori / Namba`, highlight: `สถาปัตยกรรมหุบเขา & สวนลอยฟ้า, Montbell, Snow Peak, North Face`, tip: `ห้างเดินสบายไม่แออัด สาย Outdoor และสตรีทแวร์ต้องมา` },
-            { name: `Daimaru Shinsaibashi & PARCO`, zone: `Dotonbori / Namba`, highlight: `Daimaru ชั้น 9 (Pokémon DX/Jump) · PARCO ชั้น 6 (Ghibli, Godzilla)`, tip: `สองห้างเดินทะลุถึงกันได้ เป็นจุดรวมคาแรกเตอร์ใหญ่ที่สุดใน Shinsaibashi` },
-            { name: `Amerikamura & Orange Street`, zone: `Dotonbori / Namba`, highlight: `ร้านวินเทจมือสอง (2nd STREET, KINJI, JAM) & สตรีทแฟชั่น`, tip: `ใกล้โรงแรม Honmachi เหมาะจัดไว้ช่วงบ่าย Day 4 แทนการข้ามไป Nakazakicho` },
-            { name: `Den Den Town (Nipponbashi)`, zone: `Dotonbori / Namba`, highlight: `ย่านสินค้าอนิเมะ เกม ฟิกเกอร์ การ์ด และเครื่องใช้ไฟฟ้า`, tip: `อยู่ในแผนเช้า Day 5 เดินเล่นเรื่อยๆ ก่อนกลับโรงแรมรับกระเป๋าไปสนามบิน` },
+            { id: `mall-9`, name: `Takashimaya Osaka`, zone: `Dotonbori / Namba`, highlight: `ติดสถานี Nankai Namba · แบรนด์หรู & Food Hall ใหญ่`, tip: `สะดวกที่สุดสำหรับแวะซื้อขนมของฝากวันสุดท้ายก่อนขึ้นรถไฟ Nankai ไป KIX`, mapUrl: buildDefaultMapUrl(`大阪髙島屋 難波`) },
+            { id: `mall-10`, name: `Namba Parks`, zone: `Dotonbori / Namba`, highlight: `สถาปัตยกรรมหุบเขา & สวนลอยฟ้า, Montbell, Snow Peak, North Face`, tip: `ห้างเดินสบายไม่แออัด สาย Outdoor และสตรีทแวร์ต้องมา`, mapUrl: buildDefaultMapUrl(`なんばパークス 大阪`) },
+            { id: `mall-11`, name: `Daimaru Shinsaibashi & PARCO`, zone: `Dotonbori / Namba`, highlight: `Daimaru ชั้น 9 (Pokémon DX/Jump) · PARCO ชั้น 6 (Ghibli, Godzilla)`, tip: `สองห้างเดินทะลุถึงกันได้ เป็นจุดรวมคาแรกเตอร์ใหญ่ที่สุดใน Shinsaibashi`, mapUrl: buildDefaultMapUrl(`心斎橋PARCO 大丸心斎橋店 大阪`) },
+            { id: `mall-12`, name: `Amerikamura & Orange Street`, zone: `Dotonbori / Namba`, highlight: `ร้านวินเทจมือสอง (2nd STREET, KINJI, JAM) & สตรีทแฟชั่น`, tip: `ใกล้โรงแรม Honmachi เหมาะจัดไว้ช่วงบ่าย Day 4 แทนการข้ามไป Nakazakicho`, mapUrl: buildDefaultMapUrl(`アメリカ村 オレンジストリート 大阪`) },
+            { id: `mall-13`, name: `Den Den Town (Nipponbashi)`, zone: `Dotonbori / Namba`, highlight: `ย่านสินค้าอนิเมะ เกม ฟิกเกอร์ การ์ด และเครื่องใช้ไฟฟ้า`, tip: `อยู่ในแผนเช้า Day 5 เดินเล่นเรื่อยๆ ก่อนกลับโรงแรมรับกระเป๋าไปสนามบิน`, mapUrl: buildDefaultMapUrl(`でんでんタウン 日本橋 大阪`) },
 
-            { name: `Kawaramachi / Teramachi / Nishiki`, zone: `Kyoto / Uji`, highlight: `Takashimaya Kyoto, Fujii Daimaru, ตรอกช้อปปิ้งในร่ม Teramachi`, tip: `เดินช้อปปิ้งหลบหนาวและหาของกินในตรอก Pontocho ช่วงเย็น Day 3 ก่อนกลับโอซาก้า` },
+            { id: `mall-14`, name: `Kawaramachi / Teramachi / Nishiki`, zone: `Kyoto / Uji`, highlight: `Takashimaya Kyoto, Fujii Daimaru, ตรอกช้อปปิ้งในร่ม Teramachi`, tip: `เดินช้อปปิ้งหลบหนาวและหาของกินในตรอก Pontocho ช่วงเย็น Day 3 ก่อนกลับโอซาก้า`, mapUrl: buildDefaultMapUrl(`河原町 寺町 錦市場 京都`) },
 
-            { name: `Don Quijote (สาขา Midosuji Mitsudera)`, zone: `ร้านยา, Donki & Outdoor`, highlight: `ขนมของฝาก ของใช้ครบวงจร เปิดดึก คิวน้อยกว่า Dotonbori`, tip: `แนะนำสาขานี้เพื่อเลี่ยงคิว Tax Refund 30–60 นาทีที่ริมคลอง · รวมบิล ¥10,000+ ลดเพิ่ม 5%` },
-            { name: `Sun Drug / Daikoku Drug / Matsumoto Kiyoshi`, zone: `ร้านยา, Donki & Outdoor`, highlight: `ยาสามัญ, วิตามิน, สกินแคร์ (Annessa, LuLuLun, ยาหยอดตา Rohto)`, tip: `ราคาตั้งต้นถูกกว่า Donki 10–25% แต่ปิดเร็วกว่า (~20:30–21:30 น.)` },
-            { name: `Workman Colors (Namba City / Namba Walk)`, zone: `ร้านยา, Donki & Outdoor`, highlight: `เสื้อกันหนาวกันลม/กันน้ำ, ถุงมือ, กางเกงฟลีซ สเปกโหดราคาถูก`, tip: `เริ่มต้นเพียง ¥1,900–3,900 คุ้มค่ามากสำหรับเตรียมลุยหิมะ` },
-            { name: `Montbell (Namba Parks / Grand Front)`, zone: `ร้านยา, Donki & Outdoor`, highlight: `แบรนด์เอาต์ดอร์ญี่ปุ่นน้ำหนักเบา เก็บความอบอุ่นสูง`, tip: `ซื้อที่ญี่ปุ่นถูกกว่าไทย ~20–30% และทำ Tax Refund ได้` }
+            { id: `mall-15`, name: `Don Quijote (สาขา Midosuji Mitsudera)`, zone: `ร้านยา, Donki & Outdoor`, highlight: `ขนมของฝาก ของใช้ครบวงจร เปิดดึก คิวน้อยกว่า Dotonbori`, tip: `แนะนำสาขานี้เพื่อเลี่ยงคิว Tax Refund 30–60 นาทีที่ริมคลอง · รวมบิล ¥10,000+ ลดเพิ่ม 5%`, mapUrl: buildDefaultMapUrl(`ドン・キホーテ 道頓堀御堂筋店 大阪`) },
+            { id: `mall-16`, name: `Sun Drug / Daikoku Drug / Matsumoto Kiyoshi`, zone: `ร้านยา, Donki & Outdoor`, highlight: `ยาสามัญ, วิตามิน, สกินแคร์ (Annessa, LuLuLun, ยาหยอดตา Rohto)`, tip: `ราคาตั้งต้นถูกกว่า Donki 10–25% แต่ปิดเร็วกว่า (~20:30–21:30 น.)`, mapUrl: buildDefaultMapUrl(`サンドラッグ 心斎橋 大阪`) },
+            { id: `mall-17`, name: `Workman Colors (Namba City / Namba Walk)`, zone: `ร้านยา, Donki & Outdoor`, highlight: `เสื้อกันหนาวกันลม/กันน้ำ, ถุงมือ, กางเกงฟลีซ สเปกโหดราคาถูก`, tip: `เริ่มต้นเพียง ¥1,900–3,900 คุ้มค่ามากสำหรับเตรียมลุยหิมะ`, mapUrl: buildDefaultMapUrl(`ワークマン なんば 大阪`) },
+            { id: `mall-18`, name: `Montbell (Namba Parks / Grand Front)`, zone: `ร้านยา, Donki & Outdoor`, highlight: `แบรนด์เอาต์ดอร์ญี่ปุ่นน้ำหนักเบา เก็บความอบอุ่นสูง`, tip: `ซื้อที่ญี่ปุ่นถูกกว่าไทย ~20–30% และทำ Tax Refund ได้`, mapUrl: buildDefaultMapUrl(`モンベル なんばパークス 大阪`) }
         ];
 
         // =========================================================================
@@ -1967,6 +2289,8 @@
         // =========================================================================
         let appState = {
             itinerary: JSON.parse(JSON.stringify(DEFAULT_ITINERARY)),
+            restaurants: JSON.parse(JSON.stringify(DEFAULT_RESTAURANTS)),
+            malls: JSON.parse(JSON.stringify(DEFAULT_MALLS)),
             exchangeRate: 0.23,
             preTripExpenses: JSON.parse(JSON.stringify(DEFAULT_PRETRIP)),
             activeWorkspace: `itinerary`,
@@ -2061,6 +2385,42 @@
                 };
             }
 
+            if (Array.isArray(raw.restaurants)) {
+                result.restaurants = raw.restaurants
+                    .filter(function (entry) {
+                        return entry && typeof entry === 'object' && String(entry.name || '').trim().length > 0;
+                    })
+                    .map(function (entry, idx) {
+                        return {
+                            id: String(entry.id || `rest-imp-${Date.now()}-${idx}`),
+                            name: String(entry.name || '').trim(),
+                            type: String(entry.type || 'Must-Try'),
+                            area: String(entry.area || 'ทั่วเมือง'),
+                            price: String(entry.price || ''),
+                            dish: String(entry.dish || ''),
+                            tip: String(entry.tip || ''),
+                            mapUrl: sanitizeMapUrl(entry.mapUrl)
+                        };
+                    });
+            }
+
+            if (Array.isArray(raw.malls)) {
+                result.malls = raw.malls
+                    .filter(function (entry) {
+                        return entry && typeof entry === 'object' && String(entry.name || '').trim().length > 0;
+                    })
+                    .map(function (entry, idx) {
+                        return {
+                            id: String(entry.id || `mall-imp-${Date.now()}-${idx}`),
+                            name: String(entry.name || '').trim(),
+                            zone: String(entry.zone || 'Umeda'),
+                            highlight: String(entry.highlight || ''),
+                            tip: String(entry.tip || ''),
+                            mapUrl: sanitizeMapUrl(entry.mapUrl)
+                        };
+                    });
+            }
+
             return result;
         }
 
@@ -2070,6 +2430,8 @@
                     version: STORAGE_VERSION,
                     updatedAt: new Date().toISOString(),
                     itinerary: appState.itinerary,
+                    restaurants: appState.restaurants,
+                    malls: appState.malls,
                     exchangeRate: appState.exchangeRate,
                     preTripExpenses: appState.preTripExpenses,
                     uiPrefs: appState.uiPrefs
@@ -2090,6 +2452,12 @@
                 const clean = sanitizeStateData(saved);
                 if (Array.isArray(clean.itinerary)) {
                     appState.itinerary = clean.itinerary;
+                }
+                if (Array.isArray(clean.restaurants)) {
+                    appState.restaurants = clean.restaurants;
+                }
+                if (Array.isArray(clean.malls)) {
+                    appState.malls = clean.malls;
                 }
                 if (typeof clean.exchangeRate === 'number') {
                     appState.exchangeRate = clean.exchangeRate;
@@ -2694,7 +3062,36 @@
             renderAll();
         }
 
+        function toggleFabMenu(forceState) {
+            const btn = document.getElementById('btn-fab-main');
+            const menu = document.getElementById('fab-menu');
+            const backdrop = document.getElementById('fab-backdrop');
+            if (!btn || !menu) return;
+            const currentlyOpen = btn.getAttribute('aria-expanded') === 'true';
+            const nextOpen = typeof forceState === 'boolean' ? forceState : !currentlyOpen;
+            btn.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
+            btn.setAttribute('aria-label', nextOpen ? 'ปิดเมนูคำสั่ง' : 'เปิดเมนูคำสั่ง');
+            menu.hidden = !nextOpen;
+            if (backdrop) backdrop.hidden = !nextOpen;
+        }
+
+        function closeFabMenu() {
+            toggleFabMenu(false);
+        }
+
+        function runFabAction(fn) {
+            closeFabMenu();
+            if (typeof fn === 'function') fn();
+        }
+
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') {
+                closeFabMenu();
+            }
+        });
+
         function handleResetSheet(btn) {
+            const isFab = btn && btn.classList && btn.classList.contains('fab-item');
             if (btn && btn.dataset.armed !== 'true') {
                 btn.dataset.armed = 'true';
                 btn.classList.add('btn-danger-armed');
@@ -2716,6 +3113,7 @@
                 btn.innerHTML = `<i data-lucide="rotate-ccw" class="icon-sm" aria-hidden="true"></i> รีเซ็ตตามชีต`;
             }
 
+            if (isFab) closeFabMenu();
             appState.itinerary = JSON.parse(JSON.stringify(DEFAULT_ITINERARY));
             saveState();
             renderAll();
@@ -2769,8 +3167,11 @@
                 exportedAt: now.toISOString(),
                 app: 'osaka-trip-2027',
                 itinerary: appState.itinerary,
+                restaurants: appState.restaurants,
+                malls: appState.malls,
                 exchangeRate: appState.exchangeRate,
-                preTripExpenses: appState.preTripExpenses
+                preTripExpenses: appState.preTripExpenses,
+                uiPrefs: appState.uiPrefs
             };
             downloadBlobFile(JSON.stringify(payload, null, 2), filename, 'application/json;charset=utf-8');
             showToast(`สำรองข้อมูลเป็น ${filename} แล้ว`);
@@ -2803,16 +3204,26 @@
                         return;
                     }
                     appState.itinerary = clean.itinerary;
+                    if (Array.isArray(clean.restaurants)) {
+                        appState.restaurants = clean.restaurants;
+                    }
+                    if (Array.isArray(clean.malls)) {
+                        appState.malls = clean.malls;
+                    }
                     if (typeof clean.exchangeRate === 'number') {
                         appState.exchangeRate = clean.exchangeRate;
                     }
                     if (Array.isArray(clean.preTripExpenses)) {
                         appState.preTripExpenses = clean.preTripExpenses;
                     }
+                    if (clean.uiPrefs) {
+                        appState.uiPrefs = clean.uiPrefs;
+                    }
                     const rateInput = document.getElementById('exchange-rate-input');
                     if (rateInput) rateInput.value = String(appState.exchangeRate);
 
                     saveState();
+                    applyUIPrefs();
                     renderAll();
                     showToast('นำเข้าข้อมูลสำรองสำเร็จแล้ว');
                 } catch (err) {
@@ -2876,10 +3287,15 @@
             const catVal = document.getElementById('dir-cat-filter') ? document.getElementById('dir-cat-filter').value : 'all';
             const areaVal = document.getElementById('dir-area-filter') ? document.getElementById('dir-area-filter').value : 'all';
 
+            const restCountBadge = document.getElementById('subtab-rest-count');
+            const mallCountBadge = document.getElementById('subtab-mall-count');
+            if (restCountBadge) restCountBadge.textContent = String(appState.restaurants.length);
+            if (mallCountBadge) mallCountBadge.textContent = String(appState.malls.length);
+
             let html = '';
             const countEl = document.getElementById('dir-result-count');
             if (appState.directoryType === 'restaurants') {
-                const list = RESTAURANTS.filter(function (r) {
+                const list = appState.restaurants.filter(function (r) {
                     if (catVal !== 'all' && r.type !== catVal) return false;
                     if (areaVal !== 'all' && r.area !== areaVal) return false;
                     if (searchVal) {
@@ -2890,15 +3306,17 @@
                 });
 
                 if (countEl) {
-                    countEl.textContent = list.length === RESTAURANTS.length
+                    countEl.textContent = list.length === appState.restaurants.length
                         ? `${list.length} รายการ`
-                        : `แสดง ${list.length} จาก ${RESTAURANTS.length} รายการ`;
+                        : `แสดง ${list.length} จาก ${appState.restaurants.length} รายการ`;
                 }
 
                 if (list.length === 0) {
-                    html = `<div class="empty-lane" style="grid-column: 1 / -1;">ไม่พบร้านอาหารที่ตรงกับเงื่อนไข — ลองล้างตัวกรองเพื่อดูร้านทั้งหมด</div>`;
+                    html = `<div class="empty-lane" style="grid-column: 1 / -1;">ไม่พบร้านอาหารที่ตรงกับเงื่อนไข — ลองล้างตัวกรองหรือกด "+ เพิ่มร้าน/ห้าง"</div>`;
                 } else {
                     list.forEach(function (r, idx) {
+                        const mapUrl = getPlaceMapUrl(r, 'rest');
+                        const safeId = escapeHtml(r.id);
                         html += `
               <article class="dir-card">
                 <div class="dir-card-head">
@@ -2906,11 +3324,25 @@
                     <h3 class="dir-name">${escapeHtml(r.name)}</h3>
                     <div class="dir-sub">${escapeHtml(r.type)} · ${escapeHtml(r.area)}</div>
                   </div>
-                  <span class="tag mono-num">${escapeHtml(r.price)}</span>
+                  <span class="tag mono-num">${escapeHtml(r.price || '—')}</span>
                 </div>
                 <div class="dir-body">
-                  <div><strong>เมนูแนะนำ:</strong> ${escapeHtml(r.dish)}</div>
-                  <div><strong>ทิปส์:</strong> ${escapeHtml(r.tip)}</div>
+                  <div><strong>เมนูแนะนำ:</strong> ${escapeHtml(r.dish || '—')}</div>
+                  <div><strong>ทิปส์:</strong> ${escapeHtml(r.tip || '—')}</div>
+                  <div class="dir-meta-actions">
+                    <a class="dir-map-link" href="${escapeHtml(mapUrl)}" target="_blank" rel="noopener noreferrer" aria-label="เปิด ${escapeHtml(r.name)} ใน Google Maps">
+                      <i data-lucide="map-pin" class="icon-sm" aria-hidden="true"></i>
+                      Google Maps
+                    </a>
+                    <button type="button" class="dir-inline-btn" onclick="openDirectoryModal('restaurants', '${safeId}')">
+                      <i data-lucide="pencil" class="icon-sm" aria-hidden="true"></i>
+                      แก้ไข
+                    </button>
+                    <button type="button" class="dir-inline-btn" onclick="deleteDirectoryItem('restaurants', '${safeId}', this)">
+                      <i data-lucide="trash-2" class="icon-sm" aria-hidden="true"></i>
+                      ลบ
+                    </button>
+                  </div>
                 </div>
                 <div class="dir-quick-add">
                   <select class="select" id="quick-day-rest-${idx}" aria-label="เลือกวันเพื่อเพิ่ม ${escapeHtml(r.name)}">
@@ -2920,7 +3352,7 @@
                     <option value="4">Day 4 (29 ม.ค.)</option>
                     <option value="5">Day 5 (30 ม.ค.)</option>
                   </select>
-                  <button type="button" class="btn btn-primary" onclick="quickAddDirectoryItem('rest', ${idx})">
+                  <button type="button" class="btn btn-primary" onclick="quickAddDirectoryItem('rest', '${safeId}', ${idx})">
                     <i data-lucide="plus" class="icon-sm" aria-hidden="true"></i>
                     เพิ่มเข้าแผน
                   </button>
@@ -2930,7 +3362,7 @@
                     });
                 }
             } else {
-                const list = MALLS.filter(function (m) {
+                const list = appState.malls.filter(function (m) {
                     if (catVal !== 'all' && m.zone !== catVal) return false;
                     if (areaVal !== 'all' && m.zone !== areaVal) return false;
                     if (searchVal) {
@@ -2941,15 +3373,17 @@
                 });
 
                 if (countEl) {
-                    countEl.textContent = list.length === MALLS.length
+                    countEl.textContent = list.length === appState.malls.length
                         ? `${list.length} รายการ`
-                        : `แสดง ${list.length} จาก ${MALLS.length} รายการ`;
+                        : `แสดง ${list.length} จาก ${appState.malls.length} รายการ`;
                 }
 
                 if (list.length === 0) {
-                    html = `<div class="empty-lane" style="grid-column: 1 / -1;">ไม่พบห้างหรือแหล่งช้อปปิ้งที่ตรงกับคำค้นหา</div>`;
+                    html = `<div class="empty-lane" style="grid-column: 1 / -1;">ไม่พบห้างหรือแหล่งช้อปปิ้งที่ตรงกับคำค้นหา — ลองกด "+ เพิ่มร้าน/ห้าง"</div>`;
                 } else {
                     list.forEach(function (m, idx) {
+                        const mapUrl = getPlaceMapUrl(m, 'mall');
+                        const safeId = escapeHtml(m.id);
                         html += `
               <article class="dir-card">
                 <div class="dir-card-head">
@@ -2960,8 +3394,22 @@
                   <span class="tag">Shopping</span>
                 </div>
                 <div class="dir-body">
-                  <div><strong>จุดเด่น:</strong> ${escapeHtml(m.highlight)}</div>
-                  <div><strong>คำแนะนำ:</strong> ${escapeHtml(m.tip)}</div>
+                  <div><strong>จุดเด่น:</strong> ${escapeHtml(m.highlight || '—')}</div>
+                  <div><strong>คำแนะนำ:</strong> ${escapeHtml(m.tip || '—')}</div>
+                  <div class="dir-meta-actions">
+                    <a class="dir-map-link" href="${escapeHtml(mapUrl)}" target="_blank" rel="noopener noreferrer" aria-label="เปิด ${escapeHtml(m.name)} ใน Google Maps">
+                      <i data-lucide="map-pin" class="icon-sm" aria-hidden="true"></i>
+                      Google Maps
+                    </a>
+                    <button type="button" class="dir-inline-btn" onclick="openDirectoryModal('malls', '${safeId}')">
+                      <i data-lucide="pencil" class="icon-sm" aria-hidden="true"></i>
+                      แก้ไข
+                    </button>
+                    <button type="button" class="dir-inline-btn" onclick="deleteDirectoryItem('malls', '${safeId}', this)">
+                      <i data-lucide="trash-2" class="icon-sm" aria-hidden="true"></i>
+                      ลบ
+                    </button>
+                  </div>
                 </div>
                 <div class="dir-quick-add">
                   <select class="select" id="quick-day-mall-${idx}" aria-label="เลือกวันเพื่อเพิ่ม ${escapeHtml(m.name)}">
@@ -2971,7 +3419,7 @@
                     <option value="2">Day 2 (27 ม.ค.)</option>
                     <option value="3">Day 3 (28 ม.ค.)</option>
                   </select>
-                  <button type="button" class="btn btn-primary" onclick="quickAddDirectoryItem('mall', ${idx})">
+                  <button type="button" class="btn btn-primary" onclick="quickAddDirectoryItem('mall', '${safeId}', ${idx})">
                     <i data-lucide="plus" class="icon-sm" aria-hidden="true"></i>
                     เพิ่มเข้าแผน
                   </button>
@@ -2987,25 +3435,218 @@
             refreshIcons();
         }
 
-        function quickAddDirectoryItem(kind, filteredIdx) {
-            const searchVal = (document.getElementById('dir-search') ? document.getElementById('dir-search').value : '').trim().toLowerCase();
-            const catVal = document.getElementById('dir-cat-filter') ? document.getElementById('dir-cat-filter').value : 'all';
-            const areaVal = document.getElementById('dir-area-filter') ? document.getElementById('dir-area-filter').value : 'all';
+        function syncDirectoryModalFields() {
+            const kindSel = document.getElementById('dir-form-kind');
+            const catSel = document.getElementById('dir-form-category');
+            const extras = document.getElementById('dir-form-rest-extras');
+            const primaryLabel = document.getElementById('dir-form-primary-label');
+            const primaryInput = document.getElementById('dir-form-primary');
+            const tipLabel = document.getElementById('dir-form-tip-label');
+            if (!kindSel || !catSel) return;
 
+            const isRest = kindSel.value !== 'malls';
+            if (isRest) {
+                catSel.innerHTML = `
+                    <option value="Must-Try">Must-Try (ต้องลอง)</option>
+                    <option value="Local ลับ">Local ลับ (คนพื้นที่)</option>
+                    <option value="มัทฉะ &amp; คาเฟ่">มัทฉะ &amp; คาเฟ่</option>
+                    <option value="ประหยัด &amp; Chains">ประหยัด &amp; Chains</option>
+                `;
+                if (extras) extras.hidden = false;
+                if (primaryLabel) primaryLabel.textContent = 'เมนูแนะนำ';
+                if (primaryInput) primaryInput.placeholder = 'เช่น ราเมนซุปกระดูกหมู, เกี๊ยวซ่า';
+                if (tipLabel) tipLabel.textContent = 'ทิปส์';
+            } else {
+                catSel.innerHTML = `
+                    <option value="Umeda">Umeda (โซนเหนือ)</option>
+                    <option value="Dotonbori / Namba">Namba / Shinsaibashi (ใต้)</option>
+                    <option value="Kyoto / Uji">Kyoto (Kawaramachi)</option>
+                    <option value="ร้านยา, Donki &amp; Outdoor">ร้านยา, Donki &amp; Outdoor</option>
+                `;
+                if (extras) extras.hidden = true;
+                if (primaryLabel) primaryLabel.textContent = 'จุดเด่น';
+                if (primaryInput) primaryInput.placeholder = 'เช่น ชั้นรวมสินค้าอนิเมะ, แบรนด์ Outdoor';
+                if (tipLabel) tipLabel.textContent = 'คำแนะนำ';
+            }
+        }
+
+        function openDirectoryModal(kind, editId) {
+            const modal = document.getElementById('directory-modal');
+            const titleEl = document.getElementById('dir-modal-title');
+            const errEl = document.getElementById('dir-form-error');
+            const fId = document.getElementById('dir-form-id');
+            const fOrigKind = document.getElementById('dir-form-orig-kind');
+            const fKind = document.getElementById('dir-form-kind');
+            const fCat = document.getElementById('dir-form-category');
+            const fName = document.getElementById('dir-form-name');
+            const fArea = document.getElementById('dir-form-area');
+            const fPrice = document.getElementById('dir-form-price');
+            const fPrimary = document.getElementById('dir-form-primary');
+            const fTip = document.getElementById('dir-form-tip');
+            const fMap = document.getElementById('dir-form-map');
+            if (!modal) return;
+
+            if (errEl) { errEl.hidden = true; errEl.textContent = ''; }
+            const targetKind = (kind === 'malls' || kind === 'restaurants') ? kind : appState.directoryType;
+            if (fKind) fKind.value = targetKind;
+            syncDirectoryModalFields();
+
+            if (editId) {
+                const sourceList = targetKind === 'malls' ? appState.malls : appState.restaurants;
+                const item = sourceList.find(function (x) { return x.id === editId; });
+                if (!item) return;
+                if (titleEl) titleEl.textContent = targetKind === 'malls' ? 'แก้ไขห้าง / แหล่งช้อป' : 'แก้ไขร้านอาหาร / คาเฟ่';
+                if (fId) fId.value = item.id;
+                if (fOrigKind) fOrigKind.value = targetKind;
+                if (fName) fName.value = item.name || '';
+                if (fCat) fCat.value = targetKind === 'malls' ? (item.zone || 'Umeda') : (item.type || 'Must-Try');
+                if (fArea) fArea.value = item.area || 'Honmachi';
+                if (fPrice) fPrice.value = item.price || '';
+                if (fPrimary) fPrimary.value = targetKind === 'malls' ? (item.highlight || '') : (item.dish || '');
+                if (fTip) fTip.value = item.tip || '';
+                if (fMap) fMap.value = item.mapUrl || '';
+            } else {
+                if (titleEl) titleEl.textContent = targetKind === 'malls' ? 'เพิ่มห้าง / แหล่งช้อปใหม่' : 'เพิ่มร้านอาหาร / คาเฟ่ใหม่';
+                if (fId) fId.value = '';
+                if (fOrigKind) fOrigKind.value = '';
+                if (fName) fName.value = '';
+                if (fArea) fArea.value = 'Honmachi';
+                if (fPrice) fPrice.value = '';
+                if (fPrimary) fPrimary.value = '';
+                if (fTip) fTip.value = '';
+                if (fMap) fMap.value = '';
+            }
+
+            modal.hidden = false;
+            if (fName) fName.focus();
+            refreshIcons();
+        }
+
+        function closeDirectoryModal() {
+            const modal = document.getElementById('directory-modal');
+            if (modal) modal.hidden = true;
+        }
+
+        function saveDirectoryForm(event) {
+            if (event && typeof event.preventDefault === 'function') event.preventDefault();
+            const errEl = document.getElementById('dir-form-error');
+            const editId = document.getElementById('dir-form-id').value;
+            const origKind = document.getElementById('dir-form-orig-kind').value;
+            const kind = document.getElementById('dir-form-kind').value === 'malls' ? 'malls' : 'restaurants';
+            const name = document.getElementById('dir-form-name').value.trim();
+            const category = document.getElementById('dir-form-category').value;
+            const area = document.getElementById('dir-form-area').value;
+            const price = document.getElementById('dir-form-price').value.trim();
+            const primaryText = document.getElementById('dir-form-primary').value.trim();
+            const tip = document.getElementById('dir-form-tip').value.trim();
+            const rawMapUrl = document.getElementById('dir-form-map').value.trim();
+
+            if (!name) {
+                if (errEl) {
+                    errEl.textContent = 'กรุณากรอกชื่อร้านหรือชื่อห้าง';
+                    errEl.hidden = false;
+                }
+                return;
+            }
+
+            let mapUrl = '';
+            if (rawMapUrl) {
+                mapUrl = sanitizeMapUrl(rawMapUrl);
+                if (!mapUrl) {
+                    if (errEl) {
+                        errEl.textContent = 'กรุณากรอกลิงก์ Google Maps ที่ขึ้นต้นด้วย https:// หรือปล่อยว่างไว้';
+                        errEl.hidden = false;
+                    }
+                    return;
+                }
+            }
+
+            const newObj = kind === 'malls'
+                ? {
+                    id: editId || `mall-${Date.now()}`,
+                    name: name,
+                    zone: category,
+                    highlight: primaryText,
+                    tip: tip,
+                    mapUrl: mapUrl
+                }
+                : {
+                    id: editId || `rest-${Date.now()}`,
+                    name: name,
+                    type: category,
+                    area: area,
+                    price: price,
+                    dish: primaryText,
+                    tip: tip,
+                    mapUrl: mapUrl
+                };
+
+            if (editId) {
+                if (origKind && origKind !== kind) {
+                    const oldArr = origKind === 'malls' ? appState.malls : appState.restaurants;
+                    const oldIdx = oldArr.findIndex(function (x) { return x.id === editId; });
+                    if (oldIdx !== -1) oldArr.splice(oldIdx, 1);
+                    const targetArr = kind === 'malls' ? appState.malls : appState.restaurants;
+                    targetArr.unshift(newObj);
+                } else {
+                    const targetArr = kind === 'malls' ? appState.malls : appState.restaurants;
+                    const idx = targetArr.findIndex(function (x) { return x.id === editId; });
+                    if (idx !== -1) targetArr[idx] = newObj;
+                    else targetArr.unshift(newObj);
+                }
+                showToast(`บันทึกการแก้ไข "${name}" แล้ว`);
+            } else {
+                const targetArr = kind === 'malls' ? appState.malls : appState.restaurants;
+                targetArr.unshift(newObj);
+                showToast(`เพิ่ม "${name}" เข้ารายการแล้ว`);
+            }
+
+            closeDirectoryModal();
+            saveState();
+            if (appState.activeWorkspace !== 'directory') {
+                switchWorkspace('directory');
+            }
+            if (appState.directoryType !== kind) {
+                switchDirectoryType(kind);
+            } else {
+                renderDirectory();
+            }
+        }
+
+        function deleteDirectoryItem(kind, id, btnEl) {
+            if (btnEl && btnEl.dataset.armed !== 'true') {
+                btnEl.dataset.armed = 'true';
+                btnEl.classList.add('btn-danger-armed');
+                btnEl.textContent = 'ยืนยันลบ?';
+                setTimeout(function () {
+                    if (btnEl && btnEl.dataset.armed === 'true') {
+                        btnEl.dataset.armed = 'false';
+                        btnEl.classList.remove('btn-danger-armed');
+                        renderDirectory();
+                    }
+                }, 3200);
+                return;
+            }
+
+            const arr = kind === 'malls' ? appState.malls : appState.restaurants;
+            const idx = arr.findIndex(function (x) { return x.id === id; });
+            if (idx === -1) return;
+            const removed = arr.splice(idx, 1)[0];
+            saveState();
+            renderDirectory();
+            showToast(`ลบ "${removed.name}" ออกจากรายการแล้ว`);
+        }
+
+        function quickAddDirectoryItem(kind, itemId, filteredIdx) {
             let daySelect = null;
             let item = null;
 
             if (kind === 'rest') {
-                const list = RESTAURANTS.filter(function (r) {
-                    if (catVal !== 'all' && r.type !== catVal) return false;
-                    if (areaVal !== 'all' && r.area !== areaVal) return false;
-                    if (searchVal && !`${r.name} ${r.type} ${r.area} ${r.dish} ${r.tip}`.toLowerCase().includes(searchVal)) return false;
-                    return true;
-                });
-                item = list[filteredIdx];
+                item = appState.restaurants.find(function (r) { return r.id === itemId; });
                 daySelect = document.getElementById(`quick-day-rest-${filteredIdx}`);
                 if (!item) return;
                 const targetDay = daySelect ? Number(daySelect.value) : 1;
+                const mapNote = getPlaceMapUrl(item, 'rest');
                 appState.itinerary.push({
                     id: `act-${Date.now()}`,
                     day: targetDay,
@@ -3015,22 +3656,17 @@
                     category: `ช้อปปิ้ง & อาหาร`,
                     status: `วางแผนแล้ว`,
                     budget: 1000,
-                    note: `เมนูแนะนำ: ${item.dish} · ${item.tip}`
+                    note: `เมนูแนะนำ: ${item.dish} · ${item.tip} · แผนที่: ${mapNote}`
                 });
                 saveState();
                 renderAll();
                 showToast(`เพิ่ม "${item.name}" ลงใน Day ${targetDay} แล้ว`);
             } else {
-                const list = MALLS.filter(function (m) {
-                    if (catVal !== 'all' && m.zone !== catVal) return false;
-                    if (areaVal !== 'all' && m.zone !== areaVal) return false;
-                    if (searchVal && !`${m.name} ${m.zone} ${m.highlight} ${m.tip}`.toLowerCase().includes(searchVal)) return false;
-                    return true;
-                });
-                item = list[filteredIdx];
+                item = appState.malls.find(function (m) { return m.id === itemId; });
                 daySelect = document.getElementById(`quick-day-mall-${filteredIdx}`);
                 if (!item) return;
                 const targetDay = daySelect ? Number(daySelect.value) : 1;
+                const mapNote = getPlaceMapUrl(item, 'mall');
                 appState.itinerary.push({
                     id: `act-${Date.now()}`,
                     day: targetDay,
@@ -3040,7 +3676,7 @@
                     category: `ช้อปปิ้ง & อาหาร`,
                     status: `วางแผนแล้ว`,
                     budget: 0,
-                    note: `${item.highlight} · ${item.tip}`
+                    note: `${item.highlight} · ${item.tip} · แผนที่: ${mapNote}`
                 });
                 saveState();
                 renderAll();
