@@ -1,4 +1,4 @@
-const CACHE_NAME = 'osaka-trip-2027-v2';
+const CACHE_NAME = 'osaka-trip-2027-v4';
 const APP_SHELL = ['./', './index.html', './manifest.webmanifest', './icon.svg'];
 const CDN_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com', 'unpkg.com', 'cdn.jsdelivr.net'];
 

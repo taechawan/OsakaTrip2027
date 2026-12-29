@@ -1525,6 +1525,18 @@
 
             .masthead {
                 gap: var(--space-md);
+                padding-bottom: var(--space-sm);
+                align-items: center;
+            }
+
+            .masthead .display {
+                font-size: 1.45rem;
+            }
+
+            .masthead .subhead-moss,
+            .masthead .seal-stamp,
+            .itin-filter-hint {
+                display: none;
             }
 
             .kpi-grid {
@@ -1600,6 +1612,229 @@
             }
         }
 
+        /* Done Check-off, Today Button, Favorites, In-Plan Badge & Currency Converter */
+        .activity-card.is-done {
+            opacity: 0.68;
+            background: var(--surface-container-low);
+        }
+
+        .activity-card.is-done::before {
+            background: var(--outline-variant);
+        }
+
+        .activity-card.is-done .activity-title {
+            text-decoration: line-through;
+            color: var(--on-surface-variant);
+        }
+
+        .activity-top-actions {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+        }
+
+        .done-toggle-btn {
+            min-height: 28px;
+            padding: 3px 10px;
+            border-radius: var(--rounded-full);
+            border: 1px solid var(--outline-variant);
+            background: var(--background);
+            color: var(--on-surface-variant);
+            font-size: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            touch-action: manipulation;
+            transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+        }
+
+        .done-toggle-btn:hover {
+            background: var(--surface-container);
+            color: var(--on-surface);
+        }
+
+        .done-toggle-btn.is-done {
+            background: var(--secondary);
+            color: var(--on-primary);
+            border-color: var(--secondary);
+        }
+
+        .day-pill-today {
+            border-color: var(--tertiary);
+            color: var(--tertiary);
+            font-weight: 600;
+        }
+
+        .day-pill-today:hover {
+            background: var(--tertiary-tint);
+        }
+
+        .fav-btn {
+            min-height: 30px;
+            padding: 2px 9px;
+            border-radius: var(--rounded-full);
+            border: 1px solid var(--outline-variant);
+            background: var(--background);
+            color: var(--on-surface-variant);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            touch-action: manipulation;
+            transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+        }
+
+        .fav-btn:hover {
+            background: var(--surface-container);
+            color: var(--on-surface);
+        }
+
+        .fav-btn.is-fav {
+            background: var(--warning-tint);
+            color: var(--warning);
+            border-color: var(--warning);
+        }
+
+        .fav-btn.is-fav svg {
+            fill: currentColor;
+        }
+
+        .fav-filter-btn.active {
+            background: var(--warning);
+            color: var(--on-primary);
+            border-color: var(--warning);
+        }
+
+        .tag-in-plan {
+            background: var(--secondary-tint);
+            color: var(--secondary);
+            border-color: var(--secondary);
+            font-weight: 600;
+        }
+
+        .conv-quick-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-xs);
+        }
+
+        .conv-taxfree {
+            padding: 0.85rem var(--space-md);
+            border-radius: var(--rounded);
+            border: 1px solid var(--outline-variant);
+            background: var(--surface-container-low);
+            font-size: 0.875rem;
+            line-height: 1.5;
+        }
+
+        .conv-taxfree.is-eligible {
+            background: var(--secondary-tint);
+            border-color: var(--secondary);
+            color: var(--secondary);
+            font-weight: 500;
+        }
+
+        .conv-taxfree.is-near {
+            background: var(--warning-tint);
+            border-color: var(--warning);
+            color: var(--on-surface);
+        }
+
+        /* Phase 2A: Collapsible KPI, Collapsible Itinerary Filters & Data Modal */
+        .kpi-wrap {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-sm);
+        }
+
+        .kpi-toggle-bar {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: var(--space-sm);
+            padding: 0.55rem var(--space-md);
+            background: var(--surface-container-low);
+            border: 1px solid var(--outline-variant);
+            border-radius: var(--rounded-full);
+            cursor: pointer;
+            text-align: left;
+            min-height: 40px;
+            font-size: 0.8125rem;
+            color: var(--on-surface);
+            touch-action: manipulation;
+            transition: background-color var(--dur-micro) var(--ease-out);
+        }
+
+        .kpi-toggle-bar:hover {
+            background: var(--surface-container);
+        }
+
+        .kpi-toggle-text {
+            display: flex;
+            align-items: baseline;
+            gap: 0.4rem;
+            min-width: 0;
+            overflow: hidden;
+        }
+
+        .kpi-toggle-summary {
+            color: var(--on-surface-variant);
+            font-weight: 500;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .kpi-grid[hidden],
+        .filter-row[hidden],
+        .field-group[hidden] {
+            display: none;
+        }
+
+        .itin-toolbar-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: var(--space-sm);
+            flex-wrap: wrap;
+        }
+
+        .itin-filter-actions {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-xs);
+            margin-left: auto;
+        }
+
+        .data-modal-list {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-sm);
+        }
+
+        .data-modal-btn {
+            width: 100%;
+            justify-content: flex-start;
+            padding: 0.75rem 1.1rem;
+            min-height: 48px;
+        }
+
+        .data-danger-zone {
+            margin-top: var(--space-sm);
+            padding-top: var(--space-md);
+            border-top: var(--rule-linen);
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-xs);
+        }
+
         @media (prefers-reduced-motion: reduce) {
 
             *,
@@ -1652,31 +1887,41 @@
                 </div>
             </div>
         </section>
-        <!-- Live KPI Summary Cards -->
-        <section class="kpi-grid" aria-label="สรุปภาพรวมทริป">
-            <article class="washi-card">
-                <span class="kicker">TOTAL ACTIVITIES</span>
-                <div class="value mono-num" id="kpi-total-count">19 รายการ</div>
-                <span class="note" id="kpi-days-breakdown">กระจายแผนครบ 5 วันเดินทาง</span>
-            </article>
-            <article class="washi-card">
-                <span class="kicker">CONFIRMED PROGRESS</span>
-                <div class="value mono-num" id="kpi-confirmed-pct">26%</div>
-                <span class="note" id="kpi-confirmed-detail">ยืนยันแล้ว 5 จาก 19 รายการ</span>
-                <div class="progress-track" aria-hidden="true">
-                    <div class="progress-fill" id="kpi-progress-bar" style="width: 26%;"></div>
-                </div>
-            </article>
-            <article class="washi-card">
-                <span class="kicker">ITINERARY BUDGET (JPY)</span>
-                <div class="value mono-num" id="kpi-itinerary-jpy">¥0</div>
-                <span class="note" id="kpi-itinerary-thb">≈ ฿0 (เรท 0.23 บาท/เยน)</span>
-            </article>
-            <article class="washi-card">
-                <span class="kicker">TOTAL TRIP ESTIMATE (THB)</span>
-                <div class="value mono-num" id="kpi-grand-thb">฿19,523</div>
-                <span class="note" id="kpi-grand-note">จ่ายแล้ว ฿13,523 · เตรียมเพิ่ม ฿6,000</span>
-            </article>
+        <!-- Collapsible Live KPI Summary Cards -->
+        <section class="kpi-wrap" aria-label="สรุปภาพรวมทริป">
+            <button type="button" class="kpi-toggle-bar" id="btn-kpi-toggle" aria-expanded="true"
+                aria-controls="kpi-grid-content" onclick="toggleCollapsible('kpiOpen')">
+                <span class="kpi-toggle-text">
+                    <strong>ภาพรวมทริป</strong>
+                    <span class="kpi-toggle-summary mono-num" id="kpi-collapsed-summary">· 19 รายการ · ยืนยัน 26% · รวม ฿19,523</span>
+                </span>
+                <i data-lucide="chevron-down" class="icon-sm chevron-icon" aria-hidden="true"></i>
+            </button>
+            <div class="kpi-grid" id="kpi-grid-content">
+                <article class="washi-card">
+                    <span class="kicker">TOTAL ACTIVITIES</span>
+                    <div class="value mono-num" id="kpi-total-count">19 รายการ</div>
+                    <span class="note" id="kpi-days-breakdown">กระจายแผนครบ 5 วันเดินทาง</span>
+                </article>
+                <article class="washi-card">
+                    <span class="kicker">CONFIRMED PROGRESS</span>
+                    <div class="value mono-num" id="kpi-confirmed-pct">26%</div>
+                    <span class="note" id="kpi-confirmed-detail">ยืนยันแล้ว 5 จาก 19 รายการ</span>
+                    <div class="progress-track" aria-hidden="true">
+                        <div class="progress-fill" id="kpi-progress-bar" style="width: 26%;"></div>
+                    </div>
+                </article>
+                <article class="washi-card">
+                    <span class="kicker">ITINERARY BUDGET (JPY)</span>
+                    <div class="value mono-num" id="kpi-itinerary-jpy">¥0</div>
+                    <span class="note" id="kpi-itinerary-thb">≈ ฿0 (เรท 0.23 บาท/เยน)</span>
+                </article>
+                <article class="washi-card">
+                    <span class="kicker">TOTAL TRIP ESTIMATE (THB)</span>
+                    <div class="value mono-num" id="kpi-grand-thb">฿19,523</div>
+                    <span class="note" id="kpi-grand-note">จ่ายแล้ว ฿13,523 · เตรียมเพิ่ม ฿6,000</span>
+                </article>
+            </div>
         </section>
         <!-- Workspace Navigation & Global Actions -->
         <nav class="workspace-bar" aria-label="เมนูหลัก">
@@ -1694,6 +1939,8 @@
             <div class="action-group">
                 <button type="button" class="btn btn-primary" onclick="openActivityModal(null, 1)"> <i
                         data-lucide="plus" class="icon-sm" aria-hidden="true"></i> เพิ่มกิจกรรม </button> <button
+                    type="button" class="btn" onclick="openConverterModal()"> <i data-lucide="calculator" class="icon-sm"
+                        aria-hidden="true"></i> แปลง ¥↔฿ </button> <button
                     type="button" class="btn" onclick="exportItineraryCSV()"> <i data-lucide="download" class="icon-sm"
                         aria-hidden="true"></i> ส่งออก CSV </button> <button type="button" class="btn"
                     onclick="exportBackupJSON()"> <i data-lucide="file-down" class="icon-sm"
@@ -1708,11 +1955,23 @@
         <!-- VIEW 1: ITINERARY PLANNER (DRAG & DROP) -->
         <main id="view-itinerary" class="view-panel">
             <section class="filter-toolbar" aria-label="ตัวกรองและแถบวางเพื่อย้ายวัน">
-                <div>
-                    <p class="field-label" style="margin: 0 0 var(--space-xs) 0;">เลือกดูรายวัน หรือ
-                        ลากการ์ดมาวางบนปุ่มวันเพื่อย้ายข้ามวันได้ทันที</p>
+                <div style="display: flex; flex-direction: column; gap: var(--space-xs);">
+                    <div class="itin-toolbar-top">
+                        <p class="field-label itin-filter-hint" style="margin: 0;">เลือกดูรายวัน หรือ
+                            ลากการ์ดมาวางบนปุ่มวันเพื่อย้ายข้ามวันได้ทันที</p>
+                        <div class="itin-filter-actions">
+                            <button type="button" class="btn btn-sm" id="btn-itin-clear-filters" hidden
+                                onclick="clearItineraryFilters()">ล้างตัวกรอง</button>
+                            <button type="button" class="btn btn-sm" id="btn-itin-filters-toggle" aria-expanded="false"
+                                aria-controls="itin-filter-row" onclick="toggleCollapsible('itinFiltersOpen')">
+                                <i data-lucide="sliders-horizontal" class="icon-sm" aria-hidden="true"></i>
+                                ตัวกรอง <span id="itin-filter-badge" hidden></span>
+                            </button>
+                        </div>
+                    </div>
                     <div class="day-pills" id="day-filter-bar">
-                        <button type="button" class="day-pill active" data-day="all"
+                        <button type="button" class="day-pill day-pill-today" id="btn-jump-today"
+                            onclick="jumpToToday()"> <i data-lucide="compass" class="icon-sm" aria-hidden="true"></i> วันนี้ </button> <button type="button" class="day-pill active" data-day="all"
                             onclick="setDayFilter(&#39;all&#39;)">ทั้งหมด (5 วัน)</button> <button type="button"
                             class="day-pill" data-day="1" onclick="setDayFilter(&#39;1&#39;)"
                             ondragover="handlePillDragOver(event)" ondragleave="handlePillDragLeave(event)"
@@ -1731,7 +1990,7 @@
                             ondrop="handlePillDrop(event, 5)">Day 5 (30 ม.ค.)</button>
                     </div>
                 </div>
-                <div class="filter-row">
+                <div class="filter-row" id="itin-filter-row" hidden>
                     <div class="field-group">
                         <label class="field-label" for="itin-search">ค้นหากิจกรรม / สถานที่ / ย่าน</label> <input
                             type="search" id="itin-search" class="input"
@@ -1754,6 +2013,8 @@
                             <option value="all">ทุกสถานะ</option>
                             <option value="ยืนยันแล้ว">ยืนยันแล้ว</option>
                             <option value="วางแผนแล้ว">วางแผนแล้ว</option>
+                            <option value="undone">ยังไม่ไป</option>
+                            <option value="done">เสร็จแล้ว</option>
                         </select>
                     </div>
                 </div>
@@ -1807,6 +2068,11 @@
                     </div>
                     <div class="dir-view-controls">
                         <span class="dir-count-badge" id="dir-result-count">27 รายการ</span>
+                        <button type="button" class="btn btn-sm fav-filter-btn" id="btn-dir-fav-only"
+                            aria-pressed="false" onclick="toggleDirectoryFavFilter()">
+                            <i data-lucide="star" class="icon-sm" aria-hidden="true"></i>
+                            ติดดาว (<span id="dir-fav-count">0</span>)
+                        </button>
                         <button type="button" class="btn btn-primary btn-sm" onclick="openDirectoryModal()">
                             <i data-lucide="plus" class="icon-sm" aria-hidden="true"></i>
                             เพิ่มร้าน/ห้าง
@@ -1832,10 +2098,10 @@
                             placeholder="เช่น มัทฉะ, อุด้ง, ทงคัตสึ, Montbell, Nintendo..." oninput="renderDirectory()">
                     </div>
                     <div class="field-group" id="dir-cat-wrap">
-                        <label class="field-label" for="dir-cat-filter">ประเภท</label> <select id="dir-cat-filter"
+                        <label class="field-label" id="dir-cat-label" for="dir-cat-filter">ประเภท</label> <select id="dir-cat-filter"
                             class="select" onchange="renderDirectory()"></select>
                     </div>
-                    <div class="field-group">
+                    <div class="field-group" id="dir-area-wrap">
                         <label class="field-label" for="dir-area-filter">เมือง / ย่าน</label> <select
                             id="dir-area-filter" class="select" onchange="renderDirectory()">
                             <option value="all">ทุกย่าน</option>
@@ -1892,7 +2158,9 @@
                                 ซิปไลน์)</button> <button type="button" class="btn btn-sm"
                                 onclick="applyBudgetPreset(&#39;frugal&#39;)">งบสายประหยัด</button> <button
                                 type="button" class="btn btn-sm" onclick="applyBudgetPreset(&#39;zero&#39;)">รีเซ็ตเป็น
-                                ¥0 ตามชีต</button>
+                                ¥0 ตามชีต</button> <button type="button" class="btn btn-sm"
+                                onclick="openConverterModal()"><i data-lucide="calculator" class="icon-sm"
+                                    aria-hidden="true"></i> เครื่องคิดเลข ¥↔฿</button>
                         </div>
                     </div>
                 </div>
@@ -1965,7 +2233,7 @@
     </div>
     <!-- Add / Edit Activity Modal -->
     <div class="modal-backdrop" id="activity-modal" hidden role="dialog" aria-modal="true"
-        aria-labelledby="modal-title">
+        aria-labelledby="modal-title" onclick="if (event.target === this) closeActivityModal()">
         <div class="modal-panel">
             <div class="modal-header">
                 <h2 class="section-title" id="modal-title">เพิ่มกิจกรรมใหม่</h2>
@@ -2028,6 +2296,11 @@
                         id="form-note" class="textarea"
                         placeholder="รายละเอียดสายรถไฟ เวลาเปิด-ปิด หรือสิ่งที่ต้องเตรียม..."></textarea>
                 </div>
+                <div class="field-group" style="margin-top: var(--space-md);">
+                    <label class="field-label" for="form-map">ลิงก์ Google Maps (ไม่บังคับ)</label> <input type="url"
+                        id="form-map" class="input"
+                        placeholder="https://maps.app.goo.gl/... (เว้นว่างได้ ระบบจะสร้างลิงก์ค้นหาให้อัตโนมัติ)">
+                </div>
                 <p class="form-error" id="form-error-msg" hidden></p>
                 <div class="action-group" style="margin-top: var(--space-lg); justify-content: flex-end;">
                     <button type="button" class="btn" onclick="closeActivityModal()">ยกเลิก</button> <button
@@ -2038,7 +2311,7 @@
     </div>
     <!-- Add / Edit Directory Item Modal (Restaurants & Malls) -->
     <div class="modal-backdrop" id="directory-modal" hidden role="dialog" aria-modal="true"
-        aria-labelledby="dir-modal-title">
+        aria-labelledby="dir-modal-title" onclick="if (event.target === this) closeDirectoryModal()">
         <div class="modal-panel">
             <div class="modal-header">
                 <h2 class="section-title" id="dir-modal-title">เพิ่มร้านอาหาร / ห้าง</h2>
@@ -2102,6 +2375,77 @@
             </form>
         </div>
     </div>
+    <!-- Quick Currency Converter Modal -->
+    <div class="modal-backdrop" id="converter-modal" hidden role="dialog" aria-modal="true"
+        aria-labelledby="conv-modal-title" onclick="if (event.target === this) closeConverterModal()">
+        <div class="modal-panel" style="max-width: 460px;">
+            <div class="modal-header">
+                <h2 class="section-title" id="conv-modal-title">แปลงค่าเงินด่วน (¥ ↔ ฿)</h2>
+                <button type="button" class="btn btn-sm" onclick="closeConverterModal()" aria-label="ปิดหน้าต่าง"> <i
+                        data-lucide="x" class="icon-sm" aria-hidden="true"></i> ปิด </button>
+            </div>
+            <p style="margin: 0; font-size: 0.875rem; color: var(--on-surface-variant);" id="conv-rate-label">
+                เรทปัจจุบัน: 1 JPY = 0.23 บาท (ปรับได้ในแท็บงบประมาณ)</p>
+            <div class="modal-form-grid">
+                <div class="field-group">
+                    <label class="field-label" for="conv-jpy">เงินเยน (JPY ¥)</label>
+                    <input type="number" id="conv-jpy" class="input mono-num" inputmode="decimal" min="0" step="1"
+                        placeholder="เช่น 5000" oninput="convertCurrency('jpy')">
+                </div>
+                <div class="field-group">
+                    <label class="field-label" for="conv-thb">เงินบาท (THB ฿)</label>
+                    <input type="number" id="conv-thb" class="input mono-num" inputmode="decimal" min="0" step="1"
+                        placeholder="เช่น 1150" oninput="convertCurrency('thb')">
+                </div>
+            </div>
+            <div class="conv-quick-row" aria-label="เพิ่มจำนวนเงินเยนด่วน">
+                <button type="button" class="btn btn-sm" onclick="adjustConverterJPY(100)">+¥100</button>
+                <button type="button" class="btn btn-sm" onclick="adjustConverterJPY(500)">+¥500</button>
+                <button type="button" class="btn btn-sm" onclick="adjustConverterJPY(1000)">+¥1,000</button>
+                <button type="button" class="btn btn-sm" onclick="adjustConverterJPY(5000)">+¥5,000</button>
+                <button type="button" class="btn btn-sm" onclick="clearConverter()">ล้างค่า</button>
+            </div>
+            <div class="conv-taxfree" id="conv-taxfree-status">
+                กรอกราคาเป็นเยนหรือบาท เพื่อเช็กเกณฑ์ Tax-Free (ขั้นต่ำ ¥5,000 ก่อนภาษี)
+            </div>
+        </div>
+    </div>
+    <!-- Data Management Modal (CSV / JSON / Share / Reset) -->
+    <div class="modal-backdrop" id="data-modal" hidden role="dialog" aria-modal="true"
+        aria-labelledby="data-modal-title" onclick="if (event.target === this) closeDataModal()">
+        <div class="modal-panel" style="max-width: 440px;">
+            <div class="modal-header">
+                <h2 class="section-title" id="data-modal-title">จัดการข้อมูล &amp; สำรองข้อมูล</h2>
+                <button type="button" class="btn btn-sm" onclick="closeDataModal()" aria-label="ปิดหน้าต่าง"> <i
+                        data-lucide="x" class="icon-sm" aria-hidden="true"></i> ปิด </button>
+            </div>
+            <div class="data-modal-list">
+                <button type="button" class="btn btn-primary data-modal-btn" onclick="shareBackupJSON()">
+                    <i data-lucide="share-2" class="icon-sm" aria-hidden="true"></i>
+                    แชร์ไฟล์สำรอง JSON (LINE / AirDrop)
+                </button>
+                <button type="button" class="btn data-modal-btn" onclick="exportBackupJSON()">
+                    <i data-lucide="file-down" class="icon-sm" aria-hidden="true"></i>
+                    ดาวน์โหลดสำรอง JSON
+                </button>
+                <button type="button" class="btn data-modal-btn" onclick="closeDataModal(); triggerImportJSON();">
+                    <i data-lucide="file-up" class="icon-sm" aria-hidden="true"></i>
+                    นำเข้าไฟล์สำรอง JSON
+                </button>
+                <button type="button" class="btn data-modal-btn" onclick="exportItineraryCSV()">
+                    <i data-lucide="download" class="icon-sm" aria-hidden="true"></i>
+                    ส่งออกแผนเที่ยว CSV
+                </button>
+            </div>
+            <div class="data-danger-zone">
+                <span class="field-label" style="color: var(--on-surface-variant);">พื้นที่ระมัดระวัง</span>
+                <button type="button" class="btn data-modal-btn" id="btn-data-reset" onclick="handleResetSheet(this)">
+                    <i data-lucide="rotate-ccw" class="icon-sm" aria-hidden="true"></i>
+                    รีเซ็ตแผนเที่ยวตามชีต
+                </button>
+            </div>
+        </div>
+    </div>
     <!-- Mobile Floating Action Button (FAB) -->
     <div class="fab-backdrop" id="fab-backdrop" hidden onclick="closeFabMenu()"></div>
     <div class="fab-container" id="fab-container" aria-label="เมนูคำสั่งด่วน">
@@ -2112,17 +2456,11 @@
             <button type="button" class="fab-item fab-item-primary" onclick="runFabAction(function () { openDirectoryModal(); })">
                 <i data-lucide="map-pin-plus" class="icon-sm" aria-hidden="true"></i> เพิ่มร้านอาหาร / ห้าง
             </button>
-            <button type="button" class="fab-item" onclick="runFabAction(function () { exportItineraryCSV(); })">
-                <i data-lucide="download" class="icon-sm" aria-hidden="true"></i> ส่งออก CSV
+            <button type="button" class="fab-item fab-item-primary" onclick="runFabAction(function () { openConverterModal(); })">
+                <i data-lucide="calculator" class="icon-sm" aria-hidden="true"></i> แปลงค่าเงิน ¥↔฿
             </button>
-            <button type="button" class="fab-item" onclick="runFabAction(function () { exportBackupJSON(); })">
-                <i data-lucide="file-down" class="icon-sm" aria-hidden="true"></i> สำรอง JSON
-            </button>
-            <button type="button" class="fab-item" onclick="runFabAction(function () { triggerImportJSON(); })">
-                <i data-lucide="file-up" class="icon-sm" aria-hidden="true"></i> นำเข้า JSON
-            </button>
-            <button type="button" class="fab-item" id="btn-fab-reset" onclick="handleResetSheet(this)">
-                <i data-lucide="rotate-ccw" class="icon-sm" aria-hidden="true"></i> รีเซ็ตตามชีต
+            <button type="button" class="fab-item" onclick="runFabAction(function () { openDataModal(); })">
+                <i data-lucide="database" class="icon-sm" aria-hidden="true"></i> จัดการข้อมูล (CSV / JSON)
             </button>
         </div>
         <button type="button" class="fab-main" id="btn-fab-main" aria-expanded="false" aria-controls="fab-menu"
@@ -2152,30 +2490,61 @@
             'กิจกรรม': { note: `กิจกรรมเสริม เช่น City Run รอบปราสาทโอซาก้า, Snow Zipline` }
         };
 
+        function buildDefaultMapUrl(query) {
+            return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(String(query || '').trim())}`;
+        }
+
+        function sanitizeMapUrl(rawUrl) {
+            const trimmed = String(rawUrl || '').trim();
+            if (!trimmed) return '';
+            if (!/^https?:\/\//i.test(trimmed)) return '';
+            try {
+                const parsed = new URL(trimmed);
+                return (parsed.protocol === 'https:' || parsed.protocol === 'http:') ? trimmed : '';
+            } catch (err) {
+                return '';
+            }
+        }
+
+        function getPlaceMapUrl(item, kind) {
+            if (!item) return buildDefaultMapUrl('Osaka Japan');
+            const clean = sanitizeMapUrl(item.mapUrl);
+            if (clean) return clean;
+            const loc = kind === 'rest' ? (item.area || '') : (item.zone || '');
+            return buildDefaultMapUrl(`${item.name} ${loc} Japan`.trim());
+        }
+
+        function getActivityMapUrl(item) {
+            if (!item) return buildDefaultMapUrl('Osaka Japan');
+            const clean = sanitizeMapUrl(item.mapUrl);
+            if (clean) return clean;
+            return buildDefaultMapUrl(`${item.title} ${item.area || ''} Japan`.trim());
+        }
+
         const DEFAULT_ITINERARY = [
-            { id: `act-1`, day: 1, time: `เช้า (08:45)`, title: `เดินทางถึงสนามบินคันไซ (Land at KIX)`, area: `Kansai Airport`, category: `การเดินทาง`, status: `ยืนยันแล้ว`, budget: 0, note: `Peach Air เที่ยวบิน MM092 BKK-KIX (01:10-08:45) ลง Terminal 2 · ขึ้น Shuttle Bus ฟรีไป Aeroplaza` },
-            { id: `act-2`, day: 1, time: `บ่าย`, title: `ฝากกระเป๋าที่โรงแรม (Leave luggage at hotel)`, area: `Honmachi, Osaka`, category: `ที่พัก`, status: `ยืนยันแล้ว`, budget: 0, note: `Travelodge Honmachi Osaka · Nankai Airport Express → Namba → Midosuji Line → Honmachi Exit 3` },
-            { id: `act-3`, day: 1, time: `บ่าย`, title: `เดินเล่นย่าน Nakazakicho / Umeda`, area: `Nakazakicho / Umeda`, category: `เที่ยวชม`, status: `วางแผนแล้ว`, budget: 0, note: `เดินเล่นย่านคาเฟ่และช้อปปิ้งโซน Umeda (Grand Front, LUCUA, Hankyu)` },
-            { id: `act-4`, day: 1, time: `บ่าย`, title: `เช็กอินโรงแรม (Check in)`, area: `Honmachi, Osaka`, category: `ที่พัก`, status: `ยืนยันแล้ว`, budget: 0, note: `Travelodge Honmachi Osaka · เตรียมบัตรเครดิต/พาสปอร์ต (โรงแรมเป็นระบบ Cashless)` },
-            { id: `act-5`, day: 1, time: `เย็น`, title: `เดินเล่นย่าน Shinsaibashi / Dotonbori & กลับโรงแรม`, area: `Shinsaibashi / Dotonbori`, category: `ช้อปปิ้ง & อาหาร`, status: `วางแผนแล้ว`, budget: 0, note: `เดินถ่ายรูปป้ายกูลิโกะ แนะนำเลี่ยงคิวร้านริมคลองไปกินในซอย Hozenji Yokocho หรือ Ura-Namba` },
+            { id: `act-1`, day: 1, time: `เช้า (08:45)`, title: `เดินทางถึงสนามบินคันไซ (Land at KIX)`, area: `Kansai Airport`, category: `การเดินทาง`, status: `ยืนยันแล้ว`, done: false, budget: 0, note: `Peach Air เที่ยวบิน MM092 BKK-KIX (01:10-08:45) ลง Terminal 2 · ขึ้น Shuttle Bus ฟรีไป Aeroplaza`, mapUrl: buildDefaultMapUrl(`Kansai International Airport Terminal 2 Osaka Japan`) },
+            { id: `act-2`, day: 1, time: `บ่าย`, title: `ฝากกระเป๋าที่โรงแรม (Leave luggage at hotel)`, area: `Honmachi, Osaka`, category: `ที่พัก`, status: `ยืนยันแล้ว`, done: false, budget: 0, note: `Travelodge Honmachi Osaka · Nankai Airport Express → Namba → Midosuji Line → Honmachi Exit 3`, mapUrl: buildDefaultMapUrl(`Travelodge Honmachi Osaka`) },
+            { id: `act-3`, day: 1, time: `บ่าย`, title: `เดินเล่นย่าน Nakazakicho / Umeda`, area: `Nakazakicho / Umeda`, category: `เที่ยวชม`, status: `วางแผนแล้ว`, done: false, budget: 0, note: `เดินเล่นย่านคาเฟ่และช้อปปิ้งโซน Umeda (Grand Front, LUCUA, Hankyu)`, mapUrl: buildDefaultMapUrl(`Nakazakicho Umeda Osaka Japan`) },
+            { id: `act-4`, day: 1, time: `บ่าย`, title: `เช็กอินโรงแรม (Check in)`, area: `Honmachi, Osaka`, category: `ที่พัก`, status: `ยืนยันแล้ว`, done: false, budget: 0, note: `Travelodge Honmachi Osaka · เตรียมบัตรเครดิต/พาสปอร์ต (โรงแรมเป็นระบบ Cashless)`, mapUrl: buildDefaultMapUrl(`Travelodge Honmachi Osaka`) },
+            { id: `act-5`, day: 1, time: `เย็น`, title: `เดินเล่นย่าน Shinsaibashi / Dotonbori & กลับโรงแรม`, area: `Shinsaibashi / Dotonbori`, category: `ช้อปปิ้ง & อาหาร`, status: `วางแผนแล้ว`, done: false, budget: 0, note: `เดินถ่ายรูปป้ายกูลิโกะ แนะนำเลี่ยงคิวร้านริมคลองไปกินในซอย Hozenji Yokocho หรือ Ura-Namba`, mapUrl: buildDefaultMapUrl(`Dotonbori Glico Sign Osaka Japan`) },
 
-            { id: `act-6`, day: 2, time: `เช้ามืด`, title: `เดินทางไป Biwako Valley`, area: `Shiga (Biwako Valley)`, category: `เที่ยวชม`, status: `วางแผนแล้ว`, budget: 0, note: `JR Kosei Line จาก Osaka → Shiga → Kojaku Bus · เช็กสถานะกระเช้าและ Snow Zipline ตอนเช้า (สำรอง: Omihachiman)` },
-            { id: `act-7`, day: 2, time: `บ่าย / เย็น`, title: `เดินทางต่อไปเกียวโต (Go to Kyoto)`, area: `Kyoto`, category: `การเดินทาง`, status: `วางแผนแล้ว`, budget: 0, note: `นั่งรถไฟจาก Shiga เข้าเมืองเกียวโต (หากเหนื่อยสามารถแวะ Ogoto Onsen หรือกลับโอซาก้าเลย)` },
-            { id: `act-8`, day: 2, time: `บ่าย / เย็น`, title: `เดินเล่นย่าน Gion / ริมแม่น้ำ Kamo`, area: `Gion / Kamo River`, category: `เที่ยวชม`, status: `วางแผนแล้ว`, budget: 0, note: `เดินชมบรรยากาศเมืองเก่าและริมน้ำ` },
-            { id: `act-9`, day: 2, time: `เย็น`, title: `เดินทางกลับโอซาก้า (Return to Osaka)`, area: `Osaka`, category: `การเดินทาง`, status: `วางแผนแล้ว`, budget: 0, note: `กลับเข้าที่พักย่าน Honmachi` },
+            { id: `act-6`, day: 2, time: `เช้ามืด`, title: `เดินทางไป Biwako Valley`, area: `Shiga (Biwako Valley)`, category: `เที่ยวชม`, status: `วางแผนแล้ว`, done: false, budget: 0, note: `JR Kosei Line จาก Osaka → Shiga → Kojaku Bus · เช็กสถานะกระเช้าและ Snow Zipline ตอนเช้า (สำรอง: Omihachiman)`, mapUrl: buildDefaultMapUrl(`びわ湖バレイ Biwako Valley Shiga Japan`) },
+            { id: `act-7`, day: 2, time: `บ่าย / เย็น`, title: `เดินทางต่อไปเกียวโต (Go to Kyoto)`, area: `Kyoto`, category: `การเดินทาง`, status: `วางแผนแล้ว`, done: false, budget: 0, note: `นั่งรถไฟจาก Shiga เข้าเมืองเกียวโต (หากเหนื่อยสามารถแวะ Ogoto Onsen หรือกลับโอซาก้าเลย)`, mapUrl: buildDefaultMapUrl(`Kyoto Station Japan`) },
+            { id: `act-8`, day: 2, time: `บ่าย / เย็น`, title: `เดินเล่นย่าน Gion / ริมแม่น้ำ Kamo`, area: `Gion / Kamo River`, category: `เที่ยวชม`, status: `วางแผนแล้ว`, done: false, budget: 0, note: `เดินชมบรรยากาศเมืองเก่าและริมน้ำ`, mapUrl: buildDefaultMapUrl(`Gion Kamo River Kyoto Japan`) },
+            { id: `act-9`, day: 2, time: `เย็น`, title: `เดินทางกลับโอซาก้า (Return to Osaka)`, area: `Osaka`, category: `การเดินทาง`, status: `วางแผนแล้ว`, done: false, budget: 0, note: `กลับเข้าที่พักย่าน Honmachi`, mapUrl: buildDefaultMapUrl(`Travelodge Honmachi Osaka`) },
 
-            { id: `act-10`, day: 3, time: `เช้า`, title: `เดินทางไปเกียวโต / เมืองอุจิ (Go to Kyoto / Uji)`, area: `Kyoto / Uji`, category: `เที่ยวชม`, status: `วางแผนแล้ว`, budget: 0, note: `Midosuji → Yodoyabashi ต่อ Keihan Line → Uji · รีบไปกดคิว Nakamura Tokichi แล้วเดินวัดเบียวโดอิน` },
-            { id: `act-11`, day: 3, time: `บ่าย`, title: `เที่ยววัดคิโยมิซึเดระ (Go to Kiyomizu-dera)`, area: `Kyoto (Higashiyama)`, category: `เที่ยวชม`, status: `วางแผนแล้ว`, budget: 0, note: `นั่ง Keihan จาก Uji ตรงไป Kiyomizu-Gojo · เดินเนิน Ninenzaka/Sannenzaka (หน้าหนาวมืดเร็ว 17:00 น.)` },
-            { id: `act-12`, day: 3, time: `เย็น`, title: `เดินทางกลับโอซาก้า (Return to Osaka)`, area: `Osaka`, category: `การเดินทาง`, status: `วางแผนแล้ว`, budget: 0, note: `เดินผ่านย่าน Kawaramachi / Pontocho ขึ้น Keihan จาก Gion-Shijo → Yodoyabashi → Honmachi` },
+            { id: `act-10`, day: 3, time: `เช้า`, title: `เดินทางไปเกียวโต / เมืองอุจิ (Go to Kyoto / Uji)`, area: `Kyoto / Uji`, category: `เที่ยวชม`, status: `วางแผนแล้ว`, done: false, budget: 0, note: `Midosuji → Yodoyabashi ต่อ Keihan Line → Uji · รีบไปกดคิว Nakamura Tokichi แล้วเดินวัดเบียวโดอิน`, mapUrl: buildDefaultMapUrl(`平等院 Byodoin Uji Kyoto Japan`) },
+            { id: `act-11`, day: 3, time: `บ่าย`, title: `เที่ยววัดคิโยมิซึเดระ (Go to Kiyomizu-dera)`, area: `Kyoto (Higashiyama)`, category: `เที่ยวชม`, status: `วางแผนแล้ว`, done: false, budget: 0, note: `นั่ง Keihan จาก Uji ตรงไป Kiyomizu-Gojo · เดินเนิน Ninenzaka/Sannenzaka (หน้าหนาวมืดเร็ว 17:00 น.)`, mapUrl: buildDefaultMapUrl(`清水寺 Kiyomizu-dera Kyoto Japan`) },
+            { id: `act-12`, day: 3, time: `เย็น`, title: `เดินทางกลับโอซาก้า (Return to Osaka)`, area: `Osaka`, category: `การเดินทาง`, status: `วางแผนแล้ว`, done: false, budget: 0, note: `เดินผ่านย่าน Kawaramachi / Pontocho ขึ้น Keihan จาก Gion-Shijo → Yodoyabashi → Honmachi`, mapUrl: buildDefaultMapUrl(`Travelodge Honmachi Osaka`) },
 
-            { id: `act-13`, day: 4, time: `เช้ามืด`, title: `วิ่ง City Run รอบปราสาทโอซาก้า`, area: `Osaka Castle`, category: `กิจกรรม`, status: `วางแผนแล้ว`, budget: 0, note: `วิ่งออกกำลังกายยามเช้าชมวิวคูเมืองและปราสาทด้านนอก (ไม่ต้องเสียเวลาเข้าข้างในตัวปราสาท)` },
-            { id: `act-14`, day: 4, time: `เช้า`, title: `เดินทางไปวัดคัตสึโอจิ (Go to Katsuoji Temple)`, area: `Minoh, Osaka`, category: `เที่ยวชม`, status: `วางแผนแล้ว`, budget: 0, note: `วัดดารุมะ · Midosuji สุดสาย Minoh-Kayano + Hankyu Bus #30 (ออก ชม.ละ 1–2 คัน · เผื่อเวลา 4–4.5 ชม.)` },
-            { id: `act-15`, day: 4, time: `บ่าย / เย็น`, title: `ช้อปปิ้งและตะลุยกินรอบเมืองโอซาก้า`, area: `Osaka`, category: `ช้อปปิ้ง & อาหาร`, status: `วางแผนแล้ว`, budget: 0, note: `เก็บตกโซน Amerikamura / Orange Street, ร้านขายยา Sun Drug และ Donki สาขา Midosuji Mitsudera` },
+            { id: `act-13`, day: 4, time: `เช้ามืด`, title: `วิ่ง City Run รอบปราสาทโอซาก้า`, area: `Osaka Castle`, category: `กิจกรรม`, status: `วางแผนแล้ว`, done: false, budget: 0, note: `วิ่งออกกำลังกายยามเช้าชมวิวคูเมืองและปราสาทด้านนอก (ไม่ต้องเสียเวลาเข้าข้างในตัวปราสาท)`, mapUrl: buildDefaultMapUrl(`Osaka Castle Park Japan`) },
+            { id: `act-14`, day: 4, time: `เช้า`, title: `เดินทางไปวัดคัตสึโอจิ (Go to Katsuoji Temple)`, area: `Minoh, Osaka`, category: `เที่ยวชม`, status: `วางแผนแล้ว`, done: false, budget: 0, note: `วัดดารุมะ · Midosuji สุดสาย Minoh-Kayano + Hankyu Bus #30 (ออก ชม.ละ 1–2 คัน · เผื่อเวลา 4–4.5 ชม.)`, mapUrl: buildDefaultMapUrl(`勝尾寺 Katsuoji Temple Minoh Osaka Japan`) },
+            { id: `act-15`, day: 4, time: `บ่าย / เย็น`, title: `ช้อปปิ้งและตะลุยกินรอบเมืองโอซาก้า`, area: `Osaka`, category: `ช้อปปิ้ง & อาหาร`, status: `วางแผนแล้ว`, done: false, budget: 0, note: `เก็บตกโซน Amerikamura / Orange Street, ร้านขายยา Sun Drug และ Donki สาขา Midosuji Mitsudera`, mapUrl: buildDefaultMapUrl(`Amerikamura Orange Street Osaka Japan`) },
 
-            { id: `act-16`, day: 5, time: `เช้า`, title: `เช็กเอาท์จากโรงแรม (Check out)`, area: `Honmachi, Osaka`, category: `ที่พัก`, status: `ยืนยันแล้ว`, budget: 0, note: `Travelodge Honmachi Osaka (ฝากกระเป๋าก่อนเที่ยว · เผื่อเวลารอลิฟต์ช่วง 10:00 น.)` },
-            { id: `act-17`, day: 5, time: `เช้า`, title: `เดินเล่นย่าน Namba / Denden Town`, area: `Namba / Denden Town`, category: `ช้อปปิ้ง & อาหาร`, status: `วางแผนแล้ว`, budget: 0, note: `ย่านสินค้าอนิเมะ เกม Takashimaya / Namba Parks · ช้อปของฝากให้ครบจากในเมืองก่อนไป T2` },
-            { id: `act-18`, day: 5, time: `บ่าย`, title: `เดินทางไปสนามบินคันไซ (Go to airport)`, area: `Kansai Airport`, category: `การเดินทาง`, status: `วางแผนแล้ว`, budget: 0, note: `ถึง KIX ก่อนบิน 3–3.5 ชม. เพื่อสแกนตู้ Tax Refund ก่อนโหลดกระเป๋า + นั่ง Shuttle Bus ไป T2` },
-            { id: `act-19`, day: 5, time: `เย็น (19:15)`, title: `เดินทางกลับกรุงเทพฯ (Return to BKK)`, area: `KIX → BKK`, category: `การเดินทาง`, status: `ยืนยันแล้ว`, budget: 0, note: `Peach Air KIX-BKK (19:15-23:55) · เช็กอินและเคาน์เตอร์ปิดก่อนบิน 50 นาทีตรง · ใส่โค้ตขึ้นเครื่อง` }
+            { id: `act-16`, day: 5, time: `เช้า`, title: `เช็กเอาท์จากโรงแรม (Check out)`, area: `Honmachi, Osaka`, category: `ที่พัก`, status: `ยืนยันแล้ว`, done: false, budget: 0, note: `Travelodge Honmachi Osaka (ฝากกระเป๋าก่อนเที่ยว · เผื่อเวลารอลิฟต์ช่วง 10:00 น.)`, mapUrl: buildDefaultMapUrl(`Travelodge Honmachi Osaka`) },
+            { id: `act-17`, day: 5, time: `เช้า`, title: `เดินเล่นย่าน Namba / Denden Town`, area: `Namba / Denden Town`, category: `ช้อปปิ้ง & อาหาร`, status: `วางแผนแล้ว`, done: false, budget: 0, note: `ย่านสินค้าอนิเมะ เกม Takashimaya / Namba Parks · ช้อปของฝากให้ครบจากในเมืองก่อนไป T2`, mapUrl: buildDefaultMapUrl(`Den Den Town Nipponbashi Namba Osaka Japan`) },
+            { id: `act-18`, day: 5, time: `บ่าย`, title: `เดินทางไปสนามบินคันไซ (Go to airport)`, area: `Kansai Airport`, category: `การเดินทาง`, status: `วางแผนแล้ว`, done: false, budget: 0, note: `ถึง KIX ก่อนบิน 3–3.5 ชม. เพื่อสแกนตู้ Tax Refund ก่อนโหลดกระเป๋า + นั่ง Shuttle Bus ไป T2`, mapUrl: buildDefaultMapUrl(`Kansai International Airport Terminal 2 Osaka Japan`) },
+            { id: `act-19`, day: 5, time: `เย็น (19:15)`, title: `เดินทางกลับกรุงเทพฯ (Return to BKK)`, area: `KIX → BKK`, category: `การเดินทาง`, status: `ยืนยันแล้ว`, done: false, budget: 0, note: `Peach Air KIX-BKK (19:15-23:55) · เช็กอินและเคาน์เตอร์ปิดก่อนบิน 50 นาทีตรง · ใส่โค้ตขึ้นเครื่อง`, mapUrl: buildDefaultMapUrl(`Kansai International Airport Terminal 2 Osaka Japan`) }
         ];
 
         const PRESET_STANDARD = {
@@ -2202,30 +2571,6 @@
             { id: `pt-winter`, title: `เสื้อกันหนาว & อุปกรณ์กันหนาว`, amountTHB: 5500, paid: false, note: `เสื้อโค้ตกันลม, Heattech Extra Warm, ถุงมือกันน้ำเล่นซิปไลน์` },
             { id: `pt-luggage`, title: `กระเป๋าเสริมพับได้ / กระเป๋าเดินทาง`, amountTHB: 500, paid: false, note: `กระเป๋าผ้าร่มพับได้ใส่ของฝากโหลดขากลับ 20 กก.` }
         ];
-
-        function buildDefaultMapUrl(query) {
-            return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(String(query || '').trim())}`;
-        }
-
-        function sanitizeMapUrl(rawUrl) {
-            const trimmed = String(rawUrl || '').trim();
-            if (!trimmed) return '';
-            if (!/^https?:\/\//i.test(trimmed)) return '';
-            try {
-                const parsed = new URL(trimmed);
-                return (parsed.protocol === 'https:' || parsed.protocol === 'http:') ? trimmed : '';
-            } catch (err) {
-                return '';
-            }
-        }
-
-        function getPlaceMapUrl(item, kind) {
-            if (!item) return buildDefaultMapUrl('Osaka Japan');
-            const clean = sanitizeMapUrl(item.mapUrl);
-            if (clean) return clean;
-            const loc = kind === 'rest' ? (item.area || '') : (item.zone || '');
-            return buildDefaultMapUrl(`${item.name} ${loc} Japan`.trim());
-        }
 
         const DEFAULT_RESTAURANTS = [
             { id: `rest-1`, name: `Udon Kyutaro (ウドン キュータロー)`, type: `Local ลับ`, area: `Honmachi`, price: `¥500–850`, dish: `Kake Udon ซุปดาชิ + เทมปุระไก่ (Toriten) / อุด้งหมูชาชูย่างไฟ`, tip: `เดินจาก Travelodge Honmachi 3 นาที! ร้านยืนกิน เปิด 07:00 น. คะแนน Tabelog 3.8+`, mapUrl: buildDefaultMapUrl(`ウドン キュータロー 本町 大阪`) },
@@ -2300,7 +2645,10 @@
                 headerDetailsOpen: false,
                 restNoticeOpen: false,
                 mallNoticeOpen: false,
-                directoryView: 'grid'
+                directoryView: 'grid',
+                dirFavOnly: false,
+                kpiOpen: true,
+                itinFiltersOpen: false
             }
         };
 
@@ -2349,8 +2697,11 @@
                             area: String(entry.area || ''),
                             category: String(entry.category || 'เที่ยวชม'),
                             status: status,
+                            done: Boolean(entry.done),
                             budget: Number.isFinite(budgetNum) ? Math.max(0, budgetNum) : 0,
-                            note: String(entry.note || '')
+                            note: String(entry.note || ''),
+                            mapUrl: sanitizeMapUrl(entry.mapUrl),
+                            sourceDirId: entry.sourceDirId ? String(entry.sourceDirId) : ''
                         };
                     });
             }
@@ -2381,7 +2732,10 @@
                     headerDetailsOpen: Boolean(raw.uiPrefs.headerDetailsOpen),
                     restNoticeOpen: Boolean(raw.uiPrefs.restNoticeOpen),
                     mallNoticeOpen: Boolean(raw.uiPrefs.mallNoticeOpen),
-                    directoryView: raw.uiPrefs.directoryView === 'list' ? 'list' : 'grid'
+                    directoryView: raw.uiPrefs.directoryView === 'list' ? 'list' : 'grid',
+                    dirFavOnly: Boolean(raw.uiPrefs.dirFavOnly),
+                    kpiOpen: raw.uiPrefs.kpiOpen === undefined ? true : Boolean(raw.uiPrefs.kpiOpen),
+                    itinFiltersOpen: Boolean(raw.uiPrefs.itinFiltersOpen)
                 };
             }
 
@@ -2399,7 +2753,8 @@
                             price: String(entry.price || ''),
                             dish: String(entry.dish || ''),
                             tip: String(entry.tip || ''),
-                            mapUrl: sanitizeMapUrl(entry.mapUrl)
+                            mapUrl: sanitizeMapUrl(entry.mapUrl),
+                            favorite: Boolean(entry.favorite)
                         };
                     });
             }
@@ -2416,7 +2771,8 @@
                             zone: String(entry.zone || 'Umeda'),
                             highlight: String(entry.highlight || ''),
                             tip: String(entry.tip || ''),
-                            mapUrl: sanitizeMapUrl(entry.mapUrl)
+                            mapUrl: sanitizeMapUrl(entry.mapUrl),
+                            favorite: Boolean(entry.favorite)
                         };
                     });
             }
@@ -2550,6 +2906,9 @@
             } else {
                 renderItinerary();
             }
+            if (typeof window !== 'undefined' && typeof window.scrollTo === 'function') {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
             refreshIcons();
         }
 
@@ -2587,10 +2946,32 @@
                 btnList.classList.toggle('active', isList);
                 btnList.setAttribute('aria-pressed', isList ? 'true' : 'false');
             }
+
+            const favOnly = Boolean(p.dirFavOnly);
+            const btnFavOnly = document.getElementById('btn-dir-fav-only');
+            if (btnFavOnly) {
+                btnFavOnly.classList.toggle('active', favOnly);
+                btnFavOnly.setAttribute('aria-pressed', favOnly ? 'true' : 'false');
+            }
+
+            const kpiOpen = p.kpiOpen === undefined ? true : Boolean(p.kpiOpen);
+            const btnKpi = document.getElementById('btn-kpi-toggle');
+            const kpiContent = document.getElementById('kpi-grid-content');
+            if (btnKpi) btnKpi.setAttribute('aria-expanded', kpiOpen ? 'true' : 'false');
+            if (kpiContent) kpiContent.hidden = !kpiOpen;
+
+            const itinFiltersOpen = Boolean(p.itinFiltersOpen);
+            const btnItinFilters = document.getElementById('btn-itin-filters-toggle');
+            const itinFilterRow = document.getElementById('itin-filter-row');
+            if (btnItinFilters) {
+                btnItinFilters.setAttribute('aria-expanded', itinFiltersOpen ? 'true' : 'false');
+                btnItinFilters.classList.toggle('active', itinFiltersOpen);
+            }
+            if (itinFilterRow) itinFilterRow.hidden = !itinFiltersOpen;
         }
 
         function toggleCollapsible(prefKey) {
-            const allowed = ['headerDetailsOpen', 'restNoticeOpen', 'mallNoticeOpen'];
+            const allowed = ['headerDetailsOpen', 'restNoticeOpen', 'mallNoticeOpen', 'kpiOpen', 'itinFiltersOpen'];
             if (!allowed.includes(prefKey)) return;
             appState.uiPrefs[prefKey] = !appState.uiPrefs[prefKey];
             applyUIPrefs();
@@ -2623,6 +3004,7 @@
             const items = appState.itinerary;
             const total = items.length;
             const confirmed = items.filter(function (i) { return i.status === 'ยืนยันแล้ว'; }).length;
+            const doneCount = items.filter(function (i) { return Boolean(i.done); }).length;
             const pct = total > 0 ? Math.round((confirmed / total) * 100) : 0;
             const totalJPY = items.reduce(function (sum, i) { return sum + (Number(i.budget) || 0); }, 0);
             const itineraryTHB = totalJPY * appState.exchangeRate;
@@ -2656,12 +3038,20 @@
                 elDays.textContent = counts;
             }
             if (elPct) elPct.textContent = `${pct}%`;
-            if (elDet) elDet.textContent = `ยืนยันแล้ว ${confirmed} จาก ${total} รายการ`;
+            if (elDet) {
+                elDet.textContent = doneCount > 0
+                    ? `ยืนยันแล้ว ${confirmed}/${total} · ไปแล้ว ${doneCount}`
+                    : `ยืนยันแล้ว ${confirmed} จาก ${total} รายการ`;
+            }
             if (elBar) elBar.style.width = `${pct}%`;
             if (elJPY) elJPY.textContent = formatJPY(totalJPY);
             if (elTHB) elTHB.textContent = `≈ ${formatTHB(itineraryTHB)} (เรท ${appState.exchangeRate} บาท/เยน)`;
             if (elGrand) elGrand.textContent = formatTHB(grandTHB);
             if (elGrandNote) elGrandNote.textContent = `จ่ายแล้ว ${formatTHB(paidTHB)} · เตรียมเพิ่ม ${formatTHB(remainingTHB)}`;
+            const elSummary = document.getElementById('kpi-collapsed-summary');
+            if (elSummary) {
+                elSummary.textContent = `· ${total} รายการ · ยืนยัน ${pct}% · รวม ${formatTHB(grandTHB)}`;
+            }
         }
 
         function renderAll() {
@@ -2675,6 +3065,16 @@
         // =========================================================================
         // 7. ITINERARY RENDER & DRAG-AND-DROP
         // =========================================================================
+        function clearItineraryFilters() {
+            const searchEl = document.getElementById('itin-search');
+            const catEl = document.getElementById('itin-cat-filter');
+            const statusEl = document.getElementById('itin-status-filter');
+            if (searchEl) searchEl.value = '';
+            if (catEl) catEl.value = 'all';
+            if (statusEl) statusEl.value = 'all';
+            renderItinerary();
+        }
+
         function setDayFilter(dayVal) {
             appState.dayFilter = String(dayVal);
             const pills = document.querySelectorAll('#day-filter-bar .day-pill');
@@ -2697,6 +3097,17 @@
             const catFilter = catEl ? catEl.value : 'all';
             const statusFilter = statusEl ? statusEl.value : 'all';
 
+            const activeFilterCount = (query ? 1 : 0) + (catFilter !== 'all' ? 1 : 0) + (statusFilter !== 'all' ? 1 : 0);
+            const badgeEl = document.getElementById('itin-filter-badge');
+            const clearBtn = document.getElementById('btn-itin-clear-filters');
+            if (badgeEl) {
+                badgeEl.hidden = activeFilterCount === 0;
+                badgeEl.textContent = activeFilterCount > 0 ? `(${activeFilterCount})` : '';
+            }
+            if (clearBtn) {
+                clearBtn.hidden = activeFilterCount === 0;
+            }
+
             const daysToShow = appState.dayFilter === 'all' ? [1, 2, 3, 4, 5] : [Number(appState.dayFilter)];
 
             let html = '';
@@ -2707,7 +3118,9 @@
 
                 const filteredItems = dayAllItems.filter(function (item) {
                     if (catFilter !== 'all' && item.category !== catFilter) return false;
-                    if (statusFilter !== 'all' && item.status !== statusFilter) return false;
+                    if (statusFilter === 'done' && !item.done) return false;
+                    if (statusFilter === 'undone' && item.done) return false;
+                    if (statusFilter !== 'all' && statusFilter !== 'done' && statusFilter !== 'undone' && item.status !== statusFilter) return false;
                     if (query) {
                         const hay = `${item.title} ${item.area} ${item.note} ${item.time}`.toLowerCase();
                         if (!hay.includes(query)) return false;
@@ -2721,10 +3134,12 @@
                 } else {
                     filteredItems.forEach(function (item, idx) {
                         const isConfirmed = item.status === 'ยืนยันแล้ว';
+                        const isDone = Boolean(item.done);
                         const statusClass = isConfirmed ? 'confirmed' : 'planned';
-                        const cardStateClass = isConfirmed ? 'is-confirmed' : 'is-planned';
+                        const cardStateClass = `${isConfirmed ? 'is-confirmed' : 'is-planned'}${isDone ? ' is-done' : ''}`;
                         const isFirst = idx === 0;
                         const isLast = idx === filteredItems.length - 1;
+                        const actMapUrl = getActivityMapUrl(item);
 
                         cardsHtml += `
               <article class="activity-card ${cardStateClass}"
@@ -2744,13 +3159,23 @@
                     <span class="tag tag-time">${escapeHtml(item.time)}</span>
                     <span class="tag tag-cat">${escapeHtml(item.category)}</span>
                   </div>
-                  <button type="button" class="status-btn ${statusClass}" onclick="toggleActivityStatus('${escapeHtml(item.id)}')" title="คลิกเพื่อเปลี่ยนสถานะ">
-                    ${escapeHtml(item.status)}
-                  </button>
+                  <div class="activity-top-actions">
+                    <button type="button" class="done-toggle-btn ${isDone ? 'is-done' : ''}" onclick="toggleActivityDone('${escapeHtml(item.id)}')" aria-pressed="${isDone ? 'true' : 'false'}" title="ติ๊กว่าไปแล้ว">
+                      <i data-lucide="${isDone ? 'check-circle-2' : 'circle'}" class="icon-sm" style="width: 13px; height: 13px;" aria-hidden="true"></i>
+                      ${isDone ? 'เสร็จแล้ว' : 'ยังไม่ไป'}
+                    </button>
+                    <button type="button" class="status-btn ${statusClass}" onclick="toggleActivityStatus('${escapeHtml(item.id)}')" title="คลิกเพื่อเปลี่ยนสถานะ">
+                      ${escapeHtml(item.status)}
+                    </button>
+                  </div>
                 </div>
                 <h3 class="activity-title">${escapeHtml(item.title)}</h3>
                 <div class="activity-meta">
                   <span><i data-lucide="map-pin" class="icon-sm" style="vertical-align: -3px;" aria-hidden="true"></i> ${escapeHtml(item.area)}</span>
+                  <a class="dir-map-link" href="${escapeHtml(actMapUrl)}" target="_blank" rel="noopener noreferrer" aria-label="เปิด ${escapeHtml(item.title)} ใน Google Maps">
+                    <i data-lucide="navigation" class="icon-sm" style="width: 13px; height: 13px;" aria-hidden="true"></i>
+                    Google Maps
+                  </a>
                 </div>
                 ${item.note ? `<p class="activity-note">${escapeHtml(item.note)}</p>` : ''}
                 <div class="activity-footer">
@@ -2948,6 +3373,49 @@
             renderAll();
         }
 
+        function toggleActivityDone(id) {
+            const item = appState.itinerary.find(function (i) { return i.id === id; });
+            if (!item) return;
+            item.done = !item.done;
+            saveState();
+            renderAll();
+            showToast(item.done ? `ติ๊กเสร็จแล้ว: "${item.title}"` : `ยกเลิกติ๊ก: "${item.title}"`);
+        }
+
+        function jumpToToday(customDate) {
+            const now = customDate instanceof Date ? customDate : new Date();
+            const yyyy = now.getFullYear();
+            const mm = String(now.getMonth() + 1).padStart(2, '0');
+            const dd = String(now.getDate()).padStart(2, '0');
+            const key = `${yyyy}-${mm}-${dd}`;
+            const tripDays = {
+                '2027-01-26': '1',
+                '2027-01-27': '2',
+                '2027-01-28': '3',
+                '2027-01-29': '4',
+                '2027-01-30': '5'
+            };
+
+            if (appState.activeWorkspace !== 'itinerary') {
+                switchWorkspace('itinerary');
+            }
+
+            if (Object.prototype.hasOwnProperty.call(tripDays, key)) {
+                const day = tripDays[key];
+                setDayFilter(day);
+                showToast(`วันนี้คือ Day ${day} — แสดงแผนเที่ยววันนี้แล้ว`);
+            } else if (key < '2027-01-26') {
+                const todayLocal = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+                const tripStart = new Date(2027, 0, 26);
+                const diffDays = Math.ceil((tripStart - todayLocal) / (1000 * 60 * 60 * 24));
+                setDayFilter('1');
+                showToast(`อีก ${diffDays} วันจะเริ่มทริป — แสดง Day 1`);
+            } else {
+                setDayFilter('all');
+                showToast(`ทริปสิ้นสุดแล้ว — แสดงแผนย้อนหลังครบทั้ง 5 วัน`);
+            }
+        }
+
         function deleteActivity(id, btnEl) {
             if (btnEl && btnEl.dataset.armed !== 'true') {
                 btnEl.dataset.armed = 'true';
@@ -2987,6 +3455,7 @@
             const fStatus = document.getElementById('form-status');
             const fBudget = document.getElementById('form-budget');
             const fNote = document.getElementById('form-note');
+            const fMap = document.getElementById('form-map');
 
             if (editId) {
                 const item = appState.itinerary.find(function (i) { return i.id === editId; });
@@ -3001,6 +3470,7 @@
                 if (fStatus) fStatus.value = item.status;
                 if (fBudget) fBudget.value = String(item.budget || 0);
                 if (fNote) fNote.value = item.note || '';
+                if (fMap) fMap.value = item.mapUrl || '';
             } else {
                 if (titleEl) titleEl.textContent = `เพิ่มกิจกรรมใหม่`;
                 if (fId) fId.value = '';
@@ -3012,6 +3482,7 @@
                 if (fStatus) fStatus.value = `วางแผนแล้ว`;
                 if (fBudget) fBudget.value = '0';
                 if (fNote) fNote.value = '';
+                if (fMap) fMap.value = '';
             }
 
             modal.hidden = false;
@@ -3036,6 +3507,8 @@
             const status = document.getElementById('form-status').value;
             const budget = Math.max(0, Number(document.getElementById('form-budget').value) || 0);
             const note = document.getElementById('form-note').value.trim();
+            const mapInputEl = document.getElementById('form-map');
+            const rawMapUrl = mapInputEl ? mapInputEl.value.trim() : '';
 
             if (!title || !time || !area) {
                 if (errEl) {
@@ -3045,15 +3518,54 @@
                 return;
             }
 
+            let mapUrl = '';
+            if (rawMapUrl) {
+                mapUrl = sanitizeMapUrl(rawMapUrl);
+                if (!mapUrl) {
+                    if (errEl) {
+                        errEl.textContent = `กรุณากรอกลิงก์ Google Maps ที่ขึ้นต้นด้วย https:// หรือปล่อยว่างไว้`;
+                        errEl.hidden = false;
+                    }
+                    return;
+                }
+            }
+
             if (fId) {
                 const idx = appState.itinerary.findIndex(function (i) { return i.id === fId; });
                 if (idx !== -1) {
-                    appState.itinerary[idx] = { id: fId, day: day, time: time, title: title, area: area, category: category, status: status, budget: budget, note: note };
+                    const existing = appState.itinerary[idx];
+                    appState.itinerary[idx] = {
+                        id: fId,
+                        day: day,
+                        time: time,
+                        title: title,
+                        area: area,
+                        category: category,
+                        status: status,
+                        done: Boolean(existing.done),
+                        budget: budget,
+                        note: note,
+                        mapUrl: mapUrl,
+                        sourceDirId: existing.sourceDirId || ''
+                    };
                     showToast(`บันทึกการแก้ไข "${title}" แล้ว`);
                 }
             } else {
                 const newId = `act-${Date.now()}`;
-                appState.itinerary.push({ id: newId, day: day, time: time, title: title, area: area, category: category, status: status, budget: budget, note: note });
+                appState.itinerary.push({
+                    id: newId,
+                    day: day,
+                    time: time,
+                    title: title,
+                    area: area,
+                    category: category,
+                    status: status,
+                    done: false,
+                    budget: budget,
+                    note: note,
+                    mapUrl: mapUrl,
+                    sourceDirId: ''
+                });
                 showToast(`เพิ่ม "${title}" ลงใน Day ${day} แล้ว`);
             }
 
@@ -3084,14 +3596,117 @@
             if (typeof fn === 'function') fn();
         }
 
+        function openConverterModal() {
+            const modal = document.getElementById('converter-modal');
+            const rateLabel = document.getElementById('conv-rate-label');
+            const jpyEl = document.getElementById('conv-jpy');
+            if (!modal) return;
+            if (rateLabel) {
+                rateLabel.textContent = `เรทปัจจุบัน: 1 JPY = ${appState.exchangeRate} บาท (ปรับได้ในแท็บงบประมาณ)`;
+            }
+            const currentJPY = Number(jpyEl ? jpyEl.value : '') || 0;
+            updateConverterTaxFree(currentJPY);
+            if (currentJPY > 0) convertCurrency('jpy');
+            modal.hidden = false;
+            if (jpyEl) jpyEl.focus();
+            refreshIcons();
+        }
+
+        function closeConverterModal() {
+            const modal = document.getElementById('converter-modal');
+            if (modal) modal.hidden = true;
+        }
+
+        function updateConverterTaxFree(jpyAmount) {
+            const box = document.getElementById('conv-taxfree-status');
+            if (!box) return;
+            const n = Math.max(0, Number(jpyAmount) || 0);
+            box.classList.remove('is-eligible', 'is-near');
+            if (n <= 0) {
+                box.textContent = 'กรอกราคาเป็นเยนหรือบาท เพื่อเช็กเกณฑ์ Tax-Free (ขั้นต่ำ ¥5,000 ก่อนภาษี)';
+            } else if (n >= 5000) {
+                const estRefundJPY = Math.round(n * 0.1);
+                const estRefundTHB = estRefundJPY * appState.exchangeRate;
+                box.classList.add('is-eligible');
+                box.textContent = `ผ่านเกณฑ์ Tax-Free (≥ ¥5,000) · ประมาณเงินคืน ~10% = ${formatJPY(estRefundJPY)} (≈ ${formatTHB(estRefundTHB)})`;
+            } else {
+                const diff = Math.ceil(5000 - n);
+                box.classList.add('is-near');
+                box.textContent = `ขาดอีก ${formatJPY(diff)} (≈ ${formatTHB(diff * appState.exchangeRate)}) จะถึงเกณฑ์ Tax-Free ¥5,000`;
+            }
+        }
+
+        function convertCurrency(source) {
+            const jpyEl = document.getElementById('conv-jpy');
+            const thbEl = document.getElementById('conv-thb');
+            const rate = Number(appState.exchangeRate) || 0.23;
+            if (!jpyEl || !thbEl) return;
+
+            if (source === 'jpy') {
+                const raw = jpyEl.value;
+                if (raw === '') {
+                    thbEl.value = '';
+                    updateConverterTaxFree(0);
+                    return;
+                }
+                const jpy = Math.max(0, Number(raw) || 0);
+                thbEl.value = String(Math.round(jpy * rate));
+                updateConverterTaxFree(jpy);
+            } else {
+                const raw = thbEl.value;
+                if (raw === '') {
+                    jpyEl.value = '';
+                    updateConverterTaxFree(0);
+                    return;
+                }
+                const thb = Math.max(0, Number(raw) || 0);
+                const jpy = rate > 0 ? Math.round(thb / rate) : 0;
+                jpyEl.value = String(jpy);
+                updateConverterTaxFree(jpy);
+            }
+        }
+
+        function adjustConverterJPY(delta) {
+            const jpyEl = document.getElementById('conv-jpy');
+            if (!jpyEl) return;
+            const current = Math.max(0, Number(jpyEl.value) || 0);
+            jpyEl.value = String(current + Number(delta || 0));
+            convertCurrency('jpy');
+        }
+
+        function clearConverter() {
+            const jpyEl = document.getElementById('conv-jpy');
+            const thbEl = document.getElementById('conv-thb');
+            if (jpyEl) jpyEl.value = '';
+            if (thbEl) thbEl.value = '';
+            updateConverterTaxFree(0);
+        }
+
+        function openDataModal() {
+            const modal = document.getElementById('data-modal');
+            if (!modal) return;
+            modal.hidden = false;
+            refreshIcons();
+        }
+
+        function closeDataModal() {
+            const modal = document.getElementById('data-modal');
+            if (modal) modal.hidden = true;
+        }
+
         document.addEventListener('keydown', function (e) {
             if (e.key === 'Escape') {
                 closeFabMenu();
+                closeActivityModal();
+                closeDirectoryModal();
+                closeConverterModal();
+                closeDataModal();
             }
         });
 
         function handleResetSheet(btn) {
             const isFab = btn && btn.classList && btn.classList.contains('fab-item');
+            const isDataModalBtn = btn && btn.id === 'btn-data-reset';
             if (btn && btn.dataset.armed !== 'true') {
                 btn.dataset.armed = 'true';
                 btn.classList.add('btn-danger-armed');
@@ -3114,6 +3729,7 @@
             }
 
             if (isFab) closeFabMenu();
+            if (isDataModalBtn) closeDataModal();
             appState.itinerary = JSON.parse(JSON.stringify(DEFAULT_ITINERARY));
             saveState();
             renderAll();
@@ -3156,7 +3772,7 @@
             showToast(`ดาวน์โหลดไฟล์ osaka-trip-2027-itinerary.csv แล้ว (${appState.itinerary.length} รายการ)`);
         }
 
-        function exportBackupJSON() {
+        function buildBackupPayload() {
             const now = new Date();
             const yyyy = now.getFullYear();
             const mm = String(now.getMonth() + 1).padStart(2, '0');
@@ -3173,8 +3789,35 @@
                 preTripExpenses: appState.preTripExpenses,
                 uiPrefs: appState.uiPrefs
             };
-            downloadBlobFile(JSON.stringify(payload, null, 2), filename, 'application/json;charset=utf-8');
-            showToast(`สำรองข้อมูลเป็น ${filename} แล้ว`);
+            return { filename: filename, json: JSON.stringify(payload, null, 2) };
+        }
+
+        function exportBackupJSON() {
+            const backup = buildBackupPayload();
+            downloadBlobFile(backup.json, backup.filename, 'application/json;charset=utf-8');
+            showToast(`สำรองข้อมูลเป็น ${backup.filename} แล้ว`);
+        }
+
+        async function shareBackupJSON() {
+            const backup = buildBackupPayload();
+            if (typeof navigator !== 'undefined' && typeof navigator.share === 'function' && typeof File === 'function') {
+                try {
+                    const file = new File([backup.json], backup.filename, { type: 'application/json' });
+                    if (!navigator.canShare || navigator.canShare({ files: [file] })) {
+                        await navigator.share({
+                            files: [file],
+                            title: 'Osaka Trip 2027 Backup',
+                            text: 'ไฟล์สำรองแผนเที่ยวโอซาก้า 2027'
+                        });
+                        showToast(`แชร์ไฟล์สำรอง ${backup.filename} แล้ว`);
+                        return;
+                    }
+                } catch (err) {
+                    if (err && err.name === 'AbortError') return;
+                    console.warn('Web Share fallback to download:', err);
+                }
+            }
+            exportBackupJSON();
         }
 
         function triggerImportJSON() {
@@ -3242,6 +3885,9 @@
         // =========================================================================
         function populateDirectoryCategoryOptions() {
             const catSel = document.getElementById('dir-cat-filter');
+            const catLabel = document.getElementById('dir-cat-label');
+            const areaWrap = document.getElementById('dir-area-wrap');
+            const areaSel = document.getElementById('dir-area-filter');
             if (!catSel) return;
             if (appState.directoryType === 'restaurants') {
                 catSel.innerHTML = `
@@ -3251,6 +3897,8 @@
           <option value="มัทฉะ &amp; คาเฟ่">มัทฉะ &amp; คาเฟ่</option>
           <option value="ประหยัด &amp; Chains">ประหยัด &amp; Chains</option>
         `;
+                if (catLabel) catLabel.textContent = 'ประเภท';
+                if (areaWrap) areaWrap.hidden = false;
             } else {
                 catSel.innerHTML = `
           <option value="all">ทุกโซนช้อปปิ้ง</option>
@@ -3259,6 +3907,9 @@
           <option value="Kyoto / Uji">Kyoto (Kawaramachi)</option>
           <option value="ร้านยา, Donki &amp; Outdoor">ร้านยา, Donki &amp; Outdoor</option>
         `;
+                if (catLabel) catLabel.textContent = 'โซนช้อปปิ้ง';
+                if (areaWrap) areaWrap.hidden = true;
+                if (areaSel) areaSel.value = 'all';
             }
         }
 
@@ -3279,6 +3930,36 @@
             refreshIcons();
         }
 
+        function toggleDirectoryFavorite(kind, id) {
+            const arr = kind === 'malls' ? appState.malls : appState.restaurants;
+            const item = arr.find(function (x) { return x.id === id; });
+            if (!item) return;
+            item.favorite = !item.favorite;
+            saveState();
+            renderDirectory();
+            showToast(item.favorite ? `ติดดาว "${item.name}" แล้ว` : `นำดาวออกจาก "${item.name}" แล้ว`);
+        }
+
+        function toggleDirectoryFavFilter() {
+            appState.uiPrefs.dirFavOnly = !appState.uiPrefs.dirFavOnly;
+            applyUIPrefs();
+            saveState();
+            renderDirectory();
+        }
+
+        function getPlannedDaysForDirectoryItem(item) {
+            if (!item) return [];
+            const days = new Set();
+            appState.itinerary.forEach(function (act) {
+                if (act.sourceDirId && act.sourceDirId === item.id) {
+                    days.add(Number(act.day));
+                } else if (item.name && String(act.title || '').includes(item.name)) {
+                    days.add(Number(act.day));
+                }
+            });
+            return Array.from(days).sort(function (a, b) { return a - b; });
+        }
+
         function renderDirectory() {
             const grid = document.getElementById('directory-grid');
             if (!grid) return;
@@ -3286,16 +3967,23 @@
             const searchVal = (document.getElementById('dir-search') ? document.getElementById('dir-search').value : '').trim().toLowerCase();
             const catVal = document.getElementById('dir-cat-filter') ? document.getElementById('dir-cat-filter').value : 'all';
             const areaVal = document.getElementById('dir-area-filter') ? document.getElementById('dir-area-filter').value : 'all';
+            const favOnly = Boolean(appState.uiPrefs && appState.uiPrefs.dirFavOnly);
 
             const restCountBadge = document.getElementById('subtab-rest-count');
             const mallCountBadge = document.getElementById('subtab-mall-count');
             if (restCountBadge) restCountBadge.textContent = String(appState.restaurants.length);
             if (mallCountBadge) mallCountBadge.textContent = String(appState.malls.length);
 
+            const activeSource = appState.directoryType === 'restaurants' ? appState.restaurants : appState.malls;
+            const favTotal = activeSource.filter(function (x) { return Boolean(x.favorite); }).length;
+            const favCountEl = document.getElementById('dir-fav-count');
+            if (favCountEl) favCountEl.textContent = String(favTotal);
+
             let html = '';
             const countEl = document.getElementById('dir-result-count');
             if (appState.directoryType === 'restaurants') {
                 const list = appState.restaurants.filter(function (r) {
+                    if (favOnly && !r.favorite) return false;
                     if (catVal !== 'all' && r.type !== catVal) return false;
                     if (areaVal !== 'all' && r.area !== areaVal) return false;
                     if (searchVal) {
@@ -3312,11 +4000,16 @@
                 }
 
                 if (list.length === 0) {
-                    html = `<div class="empty-lane" style="grid-column: 1 / -1;">ไม่พบร้านอาหารที่ตรงกับเงื่อนไข — ลองล้างตัวกรองหรือกด "+ เพิ่มร้าน/ห้าง"</div>`;
+                    html = `<div class="empty-lane" style="grid-column: 1 / -1;">${favOnly ? 'ยังไม่มีร้านอาหารที่ติดดาว — กดปุ่มดาวบนการ์ดเพื่อเก็บไว้ดูเร็ว' : 'ไม่พบร้านอาหารที่ตรงกับเงื่อนไข — ลองล้างตัวกรองหรือกด "+ เพิ่มร้าน/ห้าง"'}</div>`;
                 } else {
                     list.forEach(function (r, idx) {
                         const mapUrl = getPlaceMapUrl(r, 'rest');
                         const safeId = escapeHtml(r.id);
+                        const isFav = Boolean(r.favorite);
+                        const plannedDays = getPlannedDaysForDirectoryItem(r);
+                        const plannedBadge = plannedDays.length > 0
+                            ? `<span class="tag tag-in-plan">อยู่ในแผน (Day ${plannedDays.join(', ')})</span>`
+                            : '';
                         html += `
               <article class="dir-card">
                 <div class="dir-card-head">
@@ -3330,6 +4023,10 @@
                   <div><strong>เมนูแนะนำ:</strong> ${escapeHtml(r.dish || '—')}</div>
                   <div><strong>ทิปส์:</strong> ${escapeHtml(r.tip || '—')}</div>
                   <div class="dir-meta-actions">
+                    <button type="button" class="fav-btn ${isFav ? 'is-fav' : ''}" onclick="toggleDirectoryFavorite('restaurants', '${safeId}')" aria-pressed="${isFav ? 'true' : 'false'}" aria-label="ติดดาว ${escapeHtml(r.name)}">
+                      <i data-lucide="star" class="icon-sm" style="width: 13px; height: 13px;" aria-hidden="true"></i>
+                      ${isFav ? 'ติดดาวแล้ว' : 'ติดดาว'}
+                    </button>
                     <a class="dir-map-link" href="${escapeHtml(mapUrl)}" target="_blank" rel="noopener noreferrer" aria-label="เปิด ${escapeHtml(r.name)} ใน Google Maps">
                       <i data-lucide="map-pin" class="icon-sm" aria-hidden="true"></i>
                       Google Maps
@@ -3342,6 +4039,7 @@
                       <i data-lucide="trash-2" class="icon-sm" aria-hidden="true"></i>
                       ลบ
                     </button>
+                    ${plannedBadge}
                   </div>
                 </div>
                 <div class="dir-quick-add">
@@ -3363,6 +4061,7 @@
                 }
             } else {
                 const list = appState.malls.filter(function (m) {
+                    if (favOnly && !m.favorite) return false;
                     if (catVal !== 'all' && m.zone !== catVal) return false;
                     if (areaVal !== 'all' && m.zone !== areaVal) return false;
                     if (searchVal) {
@@ -3379,11 +4078,16 @@
                 }
 
                 if (list.length === 0) {
-                    html = `<div class="empty-lane" style="grid-column: 1 / -1;">ไม่พบห้างหรือแหล่งช้อปปิ้งที่ตรงกับคำค้นหา — ลองกด "+ เพิ่มร้าน/ห้าง"</div>`;
+                    html = `<div class="empty-lane" style="grid-column: 1 / -1;">${favOnly ? 'ยังไม่มีห้างหรือแหล่งช้อปที่ติดดาว — กดปุ่มดาวบนการ์ดเพื่อเก็บไว้ดูเร็ว' : 'ไม่พบห้างหรือแหล่งช้อปปิ้งที่ตรงกับคำค้นหา — ลองกด "+ เพิ่มร้าน/ห้าง"'}</div>`;
                 } else {
                     list.forEach(function (m, idx) {
                         const mapUrl = getPlaceMapUrl(m, 'mall');
                         const safeId = escapeHtml(m.id);
+                        const isFav = Boolean(m.favorite);
+                        const plannedDays = getPlannedDaysForDirectoryItem(m);
+                        const plannedBadge = plannedDays.length > 0
+                            ? `<span class="tag tag-in-plan">อยู่ในแผน (Day ${plannedDays.join(', ')})</span>`
+                            : '';
                         html += `
               <article class="dir-card">
                 <div class="dir-card-head">
@@ -3397,6 +4101,10 @@
                   <div><strong>จุดเด่น:</strong> ${escapeHtml(m.highlight || '—')}</div>
                   <div><strong>คำแนะนำ:</strong> ${escapeHtml(m.tip || '—')}</div>
                   <div class="dir-meta-actions">
+                    <button type="button" class="fav-btn ${isFav ? 'is-fav' : ''}" onclick="toggleDirectoryFavorite('malls', '${safeId}')" aria-pressed="${isFav ? 'true' : 'false'}" aria-label="ติดดาว ${escapeHtml(m.name)}">
+                      <i data-lucide="star" class="icon-sm" style="width: 13px; height: 13px;" aria-hidden="true"></i>
+                      ${isFav ? 'ติดดาวแล้ว' : 'ติดดาว'}
+                    </button>
                     <a class="dir-map-link" href="${escapeHtml(mapUrl)}" target="_blank" rel="noopener noreferrer" aria-label="เปิด ${escapeHtml(m.name)} ใน Google Maps">
                       <i data-lucide="map-pin" class="icon-sm" aria-hidden="true"></i>
                       Google Maps
@@ -3409,15 +4117,16 @@
                       <i data-lucide="trash-2" class="icon-sm" aria-hidden="true"></i>
                       ลบ
                     </button>
+                    ${plannedBadge}
                   </div>
                 </div>
                 <div class="dir-quick-add">
                   <select class="select" id="quick-day-mall-${idx}" aria-label="เลือกวันเพื่อเพิ่ม ${escapeHtml(m.name)}">
                     <option value="1">Day 1 (26 ม.ค.)</option>
-                    <option value="4">Day 4 (29 ม.ค.)</option>
-                    <option value="5">Day 5 (30 ม.ค.)</option>
                     <option value="2">Day 2 (27 ม.ค.)</option>
                     <option value="3">Day 3 (28 ม.ค.)</option>
+                    <option value="4">Day 4 (29 ม.ค.)</option>
+                    <option value="5">Day 5 (30 ม.ค.)</option>
                   </select>
                   <button type="button" class="btn btn-primary" onclick="quickAddDirectoryItem('mall', '${safeId}', ${idx})">
                     <i data-lucide="plus" class="icon-sm" aria-hidden="true"></i>
@@ -3561,6 +4270,13 @@
                 }
             }
 
+            let existingFav = false;
+            if (editId) {
+                const origList = (origKind || kind) === 'malls' ? appState.malls : appState.restaurants;
+                const origItem = origList.find(function (x) { return x.id === editId; });
+                if (origItem) existingFav = Boolean(origItem.favorite);
+            }
+
             const newObj = kind === 'malls'
                 ? {
                     id: editId || `mall-${Date.now()}`,
@@ -3568,7 +4284,8 @@
                     zone: category,
                     highlight: primaryText,
                     tip: tip,
-                    mapUrl: mapUrl
+                    mapUrl: mapUrl,
+                    favorite: existingFav
                 }
                 : {
                     id: editId || `rest-${Date.now()}`,
@@ -3578,7 +4295,8 @@
                     price: price,
                     dish: primaryText,
                     tip: tip,
-                    mapUrl: mapUrl
+                    mapUrl: mapUrl,
+                    favorite: existingFav
                 };
 
             if (editId) {
@@ -3646,7 +4364,6 @@
                 daySelect = document.getElementById(`quick-day-rest-${filteredIdx}`);
                 if (!item) return;
                 const targetDay = daySelect ? Number(daySelect.value) : 1;
-                const mapNote = getPlaceMapUrl(item, 'rest');
                 appState.itinerary.push({
                     id: `act-${Date.now()}`,
                     day: targetDay,
@@ -3655,8 +4372,11 @@
                     area: item.area,
                     category: `ช้อปปิ้ง & อาหาร`,
                     status: `วางแผนแล้ว`,
+                    done: false,
                     budget: 1000,
-                    note: `เมนูแนะนำ: ${item.dish} · ${item.tip} · แผนที่: ${mapNote}`
+                    note: `เมนูแนะนำ: ${item.dish} · ${item.tip}`,
+                    mapUrl: getPlaceMapUrl(item, 'rest'),
+                    sourceDirId: item.id
                 });
                 saveState();
                 renderAll();
@@ -3666,7 +4386,6 @@
                 daySelect = document.getElementById(`quick-day-mall-${filteredIdx}`);
                 if (!item) return;
                 const targetDay = daySelect ? Number(daySelect.value) : 1;
-                const mapNote = getPlaceMapUrl(item, 'mall');
                 appState.itinerary.push({
                     id: `act-${Date.now()}`,
                     day: targetDay,
@@ -3675,8 +4394,11 @@
                     area: item.zone,
                     category: `ช้อปปิ้ง & อาหาร`,
                     status: `วางแผนแล้ว`,
+                    done: false,
                     budget: 0,
-                    note: `${item.highlight} · ${item.tip} · แผนที่: ${mapNote}`
+                    note: `${item.highlight} · ${item.tip}`,
+                    mapUrl: getPlaceMapUrl(item, 'mall'),
+                    sourceDirId: item.id
                 });
                 saveState();
                 renderAll();
